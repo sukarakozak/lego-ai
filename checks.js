@@ -1,5 +1,5 @@
 /*
- * Modura design checks (Demo Mode).
+ * DreamBrixy design checks (Demo Mode).
  * Simple sample checks on the design's own geometry, to show what an automatic review could look at.
  * They are not engineering validation: a maker still reviews every design before production.
  *

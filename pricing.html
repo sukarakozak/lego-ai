@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modura pricing</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <title>DreamBrixy pricing</title>
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
     <script src="i18n.js"></script>
@@ -67,7 +69,7 @@
     <div class="container">
 
         <div class="brand-bar">
-            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <a class="logo" href="index.html"><img class="brand-icon" src="assets/dreambrixy-icon-160.png" alt="">DreamBrixy</a>
             <nav class="site-nav" aria-label="Main">
                 <a href="bricks.html">Bricks studio</a>
                 <a href="print.html">Print studio</a>
@@ -81,7 +83,7 @@
         <header class="pr-head">
             <span class="demo-pill">Demo Mode: example prices</span>
             <h1>Pay for the design, not for a factory</h1>
-            <p>Modura sells AI design software. Designing is free, design files are a one-time purchase, Premium is for people who design a lot, and businesses license the software. When a partner maker produces something, the maker sets that price.</p>
+            <p>DreamBrixy sells AI design software. Designing is free, design files are a one-time purchase, Premium is for people who design a lot, and businesses license the software. When a partner maker produces something, the maker sets that price.</p>
         </header>
 
         <div class="billing" role="group" aria-label="Billing period">
@@ -93,7 +95,7 @@
 
         <section class="pr-section" aria-labelledby="makeTitle">
             <h2 id="makeTitle">When a partner maker makes it</h2>
-            <p>Production isn't a Modura price. Each maker sets their own prices for parts, materials, printing and shipping, and you compare them before you order. Modura adds a design fee and keeps a commission from the maker.</p>
+            <p>Production isn't a DreamBrixy price. Each maker sets their own prices for parts, materials, printing and shipping, and you compare them before you order. DreamBrixy adds a design fee and keeps a commission from the maker.</p>
             <div class="calc">
                 <div class="card">
                     <div class="calc-row"><label for="prodRange" style="margin: 0;">Maker's product price</label><b class="out" id="prodOut"></b></div>
@@ -133,7 +135,7 @@
             <div class="faq">
                 <details><summary>Do I pay anything to design?</summary><p>No. Designing, the 3D preview, saving designs and the design checks are free. You pay when you buy the design files or order from a maker.</p></details>
                 <details><summary>What's the difference between the design pack and an order?</summary><p>The design pack is the files only: you build or print it yourself. An order means a partner maker produces and ships it; you then pay the design fee plus the maker's price.</p></details>
-                <details><summary>Who sets production prices?</summary><p>The makers. Modura shows each maker's estimate side by side. The maker confirms the price or sends a quote before anything is made.</p></details>
+                <details><summary>Who sets production prices?</summary><p>The makers. DreamBrixy shows each maker's estimate side by side. The maker confirms the price or sends a quote before anything is made.</p></details>
                 <details><summary>Can I sell what I design?</summary><p>Design packs and Premium are for personal use. Selling designs or products made from them needs a business license.</p></details>
                 <details><summary>Is anything charged in this demo?</summary><p>No. Prices are examples for the investor presentation. Starting Premium or buying a pack only changes the demo in this browser.</p></details>
             </div>
@@ -173,7 +175,7 @@
                 {
                     kind: "One-time", name: "Design pack", amount: money(st.digitalPack.ai), per: "per design",
                     lead: `Files for one design to make yourself. ${money(st.digitalPack.demo)} for a matched design.`,
-                    points: ["Building instructions and parts list", "3D file (STL) for prints", "Model file that opens again in Modura", "Personal use license", "No maker, no shipping"],
+                    points: ["Building instructions and parts list", "3D file (STL) for prints", "Model file that opens again in DreamBrixy", "Personal use license", "No maker, no shipping"],
                     cta: `<a class="btn secondary" href="designs.html">Choose a design</a>`
                 },
                 {
@@ -221,8 +223,8 @@
             $("prodOut").textContent = money(prod);
             const parts = [
                 ["Maker receives", `Product minus ${Math.round(rate * 1000) / 10}% commission, plus shipping`, maker, "var(--chart-modular)"],
-                ["Design fee, to Modura", calcMode === "ai" ? "AI design and 3D model" : "Matched design and 3D model", fee, "var(--chart-mine)"],
-                ["Commission, to Modura", "Paid by the maker", commission, "var(--chart-printing)"]
+                ["Design fee, to DreamBrixy", calcMode === "ai" ? "AI design and 3D model" : "Matched design and 3D model", fee, "var(--chart-mine)"],
+                ["Commission, to DreamBrixy", "Paid by the maker", commission, "var(--chart-printing)"]
             ];
             $("calcBar").setAttribute("aria-label", `Customer pays ${money(prod + ship + fee)}`);
             $("calcBar").innerHTML = parts.map(p => `<span style="flex: ${p[2]}; background: ${p[3]}"></span>`).join("");

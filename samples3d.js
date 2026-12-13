@@ -1,5 +1,5 @@
 /*
- * Modura sample 3D models, one per prepared theme, built part by part.
+ * DreamBrixy sample 3D models, one per prepared theme, built part by part.
  * Used by the Bricks studio when there is no AI (for example on GitHub Pages).
  * Units as in model3d.js: x and z in studs, y in plates (3 plates = 1 brick).
  */

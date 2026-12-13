@@ -1,6 +1,6 @@
 /*
- * Modura marketplace (Demo Mode).
- * Modura is a technology platform: it designs with AI and connects customers with makers.
+ * DreamBrixy marketplace (Demo Mode).
+ * DreamBrixy is a technology platform: it designs with AI and connects customers with makers.
  * This file keeps the demo marketplace in this browser (localStorage), shared by the customer pages
  * and the supplier dashboard: suppliers, the modular parts catalog, 3D printing settings,
  * price estimates, production requests, quotes, order statuses, commission and payouts.
@@ -137,7 +137,7 @@ const ModuraMarket = (() => {
             {
                 id: "sup-egeprint", company: "Ege Print Collective", contact: "Tolga Ersoy",
                 email: "hello@egeprint.example", phone: "+90 252 555 06 78", country: "Türkiye", city: "Muğla",
-                about: "Four FDM printers, applying to join Modura.",
+                about: "Four FDM printers, applying to join DreamBrixy.",
                 categories: ["printing"], routes: {}, plan: "marketplace", joined: now - 2 * DAY,
                 approval: "pending", appliedAt: now - 2 * DAY
             }
@@ -284,12 +284,12 @@ const ModuraMarket = (() => {
             const p = printInfo[sample];
             const item = studio === "bricks"
                 ? {
-                    studio, title, image: images[sample], description: "A custom brick set designed on Modura.",
+                    studio, title, image: images[sample], description: "A custom brick set designed on DreamBrixy.",
                     details: [{ label: "Designed by", value: n % 3 === 0 ? "Demo matching" : "Claude (AI)" }, { label: "Size", value: "Medium" }],
                     price: round2(designFee + production), model: { kind: "bricks", sample, colorMap: {} }
                 }
                 : {
-                    studio, title, image: null, description: "A custom 3D print designed on Modura.",
+                    studio, title, image: null, description: "A custom 3D print designed on DreamBrixy.",
                     details: [
                         { label: "Designed by", value: n % 3 === 0 ? "Demo matching" : "Claude (AI)" },
                         { label: "Object", value: p[0] }, { label: "Material", value: p[1] },
@@ -381,7 +381,7 @@ const ModuraMarket = (() => {
         write(KEYS.orders, orders().filter(o => !o.mine));
     }
 
-    // Back to the starting sample data: every Modura key in this browser except the light/dark and language choices
+    // Back to the starting sample data: every DreamBrixy key in this browser except the light/dark and language choices
     function reset() {
         try {
             const keys = [];
@@ -730,7 +730,7 @@ const ModuraMarket = (() => {
     }
 
     function paymentStatus(o) {
-        if (o.type === "digital") return "Paid (demo), kept by Modura";
+        if (o.type === "digital") return "Paid (demo), kept by DreamBrixy";
         if (o.status === "Cancelled") return o.refundedAt ? "Refunded (demo)" : "Not charged";
         if (o.status === "Delivered") return "Paid out to maker (demo)";
         if (o.paidAt) return "Held by platform (demo)";

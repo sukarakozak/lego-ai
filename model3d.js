@@ -1,5 +1,5 @@
 /*
- * Modura 3D brick viewer.
+ * DreamBrixy 3D brick viewer.
  * Draws a list of parts (from Claude, see ai.js) as a turnable 3D brick model with three.js.
  *
  * Units: x and z in studs, y in plates (3 plates = 1 brick).

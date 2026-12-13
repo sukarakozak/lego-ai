@@ -1,5 +1,5 @@
 /*
- * Modura platform helpers (Demo Mode), shared by the customer, business and admin pages:
+ * DreamBrixy platform helpers (Demo Mode), shared by the customer, business and admin pages:
  * My Designs (saved designs), design files for download, business leads and the demo admin session.
  * Everything is kept in this browser only (localStorage). Nothing is uploaded or sent anywhere.
  *
@@ -173,18 +173,18 @@ const ModuraPlatform = (() => {
     const esc = s => Modura.escape(s);
     const slug = s => String(s || "design").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "design";
 
-    const DEMO_NOTE = "Made with the Modura demo. This design has not been checked or tested by a maker, so it is not confirmed as ready for production.";
+    const DEMO_NOTE = "Made with the DreamBrixy demo. This design has not been checked or tested by a maker, so it is not confirmed as ready for production.";
 
     function licenseText(d, purchased) {
         return [
-            `Modura design license (Demo Mode example, not a real license)`,
+            `DreamBrixy design license (Demo Mode example, not a real license)`,
             ``,
             `Design: ${d.name} (${d.id})`,
             purchased ? `Purchased: ${new Date(purchased.at).toISOString().slice(0, 10)}, order ${purchased.orderId}` : "Not purchased",
             ``,
             `In a live version, buying the design pack would let you build or print this design for yourself`,
             `and give it as a gift. Selling copies would need a commercial license.`,
-            `Your own words and photos stay yours. See "Privacy and your designs" on the Modura site.`,
+            `Your own words and photos stay yours. See "Privacy and your designs" on the DreamBrixy site.`,
             ``,
             DEMO_NOTE
         ].join("\n");
@@ -317,12 +317,12 @@ ${item.image && item.image.startsWith("data:image") ? `<p><img src="${item.image
             {
                 id: "business", name: "Business SaaS", price: `$${st.planPrices.business}`, per: `/ month + ${pct(st.rates.business)} commission`,
                 who: "For workshops that sell to their own customers too.",
-                points: ["Everything in Marketplace Partner", "Modura's AI design software for your own customers", "Bulk catalog import and stock sync", "Sales analytics and demand forecasts", `Lower ${pct(st.rates.business)} commission on marketplace orders`]
+                points: ["Everything in Marketplace Partner", "DreamBrixy's AI design software for your own customers", "Bulk catalog import and stock sync", "Sales analytics and demand forecasts", `Lower ${pct(st.rates.business)} commission on marketplace orders`]
             },
             {
                 id: "enterprise", name: "Enterprise / White Label", price: `From $${st.planPrices.enterprise}`, per: "/ month, licensing",
                 who: "For manufacturers and brands with their own channels.",
-                points: ["The Modura designer under your brand, on your website", "API for designs, pricing and orders", "Embeddable widget and single sign-on", "Integrations with ERP, slicers and production systems", `${pct(st.rates.enterprise)} commission, dedicated support and service levels`]
+                points: ["The DreamBrixy designer under your brand, on your website", "API for designs, pricing and orders", "Embeddable widget and single sign-on", "Integrations with ERP, slicers and production systems", `${pct(st.rates.enterprise)} commission, dedicated support and service levels`]
             }
         ];
     }

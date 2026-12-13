@@ -1,5 +1,5 @@
 /*
- * Modura dark / light mode.
+ * DreamBrixy dark / light mode.
  * Load in <head> right after style.css so the page never flashes the wrong colors.
  * Dark is the default; the choice is remembered in this browser.
  */

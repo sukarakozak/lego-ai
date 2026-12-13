@@ -1,5 +1,5 @@
 /*
- * Modura shared demo order system.
+ * DreamBrixy shared demo order system.
  * Both studios hand a design to startOrder(); order.html and orders.html read it from here.
  * Everything is stored in this browser only (localStorage). No real orders or payments.
  *
@@ -152,7 +152,7 @@ const Modura = (() => {
             totals
         };
         if (totals.digital) {
-            // Digital design pack: paid to Modura (demo), files unlock in My Designs right away
+            // Digital design pack: paid to DreamBrixy (demo), files unlock in My Designs right away
             Object.assign(order, {
                 type: "digital", category: item.pricing ? item.pricing.category : (item.studio === "print" ? "printing" : "modular"),
                 supplierId: null, mine: true, seed: false, status: "Delivered",

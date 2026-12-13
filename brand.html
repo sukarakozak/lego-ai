@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modura brand guide</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <title>DreamBrixy brand guide</title>
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
     <script src="i18n.js"></script>
@@ -18,8 +20,16 @@
         }
 
         .guide-hero img {
-            width: 176px;
+            width: auto;
             height: 176px;
+        }
+
+        .guide-hero .slogan {
+            margin-top: 18px;
+            font-size: 1.75rem;
+            font-weight: 750;
+            letter-spacing: -0.02em;
+            color: var(--text);
         }
 
         .guide-hero h1 {
@@ -117,8 +127,29 @@
         }
 
         .lockup .logo img {
-            width: 52px;
+            width: auto;
             height: 52px;
+        }
+
+        .slogan-card {
+            flex-direction: column;
+            gap: 6px;
+            color: var(--brand-ink);
+        }
+
+        .lockup.dark.slogan-card {
+            color: var(--brand-paper);
+        }
+
+        .slogan-card small {
+            font-size: 0.875rem;
+            opacity: 0.72;
+        }
+
+        .slogan-card b {
+            font-size: 1.75rem;
+            font-weight: 750;
+            letter-spacing: -0.02em;
         }
 
         .small-print {
@@ -277,7 +308,7 @@
             }
 
             .guide-hero img {
-                width: 112px;
+                width: auto;
                 height: 112px;
             }
         }
@@ -287,41 +318,54 @@
     <div class="container">
 
         <div class="brand-bar">
-            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <a class="logo" href="index.html"><img class="brand-icon" src="assets/dreambrixy-icon-160.png" alt="">DreamBrixy</a>
             <a href="index.html">Back to home</a>
         </div>
 
         <section class="guide-hero">
-            <img class="for-light" src="assets/modura-mark.svg" alt="Modura logo mark"><img class="for-dark" src="assets/modura-mark-dark.svg" alt="Modura logo mark">
+            <img src="assets/dreambrixy-icon-352.png" alt="DreamBrixy icon">
             <div>
-                <h1>Modura</h1>
-                <p>Describe an idea or upload a photo. Modura designs it with AI and turns it into something you can hold: a brick set you build, or a piece a partner maker 3D prints.</p>
+                <h1>DreamBrixy</h1>
+                <p class="slogan">Dream it. Create it.</p>
+                <p>Describe an idea or upload a photo. DreamBrixy designs it with AI and turns it into something you can hold: a brick set you build, or a piece a partner maker 3D prints.</p>
             </div>
         </section>
 
         <section class="rule">
             <h2>Name</h2>
             <div class="prose">
-                <p>Modura comes from “modular” and “make”. It is short, easy to say in English and Turkish, and it doesn’t tie us to a single material, so it works for both studios.</p>
-                <p>Write it as Modura, with a capital M. Never write it in all caps or split it as “Mod-ura”.</p>
+                <p>DreamBrixy joins “dream” and “brix”, a short way of saying bricks: the building blocks of every design. It says what the platform does. You imagine something, and DreamBrixy turns it into something you can build or print.</p>
+                <p>Write it as one word, DreamBrixy, with a capital D and a capital B. Never write it in all caps, with a space, or as “Dreambrixy”.</p>
+                <p>The studios and the business offer carry the name in front: DreamBrixy Bricks, DreamBrixy Print and DreamBrixy Business.</p>
+            </div>
+        </section>
+
+        <section class="rule">
+            <h2>Slogan</h2>
+            <div>
+                <p class="prose">Use the slogan in the language of the page. Don’t mix the two languages in one line.</p>
+                <div class="lockups">
+                    <div class="lockup slogan-card"><small>English</small><b data-no-i18n>Dream it. Create it.</b></div>
+                    <div class="lockup dark slogan-card"><small>Turkish</small><b data-no-i18n>Hayal et. Var et.</b></div>
+                </div>
             </div>
         </section>
 
         <section class="rule">
             <h2>Logo</h2>
             <div>
-                <p class="prose">The mark is a 2×2 module. Each cell stands for one part of what we do.</p>
+                <p class="prose">The icon is a glowing letter D with a cube at its center, circled by an orbit, while small squares stream away to the left.</p>
                 <div class="cells">
-                    <div><i style="background: var(--cobalt)"></i><span>Cobalt stud: the platform</span></div>
-                    <div><i style="background: var(--bricks)"></i><span>Green stud: the Bricks studio</span></div>
-                    <div><i style="background: var(--print)"></i><span>Pink layers: the Print studio</span></div>
-                    <div><i style="background: var(--brand-ink); outline: 1px solid var(--line)"></i><span>Spark: the AI that designs</span></div>
+                    <div><i style="background: #3FC6FF"></i><span>The D: DreamBrixy, the platform</span></div>
+                    <div><i style="background: #9A86FF"></i><span>The cube: your design, ready to build or print</span></div>
+                    <div><i style="background: #C58BFF"></i><span>The orbit: the AI that designs around your idea</span></div>
+                    <div><i style="background: #6F6BF2"></i><span>The squares: an idea turning into parts</span></div>
                 </div>
                 <div class="lockups">
-                    <div class="lockup"><span class="logo"><img src="assets/modura-mark.svg" alt="">Modura</span></div>
-                    <div class="lockup dark"><span class="logo"><img src="assets/modura-mark-dark.svg" alt="">Modura</span></div>
+                    <div class="lockup"><span class="logo"><img src="assets/dreambrixy-icon-160.png" alt="">DreamBrixy</span></div>
+                    <div class="lockup dark"><span class="logo"><img src="assets/dreambrixy-icon-160.png" alt="">DreamBrixy</span></div>
                 </div>
-                <p class="small-print">Leave clear space around the logo equal to one cell of the mark. Don’t use the mark smaller than 20px. On dark backgrounds, use the dark version, where the spark cell flips to Paper. Don’t recolor, rotate or rearrange the cells.</p>
+                <p class="small-print">Use the icon exactly as supplied, on its own dark background, in light and dark mode. Keep its proportions and leave clear space around it equal to the width of the cube. Don’t use it smaller than 20px high. Don’t redraw, recolor, crop, stretch or rotate it, and don’t add effects.</p>
             </div>
         </section>
 
@@ -347,7 +391,7 @@
                 <div class="type-sample"><small>Title 44</small><span style="font-size: 2.75rem; font-weight: 780; letter-spacing: -0.02em; font-stretch: 88%; line-height: 1.05">Turn an idea into a brick set</span></div>
                 <div class="type-sample"><small>Heading 20</small><span style="font-size: 1.25rem; font-weight: 700">Your idea</span></div>
                 <div class="type-sample"><small>Body 16</small><span>Pick an idea and preview the set before you order it.</span></div>
-                <div class="type-sample"><small>Small 14</small><span style="font-size: 0.875rem; color: var(--muted)">Modura is a demo prototype. No real orders are placed.</span></div>
+                <div class="type-sample"><small>Small 14</small><span style="font-size: 0.875rem; color: var(--muted)">DreamBrixy is a demo prototype. No real orders are placed.</span></div>
             </div>
         </section>
 
@@ -356,12 +400,12 @@
             <div class="studios">
                 <div class="studio">
                     <span class="studio-tag bricks">Bricks studio</span>
-                    <h3>Modura Bricks</h3>
+                    <h3>DreamBrixy Bricks</h3>
                     <p>Custom brick sets designed from your idea, with a parts list and building instructions.</p>
                 </div>
                 <div class="studio print">
                     <span class="studio-tag print">Print studio</span>
-                    <h3>Modura Print</h3>
+                    <h3>DreamBrixy Print</h3>
                     <p>One-off 3D printed models made from your words or photos, in the material and size you choose.</p>
                 </div>
             </div>
@@ -388,12 +432,12 @@
             <ul class="dont-list">
                 <li>Don’t use another toy brand’s name, logo or slogans, even in descriptions. Say “brick set” or “brick-built”.</li>
                 <li>Don’t pair bright red with yellow as a main color scheme.</li>
-                <li>Don’t use another brand’s figures or characters in Modura’s own graphics.</li>
+                <li>Don’t use another brand’s figures or characters in DreamBrixy’s own graphics.</li>
             </ul>
         </section>
 
         <footer>
-            <p>Demo Mode: Modura is a prototype. No real orders, makers or payments.</p>
+            <p>Demo Mode: DreamBrixy is a prototype. No real orders, makers or payments.</p>
             <a href="index.html">Back to home</a>
         </footer>
     </div>

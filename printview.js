@@ -1,5 +1,5 @@
 /*
- * Modura 3D print viewer.
+ * DreamBrixy 3D print viewer.
  * Draws a printable object made of smooth shapes, with fine layer lines like a real 3D print.
  * Uses the same three.js loader as the brick viewer (ModuraModel.load).
  *
@@ -413,7 +413,7 @@ const ModuraPrintView = (() => {
         dispose(object);
         const buffer = new ArrayBuffer(84 + tris.length * 50);
         const view = new DataView(buffer);
-        const header = "Modura demo model, millimeters, Y up";
+        const header = "DreamBrixy demo model, millimeters, Y up";
         for (let i = 0; i < header.length; i++) view.setUint8(i, header.charCodeAt(i));
         view.setUint32(80, tris.length, true);
         const k = 10 * scale;

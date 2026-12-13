@@ -1,5 +1,5 @@
 /*
- * Modura Bricks studio: text design request.
+ * DreamBrixy Bricks studio: text design request.
  * With AI available (Claude preview, see ai.js) Claude designs an original set from the request.
  * Otherwise the request is read with keyword matching (English and Turkish),
  * mapped to one of five prepared themes, and shown with its colors.
@@ -577,8 +577,8 @@ function resultsFromAI(text, ai) {
     const sizeOf = v => v.sizeKey || v.size || "medium";
     const sizeRatio = v => SIZE_FACTOR[sizeOf(v)] / SIZE_FACTOR[v.size || "medium"];
     // ---------- Price estimate ----------
-    // Priced by the maker who produces modular sets on Modura (Demo Mode): every part at the maker's
-    // catalog price, plus the maker's kit fee and shipping. The digital design fee is Modura's.
+    // Priced by the maker who produces modular sets on DreamBrixy (Demo Mode): every part at the maker's
+    // catalog price, plus the maker's kit fee and shipping. The digital design fee is DreamBrixy's.
     // Before the 3D model is ready, a sample model of the same size gives a first estimate.
     const TYPICAL_SAMPLE = { small: "studio", medium: "space", large: "castle" };
 
@@ -606,7 +606,7 @@ function resultsFromAI(text, ai) {
             ? `Estimated for the ${SIZE_NAMES[sizeOf(v)].toLowerCase()} size with ${e.supplierName}'s prices. Ready in about ${e.leadDays} working day${e.leadDays > 1 ? "s" : ""}.`
             : "A first estimate. It becomes exact for this design when the 3D model is ready.";
         $("priceRows").innerHTML = [
-            ["Digital design fee", `Modura: the ${v.mode === "ai" ? "AI design" : "matched design"}, 3D model and instructions`, e.designFee],
+            ["Digital design fee", `DreamBrixy: the ${v.mode === "ai" ? "AI design" : "matched design"}, 3D model and instructions`, e.designFee],
             ["Estimated production cost", `${e.supplierName}: ${e.count} parts ${money(e.partsCost)}, kit and packing ${money(e.kitFee)}`, e.production],
             ["Shipping fee", `${e.supplierName}, to your door`, e.shipping]
         ].map(([label, note, value]) => `<tr><td>${label}<small>${Modura.escape(note)}</small></td><td class="qty-col">${money(value)}</td></tr>`).join("")

@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modura: place your order</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <title>DreamBrixy: place your order</title>
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
     <script src="i18n.js"></script>
@@ -92,7 +94,7 @@
     <div class="container">
 
         <div class="brand-bar">
-            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <a class="logo" href="index.html"><img class="brand-icon" src="assets/dreambrixy-icon-160.png" alt="">DreamBrixy</a>
             <nav class="site-nav" aria-label="Main">
                 <a href="bricks.html">Bricks studio</a>
                 <a href="print.html">Print studio</a>
@@ -132,7 +134,7 @@
                     <div id="itemDetails" class="details"></div>
 
                     <div class="totals" aria-live="polite">
-                        <div id="designRow" hidden><span>Digital design fee <small class="hint">Modura</small></span><span id="designFee"></span></div>
+                        <div id="designRow" hidden><span>Digital design fee <small class="hint">DreamBrixy</small></span><span id="designFee"></span></div>
                         <div><span id="lineLabel">Price</span><span id="subtotal"></span></div>
                         <div><span id="shipLabel">Shipping</span><span id="shipping"></span></div>
                         <div class="grand"><span id="totalLabel">Total</span><span id="total"></span></div>
@@ -221,7 +223,7 @@
         </section>
 
         <footer>
-            <p>Demo Mode: Modura is a prototype. No real orders, makers or payments; nothing is charged.</p>
+            <p>Demo Mode: DreamBrixy is a prototype. No real orders, makers or payments; nothing is charged.</p>
             <span class="footer-links"><a href="privacy.html">Privacy and your designs</a> <a href="brand.html">Brand guide</a></span>
         </footer>
 
@@ -265,7 +267,7 @@
             const digital = item.purchase === "digital" && !!item.digital;
             const market = !digital && !!item.pricing && typeof ModuraMarket === "object";
             if (digital) {
-                document.title = "Modura: buy the design files";
+                document.title = "DreamBrixy: buy the design files";
                 $("checkoutTitle").textContent = "Buy the design files";
                 $("checkoutIntro").textContent = "Get the design pack for this design. Nothing is made or shipped, so no address is needed.";
                 $("placeButton").textContent = item.digital.price ? `Buy the design pack, ${Modura.money(item.digital.price)}` : "Get the design pack, included with Premium";
@@ -281,20 +283,20 @@
             }
             const maker = market ? (ModuraMarket.supplier(item.pricing.supplierId) || ModuraMarket.supplierFor(item.pricing.category)) : null;
             if (market) {
-                document.title = "Modura: send your production request";
+                document.title = "DreamBrixy: send your production request";
                 $("checkoutTitle").textContent = "Send your production request";
-                $("checkoutIntro").textContent = `Check your design and add your details. ${maker.company}, the maker on Modura, reviews the request and confirms the price.`;
+                $("checkoutIntro").textContent = `Check your design and add your details. ${maker.company}, the maker on DreamBrixy, reviews the request and confirms the price.`;
                 $("placeButton").textContent = "Send production request";
                 $("designRow").hidden = false;
                 $("shipLabel").textContent = "Shipping fee";
                 $("totalLabel").textContent = "Total estimated price";
                 $("estimateNote").textContent = `This is an estimate, not a production quote. ${maker.company} either confirms it or sends you a quote, which you can accept or decline under My orders. Demo Mode.`;
                 $("estimateNote").hidden = false;
-                $("paymentNote").textContent = "Nothing is charged when you send the request. Payment is taken when the maker confirms your estimate or you accept their quote, and Modura holds it until delivery. In this demo nothing is ever charged.";
+                $("paymentNote").textContent = "Nothing is charged when you send the request. Payment is taken when the maker confirms your estimate or you accept their quote, and DreamBrixy holds it until delivery. In this demo nothing is ever charged.";
                 $("paymentNote").hidden = false;
                 $("cardNote").textContent = "No card details needed in the demo.";
             } else if (isPrint) {
-                document.title = "Modura: request your print";
+                document.title = "DreamBrixy: request your print";
                 $("checkoutTitle").textContent = "Request your print";
                 $("checkoutIntro").textContent = "Check your print details, add your details and choose how to receive it. Printing starts after the request.";
                 $("placeButton").textContent = "Send print request";

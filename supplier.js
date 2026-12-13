@@ -1,5 +1,5 @@
 /*
- * Modura partner panel (Demo Mode).
+ * DreamBrixy partner panel (Demo Mode).
  * Reads and writes the shared marketplace in market.js, so changes show up on the customer pages
  * in the same browser: catalog and print prices feed the customer's estimate, quotes and status
  * changes appear in the customer's "My orders".
@@ -103,10 +103,10 @@
     function approvalNotice() {
         if (M.isActive(me)) return "";
         const text = me.approval === "pending"
-            ? "<b>Your application is waiting for Modura's approval.</b> You can set up your catalog and prices now. Customers see you once you're approved. Demo Mode: approve it yourself in the Admin view of the demo bar."
+            ? "<b>Your application is waiting for DreamBrixy's approval.</b> You can set up your catalog and prices now. Customers see you once you're approved. Demo Mode: approve it yourself in the Admin view of the demo bar."
             : me.approval === "rejected"
-                ? `<b>Your application wasn't approved.</b> ${esc(me.approvalNote || "")} Contact Modura to apply again (Demo Mode).`
-                : `<b>Your account is paused by Modura.</b> ${esc(me.approvalNote || "")} Customers can't choose you for now (Demo Mode).`;
+                ? `<b>Your application wasn't approved.</b> ${esc(me.approvalNote || "")} Contact DreamBrixy to apply again (Demo Mode).`
+                : `<b>Your account is paused by DreamBrixy.</b> ${esc(me.approvalNote || "")} Customers can't choose you for now (Demo Mode).`;
         return `<div class="notice" style="margin-bottom: 16px;">${text}</div>`;
     }
 
@@ -120,7 +120,7 @@
         const hello = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
         $("view").innerHTML = `
-            ${head(`${hello}, ${esc(firstName(me.contact))}`, `${esc(me.company)} on Modura. Requests from customers, your sales and what you earn.`)}
+            ${head(`${hello}, ${esc(firstName(me.contact))}`, `${esc(me.company)} on DreamBrixy. Requests from customers, your sales and what you earn.`)}
             ${approvalNotice()}
             ${fresh && M.isActive(me) ? `<div class="notice" style="margin-bottom: 16px;"><b>Your partner account is ready.</b> Check your prices in ${me.categories.includes("modular") ? `<a href="#catalog">Parts catalog</a>` : ""}${me.categories.length > 1 ? " and " : ""}${me.categories.includes("printing") ? `<a href="#printing">3D printing</a>` : ""}, then turn on <a href="#profile">Receive new customer requests</a> to get the next customer requests in this demo.</div>` : ""}
             <div class="kpis">
@@ -195,7 +195,7 @@
         const parts = [
             ["Your earnings", `Product price minus ${myPct()}, plus shipping`, s.payout, "var(--chart-mine)"],
             ["Platform commission", `${myPct()} of the product price`, s.commission, "var(--chart-platform)"],
-            ["Digital design fees", "Kept by Modura for the AI design", s.designFees, "var(--line)"]
+            ["Digital design fees", "Kept by DreamBrixy for the AI design", s.designFees, "var(--line)"]
         ];
         const total = parts.reduce((a, p) => a + p[2], 0) || 1;
         el.innerHTML = `
@@ -362,7 +362,7 @@
                 <h2>${o.status === "Pending Request" ? "Customer's estimate" : quoted ? "Your quote" : "Order amount"}</h2>
                 <p class="sub">${o.status === "Pending Request" ? "Calculated from your prices when the customer sent the request. Not a binding quote." : "Payment: " + esc(M.paymentStatus(o))}</p>
                 <div class="money">
-                    <div><span>Digital design fee <small class="hint">(to Modura)</small></span><span>${money(f.designFee)}</span></div>
+                    <div><span>Digital design fee <small class="hint">(to DreamBrixy)</small></span><span>${money(f.designFee)}</span></div>
                     <div><span>Production${o.totals.qty > 1 ? ` (${o.totals.qty} pieces)` : ""}</span><span>${money(prod)}</span></div>
                     <div><span>Shipping</span><span>${money(ship)}</span></div>
                     <div class="sum"><span>Customer pays</span><span>${money(f.designFee + prod + ship)}</span></div>
@@ -955,11 +955,11 @@
         const ex = sold[0];
         const exF = ex ? M.finance(ex) : null;
         $("view").innerHTML = `
-            ${head("Earnings and commission", `The digital design fee belongs to Modura. The physical product belongs to you, minus the platform commission (${myPct()} on your plan). Shipping goes to you.`)}
+            ${head("Earnings and commission", `The digital design fee belongs to DreamBrixy. The physical product belongs to you, minus the platform commission (${myPct()} on your plan). Shipping goes to you.`)}
             <div class="kpis">
                 <div class="kpi"><span>Sales volume</span><b>${money(total("amount"))}</b><small>${sold.length} accepted orders</small></div>
-                <div class="kpi"><span>Design fees, to Modura</span><b>${money(total("designFee"))}</b><small>AI design and 3D preview</small></div>
-                <div class="kpi"><span>Commission, to Modura</span><b>${money(total("commission"))}</b><small>On ${money(total("production"))} product sales</small></div>
+                <div class="kpi"><span>Design fees, to DreamBrixy</span><b>${money(total("designFee"))}</b><small>AI design and 3D preview</small></div>
+                <div class="kpi"><span>Commission, to DreamBrixy</span><b>${money(total("commission"))}</b><small>On ${money(total("production"))} product sales</small></div>
                 <div class="kpi mine"><span>Your earnings</span><b>${money(total("payout"))}</b><small>Incl. ${money(total("shipping"))} shipping</small></div>
             </div>
             ${ex ? `
@@ -974,11 +974,11 @@
                 <div class="split-rows">
                     <div><i style="background: var(--chart-mine)"></i><span>To you<small>Product ${money(exF.production)} − commission ${money(exF.commission)} + shipping ${money(exF.shipping)}</small></span><b>${money(exF.payout)}</b></div>
                     <div><i style="background: var(--chart-platform)"></i><span>Platform commission<small>${pctOf(exF.rate)} of the product price</small></span><b>${money(exF.commission)}</b></div>
-                    <div><i style="background: var(--line)"></i><span>Digital design fee<small>Belongs to Modura</small></span><b>${money(exF.designFee)}</b></div>
+                    <div><i style="background: var(--line)"></i><span>Digital design fee<small>Belongs to DreamBrixy</small></span><b>${money(exF.designFee)}</b></div>
                 </div>
             </section>` : ""}
             <div class="table-wrap"><table class="data">
-                <thead><tr><th>Order</th><th>Status</th><th class="num">Order value</th><th class="num">Design fee<br><small>to Modura</small></th><th class="num">Product</th><th class="num">Commission<br><small>by plan</small></th><th class="num">Shipping</th><th class="num">You receive</th><th>Payment</th></tr></thead>
+                <thead><tr><th>Order</th><th>Status</th><th class="num">Order value</th><th class="num">Design fee<br><small>to DreamBrixy</small></th><th class="num">Product</th><th class="num">Commission<br><small>by plan</small></th><th class="num">Shipping</th><th class="num">You receive</th><th>Payment</th></tr></thead>
                 <tbody>${rows.map(o => {
                     const f = M.finance(o);
                     const x = o.status === "Cancelled";
@@ -1003,7 +1003,7 @@
     function plans() {
         const PLANS = ModuraPlatform.plans();
         $("view").innerHTML = `
-            ${head("Partnership plans", "Three ways to work with Modura. These show future revenue models: example prices, nothing is charged in this demo.")}
+            ${head("Partnership plans", "Three ways to work with DreamBrixy. These show future revenue models: example prices, nothing is charged in this demo.")}
             <div class="plans">
                 ${PLANS.map(p => `
                     <section class="plan${me.plan === p.id ? " current" : ""}" aria-labelledby="plan-${p.id}">
@@ -1027,7 +1027,7 @@
         }));
         $("view").querySelectorAll("[data-contact]").forEach(b => b.addEventListener("click", () => {
             ModuraPlatform.addLead("enterprise", { company: me.company, name: me.contact, email: me.email, country: me.country, interest: ["White label", "API"], message: "Requested from the partner panel" });
-            $("planNote").innerHTML = "<b>Demo Mode: request saved for the admin dashboard.</b> Nobody is contacted. In a live version the Modura team would get in touch about licensing and API access.";
+            $("planNote").innerHTML = "<b>Demo Mode: request saved for the admin dashboard.</b> Nobody is contacted. In a live version the DreamBrixy team would get in touch about licensing and API access.";
             $("planNote").hidden = false;
         }));
     }
@@ -1062,7 +1062,7 @@
                 <div class="stack">
                     <section class="card">
                         <h2>Receive new customer requests</h2>
-                        <p class="sub">${M.isActive(me) ? "Customers compare all approved makers. The partner switched on here is the default maker for a category, whose prices the studios show first." : "Available once Modura approves your account."}</p>
+                        <p class="sub">${M.isActive(me) ? "Customers compare all approved makers. The partner switched on here is the default maker for a category, whose prices the studios show first." : "Available once DreamBrixy approves your account."}</p>
                         ${["modular", "printing"].filter(c => me.categories.includes(c)).map(c => `
                             <div class="money" style="margin-bottom: 12px;"><div>
                                 <span><b>${M.CATEGORIES[c].name}</b><br><small class="hint">Now: ${esc(M.supplierFor(c).company)}</small></span>

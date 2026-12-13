@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modura: my orders</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <title>DreamBrixy: my orders</title>
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
     <script src="i18n.js"></script>
@@ -288,7 +290,7 @@
     <div class="container">
 
         <div class="brand-bar">
-            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <a class="logo" href="index.html"><img class="brand-icon" src="assets/dreambrixy-icon-160.png" alt="">DreamBrixy</a>
             <nav class="site-nav" aria-label="Main">
                 <a href="bricks.html">Bricks studio</a>
                 <a href="print.html">Print studio</a>
@@ -371,7 +373,7 @@
                         <div><span>Shipping</span><span>${money(q.shipping)}</span></div>
                         <div class="sum"><span>Quoted total</span><span>${money(total)}</span></div>
                     </div>
-                    <p class="hint">${diff === 0 ? "Same as your estimate" : diff > 0 ? `${money(diff)} more than your estimate` : `${money(-diff)} less than your estimate`}. Ready in about ${q.leadDays} working days. Accepting takes the demo payment, held by Modura until delivery.</p>
+                    <p class="hint">${diff === 0 ? "Same as your estimate" : diff > 0 ? `${money(diff)} more than your estimate` : `${money(-diff)} less than your estimate`}. Ready in about ${q.leadDays} working days. Accepting takes the demo payment, held by DreamBrixy until delivery.</p>
                     <div class="row-actions">
                         <button type="button" class="act" data-accept="${e(o.id)}">Accept quote, ${money(total)}</button>
                         <button type="button" class="act secondary" data-decline="${e(o.id)}">Decline quote</button>
@@ -384,7 +386,7 @@
             return `
                 <div class="order-more">
                     <div class="mini-money">
-                        <div><span>Digital design fee <small>Modura</small></span><span>${money(f.designFee)}</span></div>
+                        <div><span>Digital design fee <small>DreamBrixy</small></span><span>${money(f.designFee)}</span></div>
                         <div><span>Production${o.totals.qty > 1 ? `, ${o.totals.qty} pieces` : ""} <small>${e(makerName(o))}</small></span><span>${money(f.production)}</span></div>
                         <div><span>Shipping fee</span><span>${money(f.shipping)}</span></div>
                         <div class="sum"><span>${o.paidAt ? "Total" : "Total estimated price"}</span><span>${money(f.amount)}</span></div>

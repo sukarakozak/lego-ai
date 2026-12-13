@@ -1,5 +1,5 @@
 /*
- * Modura photo picker, shared by the studios.
+ * DreamBrixy photo picker, shared by the studios.
  * Takes a photo from a file input or a drop, shrinks it in the browser (max 1024 px, JPEG)
  * and keeps it in memory. Nothing is uploaded; the studio decides where it goes (only to Claude).
  */

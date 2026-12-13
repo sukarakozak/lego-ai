@@ -1,5 +1,5 @@
 /*
- * Modura admin dashboard (Demo Mode): users, maker approvals, orders, commission and fees,
+ * DreamBrixy admin dashboard (Demo Mode): users, maker approvals, orders, commission and fees,
  * subscriptions, leads and platform revenue. Reads and changes the shared demo data in this browser.
  */
 {
@@ -80,7 +80,7 @@
         const pending = M.suppliers().filter(s => s.approval === "pending");
         const openOrders = M.orders().filter(o => ["Pending Request", "Quote Sent"].includes(o.status)).length;
         $("view").innerHTML = `
-            ${head("Platform overview", "Modura earns from its design software: design fees, digital design packs, commission on orders made by partner makers, and software subscriptions.")}
+            ${head("Platform overview", "DreamBrixy earns from its design software: design fees, digital design packs, commission on orders made by partner makers, and software subscriptions.")}
             ${pending.length ? `<div class="notice" style="margin-bottom: 16px;"><b>${pending.length} maker${pending.length > 1 ? "s are" : " is"} waiting for approval.</b> <a href="#makers">Review applications</a></div>` : ""}
             <div class="kpis">
                 <div class="kpi mine"><span>Platform revenue</span><b>${money(platformTotal)}</b><small>Design fees, packs and commission</small></div>
@@ -99,8 +99,8 @@
         weekly($("weekly"), r.list);
         const parts = [
             ["To makers", "Product minus commission, plus shipping", r.payouts, "var(--chart-modular)"],
-            ["Design fees and packs", "Modura's design software", r.designFees + r.digitalSales, "var(--chart-mine)"],
-            ["Commission", "Modura, by maker plan", r.commission, "var(--chart-printing)"]
+            ["Design fees and packs", "DreamBrixy's design software", r.designFees + r.digitalSales, "var(--chart-mine)"],
+            ["Commission", "DreamBrixy, by maker plan", r.commission, "var(--chart-printing)"]
         ];
         $("split").innerHTML = `
             <div class="split-bar">${parts.map(p => `<span style="flex: ${p[2]}; background: ${p[3]}" data-tip="${esc(p[0])}: ${money(p[2])}"></span>`).join("")}</div>
@@ -238,7 +238,7 @@
             route();
         }));
         $("view").querySelectorAll("[data-pause]").forEach(b => b.addEventListener("click", () => {
-            M.setApproval(b.closest("[data-id]").dataset.id, "paused", "Paused by the Modura team.");
+            M.setApproval(b.closest("[data-id]").dataset.id, "paused", "Paused by the DreamBrixy team.");
             route();
         }));
         $("view").querySelectorAll("[data-reject]").forEach(b => b.addEventListener("click", () => {
@@ -267,13 +267,13 @@
         const all = M.orders().slice().sort((a, b) => b.placedAt - a.placedAt);
         const list = all.filter(groups[orderFilter]);
         $("view").innerHTML = `
-            ${head("Orders", "Every request, order and design pack on the platform, with the commission Modura keeps on each.")}
+            ${head("Orders", "Every request, order and design pack on the platform, with the commission DreamBrixy keeps on each.")}
             <div class="toolbar" role="group" aria-label="Filter orders">
                 ${[["all", "All"], ["open", "Waiting"], ["active", "In progress"], ["done", "Delivered"], ["digital", "Design packs"], ["cancelled", "Cancelled"]].map(([k, t]) =>
                     `<button type="button" class="chip-filter" data-filter="${k}" aria-pressed="${orderFilter === k}">${t} (${all.filter(groups[k]).length})</button>`).join("")}
             </div>
             <div class="table-wrap"><table class="data">
-                <thead><tr><th>Order</th><th>Design</th><th>Customer</th><th>Maker</th><th>Status</th><th class="num">Order value</th><th class="num">Commission</th><th class="num">Modura keeps</th></tr></thead>
+                <thead><tr><th>Order</th><th>Design</th><th>Customer</th><th>Maker</th><th>Status</th><th class="num">Order value</th><th class="num">Commission</th><th class="num">DreamBrixy keeps</th></tr></thead>
                 <tbody>${list.map(o => {
                     const f = M.finance(o);
                     const counts = sold(o);
@@ -295,7 +295,7 @@
         const field = (id, labelText, value, isPct = false, step = "0.5") => `
             <div${isPct ? ' class="pct"' : ""}><label for="${id}">${labelText}</label><input id="${id}" type="number" min="0" step="${isPct ? "0.5" : step}" value="${isPct ? Math.round(value * 1000) / 10 : value}"></div>`;
         $("view").innerHTML = `
-            ${head("Commission and fees", "Set what Modura charges. Changes apply to new estimates and requests right away; orders already placed keep their rate.")}
+            ${head("Commission and fees", "Set what DreamBrixy charges. Changes apply to new estimates and requests right away; orders already placed keep their rate.")}
             <form id="feeForm" novalidate>
                 <section class="card" style="margin-bottom: 16px;"><h2>Commission by maker plan</h2><p class="sub">Taken from the product price only. Shipping and the design fee aren't included.</p>
                     <div class="rate-grid">
@@ -303,7 +303,7 @@
                         ${field("rBusiness", "Business SaaS", st.rates.business, true)}
                         ${field("rEnterprise", "Enterprise / White Label", st.rates.enterprise, true)}
                     </div></section>
-                <section class="card" style="margin-bottom: 16px;"><h2>Design software fees</h2><p class="sub">Kept by Modura in full.</p>
+                <section class="card" style="margin-bottom: 16px;"><h2>Design software fees</h2><p class="sub">Kept by DreamBrixy in full.</p>
                     <div class="rate-grid">
                         ${field("dAi", "Design fee, AI design ($)", st.designFee.ai)}
                         ${field("dDemo", "Design fee, matched design ($)", st.designFee.demo)}
@@ -325,7 +325,7 @@
         const val = id => Math.max(0, Number($(id).value) || 0);
         const example = () => {
             const rate = val("rMarket") / 100;
-            $("feeExample").innerHTML = `<b>Example:</b> an AI-designed set with a $30.00 product price and $6.00 shipping. The customer pays ${money(val("dAi") + 36)}. Modura keeps ${money(val("dAi") + 30 * rate)} (design fee ${money(val("dAi"))} and commission ${money(30 * rate)}); a Marketplace maker receives ${money(30 - 30 * rate + 6)}.`;
+            $("feeExample").innerHTML = `<b>Example:</b> an AI-designed set with a $30.00 product price and $6.00 shipping. The customer pays ${money(val("dAi") + 36)}. DreamBrixy keeps ${money(val("dAi") + 30 * rate)} (design fee ${money(val("dAi"))} and commission ${money(30 * rate)}); a Marketplace maker receives ${money(30 - 30 * rate + 6)}.`;
         };
         example();
         $("feeForm").addEventListener("input", example);
@@ -357,7 +357,7 @@
         const mrr = list.filter(M.isActive).reduce((s, x) => s + (st.planPrices[x.plan] || 0), 0) + premMonthly;
         const count = id => list.filter(s => s.plan === id && M.isActive(s)).length;
         $("view").innerHTML = `
-            ${head("Subscriptions", "Makers pay for Modura's software by plan. Demo Mode: nobody is billed.")}
+            ${head("Subscriptions", "Makers pay for DreamBrixy's software by plan. Demo Mode: nobody is billed.")}
             <div class="kpis">
                 <div class="kpi mine"><span>Monthly subscription revenue</span><b>${money(mrr)}</b><small>Makers and Premium, example prices</small></div>
                 <div class="kpi"><span>Premium customers</span><b>${prem ? 1 : 0}</b><small>${prem ? `This browser, ${prem.period}, ${money(premMonthly)} a month` : `${money(st.premium.monthly)} a month or ${money(st.premium.yearly)} a year`}</small></div>

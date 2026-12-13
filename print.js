@@ -1,5 +1,5 @@
 /*
- * Modura Print studio: text and photo request.
+ * DreamBrixy Print studio: text and photo request.
  * With AI (Claude preview, see ai.js) Claude designs an object to print from the words and/or photo.
  * Without AI the words are matched to seven prepared print categories (English and Turkish).
  */
@@ -217,7 +217,7 @@ function readPrintRequest(text) {
     };
     const materialOf = () => MATERIAL_INFO[custom.material] || MATERIAL_INFO.PLA;
 
-    // What the maker who prints for Modura offers right now (set in their partner panel, Demo Mode)
+    // What the maker who prints for DreamBrixy offers right now (set in their partner panel, Demo Mode)
     const maker = () => ModuraMarket.supplierFor("printing");
     const makerSettings = () => ModuraMarket.printSettings(maker().id);
     function offered() {
@@ -365,7 +365,7 @@ function readPrintRequest(text) {
 
     // ---------- Price estimate ----------
     // Priced with the maker's own settings (Demo Mode): price per gram of the material, printer hour,
-    // finishing, painting per extra color, minimum fee and shipping. The digital design fee is Modura's.
+    // finishing, painting per extra color, minimum fee and shipping. The digital design fee is DreamBrixy's.
     // The weight comes from the model's shape: a solid outer wall and a light infill (resin is hollowed).
 
     function hoursText(h) {
@@ -398,7 +398,7 @@ function readPrintRequest(text) {
         const parts = [`${e.material} ${money(e.materialCost)}`, `printer time ${money(e.machine)}`, `finishing ${money(e.finishing)}`];
         if (extra) parts.push(`painting ${extra} extra color${extra > 1 ? "s" : ""} ${money(e.painting)}`);
         $("priceRows").innerHTML = [
-            ["Digital design fee", `Modura: the ${current && current.mode === "ai" ? "AI design" : "matched design"} and 3D model`, e.designFee],
+            ["Digital design fee", `DreamBrixy: the ${current && current.mode === "ai" ? "AI design" : "matched design"} and 3D model`, e.designFee],
             ["Estimated production cost", `${e.supplierName}: ${parts.join(", ")}${e.minFeeApplied ? `. Minimum production fee ${money(e.minFee)} applies` : ""}`, e.production],
             ["Shipping fee", `${e.supplierName}, to your door`, e.shipping]
         ].map(([label, note, value]) => `<tr><td>${label}<small>${Modura.escape(note)}</small></td><td class="qty-col">${money(value)}</td></tr>`).join("")

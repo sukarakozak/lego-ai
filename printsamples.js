@@ -1,5 +1,5 @@
 /*
- * Modura Print sample models, one per prepared category (see print.js).
+ * DreamBrixy Print sample models, one per prepared category (see print.js).
  * Shapes as in printview.js; units are centimeters.
  * role "main" takes the first chosen color, role "accent" the second (if there is one).
  */

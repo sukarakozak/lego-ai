@@ -1,5 +1,5 @@
 /*
- * Modura AI design layer.
+ * DreamBrixy AI design layer.
  * Inside the Claude preview, the page can ask Claude to design a set (window.claude, "sample" capability).
  * Anywhere else (for example GitHub Pages) this resolves to "not available" and the studio
  * falls back to its keyword demo. To use another AI provider on the public site later,
@@ -39,7 +39,7 @@ const ModuraAI = (() => {
             .map(([key, t]) => `- ${key}: ${t.title} (${t.theme})`)
             .join("\n");
 
-        return `You are the design assistant of Modura Bricks, a studio that turns people's ideas into custom toy brick sets.
+        return `You are the design assistant of DreamBrixy Bricks, a studio that turns people's ideas into custom toy brick sets.
 
 Design three different variations of an original brick set from the customer's request${hasImage ? " and the attached photo" : ""}.
 The variations take the same idea in clearly different directions, for example a classic version, a bolder or more detailed version, and a smaller or playful version. Each has its own title, colors and contents.
@@ -220,7 +220,7 @@ Answer with JSON only: {"parts": [ ... ]}`;
 
     function printPrompt(request, categories, hasImage) {
         const list = Object.entries(categories).map(([key, c]) => `- ${key}: ${c.title}`).join("\n");
-        return `You are the design assistant of Modura Print, a studio that 3D prints one-off objects from people's ideas.
+        return `You are the design assistant of DreamBrixy Print, a studio that 3D prints one-off objects from people's ideas.
 
 Design one original object to 3D print from the customer's request${hasImage ? " and the attached photo" : ""}.
 ${hasImage ? "The photo shows what the customer wants printed. Base the design on its subject, shape and colors; the words add details. If the words are empty, design from the photo alone.\n" : ""}

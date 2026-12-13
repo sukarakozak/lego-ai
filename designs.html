@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modura: my designs</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <title>DreamBrixy: my designs</title>
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
     <script src="i18n.js"></script>
@@ -49,7 +51,7 @@
     <div class="container">
 
         <div class="brand-bar">
-            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <a class="logo" href="index.html"><img class="brand-icon" src="assets/dreambrixy-icon-160.png" alt="">DreamBrixy</a>
             <nav class="site-nav" aria-label="Main">
                 <a href="bricks.html">Bricks studio</a>
                 <a href="print.html">Print studio</a>
@@ -321,7 +323,7 @@
                 <div class="shared-page">
                     <section class="card"><div class="viewer" id="sharedViewer"><img src="${e(d.item.image)}" alt=""></div><p class="hint" style="margin-top: 8px;">Drag to turn the model.</p></section>
                     <section class="card"><h2>About this design</h2><dl class="facts" style="margin-top: 10px;">${facts.map(r => `<dt>${e(r.label)}</dt><dd>${e(r.value)}</dd>`).join("")}</dl>
-                        <p class="notice" style="margin-top: 14px;">Designed on Modura. Not checked by a maker, so it isn't confirmed as ready for production.</p>
+                        <p class="notice" style="margin-top: 14px;">Designed on DreamBrixy. Not checked by a maker, so it isn't confirmed as ready for production.</p>
                         <div class="btn-row" style="margin-top: 14px;"><a class="btn" href="designs.html" style="text-decoration: none;">Back to My designs</a></div></section>
                 </div>`;
             ModuraModel.load().then(() => {

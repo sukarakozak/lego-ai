@@ -1,4 +1,4 @@
-/* Modura brand tokens — see brand.html for usage */
+/* DreamBrixy brand tokens — see brand.html for usage */
 /* Bricolage Grotesque (SIL OFL 1.1), hosted locally: assets/fonts */
 @font-face {
     font-family: "Bricolage Grotesque Variable";
@@ -142,6 +142,12 @@ a {
 
 .logo img {
     width: 34px;
+    height: 34px;
+}
+
+/* DreamBrixy icon: keep the artwork's own proportions */
+.logo img.brand-icon {
+    width: auto;
     height: 34px;
 }
 

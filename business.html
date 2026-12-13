@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modura for businesses: AI design software</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <title>DreamBrixy Business: AI design software</title>
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
     <script src="i18n.js"></script>
@@ -84,7 +86,7 @@
     <div class="container">
 
         <div class="brand-bar">
-            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <a class="logo" href="index.html"><img class="brand-icon" src="assets/dreambrixy-icon-160.png" alt="">DreamBrixy</a>
             <nav class="site-nav" aria-label="Main">
                 <a href="bricks.html">Bricks studio</a>
                 <a href="print.html">Print studio</a>
@@ -99,22 +101,22 @@
             <div>
                 <span class="studio-tag panel-tag">For businesses</span>
                 <h1 style="margin-top: 14px;">AI design software for anyone who makes things</h1>
-                <p>Modura turns a customer's words or photo into a buildable design with a parts list or a 3D file, and prices it with your own catalog. Use it on the Modura marketplace, inside your own shop, or through the API. Production stays with you or your partners.</p>
+                <p>DreamBrixy turns a customer's words or photo into a buildable design with a parts list or a 3D file, and prices it with your own catalog. Use it on the DreamBrixy marketplace, inside your own shop, or through the API. Production stays with you or your partners.</p>
                 <div class="link-buttons">
                     <a href="#contact" data-tab="demo">Request a business demo</a>
                     <a class="secondary" href="#contact" data-tab="partner">Become a partner</a>
                 </div>
             </div>
-            <ol class="pipeline" aria-label="How Modura works for a business">
-                <li><span class="ic" aria-hidden="true">AI</span><span><b>Your customer describes an idea</b><span>In words or with a photo, in your shop or on Modura.</span></span></li>
-                <li><span class="ic" aria-hidden="true">≡</span><span><b>Modura designs and prices it</b><span>3D model, parts list or print file, priced with your catalog and machine rates.</span></span></li>
+            <ol class="pipeline" aria-label="How DreamBrixy works for a business">
+                <li><span class="ic" aria-hidden="true">AI</span><span><b>Your customer describes an idea</b><span>In words or with a photo, in your shop or on DreamBrixy.</span></span></li>
+                <li><span class="ic" aria-hidden="true">≡</span><span><b>DreamBrixy designs and prices it</b><span>3D model, parts list or print file, priced with your catalog and machine rates.</span></span></li>
                 <li><span class="ic" aria-hidden="true">✓</span><span><b>Your workshop makes it</b><span>Accept, quote or decline in the partner panel, then ship.</span></span></li>
             </ol>
         </section>
 
         <section class="biz-section" aria-labelledby="offersTitle">
-            <h2 id="offersTitle">Four ways to use Modura</h2>
-            <p>Modura's product is the design software. Physical production is always done by independent partners.</p>
+            <h2 id="offersTitle">Four ways to use DreamBrixy</h2>
+            <p>DreamBrixy's product is the design software. Physical production is always done by independent partners.</p>
             <div class="offers">
                 <article class="offer">
                     <h3>Software subscription</h3>
@@ -128,7 +130,7 @@
                 </article>
                 <article class="offer">
                     <h3>White label</h3>
-                    <p>The Modura designer under your name, colors and domain, embedded in your website.</p>
+                    <p>The DreamBrixy designer under your name, colors and domain, embedded in your website.</p>
                     <ul><li>Your brand</li><li>Embeddable widget</li><li>Single sign-on</li></ul>
                 </article>
                 <article class="offer">
@@ -254,7 +256,7 @@
                     </fieldset>
                     <p id="partnerError" class="form-error" role="alert" hidden></p>
                     <button type="submit">Apply as a partner</button>
-                    <p class="demo-note">Modura reviews new partners before customers see them. Demo Mode: approve your application yourself in the Admin view.</p>
+                    <p class="demo-note">DreamBrixy reviews new partners before customers see them. Demo Mode: approve your application yourself in the Admin view.</p>
                 </form>
 
                 <div id="sent" class="sent" hidden tabindex="-1"></div>
@@ -290,7 +292,7 @@
                     <div class="mock-input">${bricks ? "A lighthouse on a rocky island, with a red roof…" : "A small planter shaped like a cat…"}</div>
                     <div class="mock-cta" style="background: ${color}">${bricks ? "Design my set" : "Design my print"}</div>
                 </div>
-                <p class="mock-foot">Powered by Modura</p>`;
+                <p class="mock-foot">Powered by DreamBrixy</p>`;
         }
         $("wlColors").addEventListener("click", event => {
             const b = event.target.closest("[data-color]");
@@ -402,7 +404,7 @@
                 phone: $("bPhone").value.trim(), country: $("bCountry").value.trim(), type: $("bType").value, size: $("bSize").value,
                 interest, message: $("bMessage").value.trim()
             });
-            sent(`<h3>Demo request saved</h3><p class="hint" style="margin-bottom: 14px;">Thanks, ${e(lead.name)}. In a live version the Modura team would reply to ${e(lead.email)} about ${e(interest.join(", ").toLowerCase())}. Demo Mode: nobody is emailed; the request shows up under Business leads in the Admin view.</p>
+            sent(`<h3>Demo request saved</h3><p class="hint" style="margin-bottom: 14px;">Thanks, ${e(lead.name)}. In a live version the DreamBrixy team would reply to ${e(lead.email)} about ${e(interest.join(", ").toLowerCase())}. Demo Mode: nobody is emailed; the request shows up under Business leads in the Admin view.</p>
                 <div class="btn-row"><a class="btn" href="admin.html#leads" data-admin>See it in the Admin view</a><button type="button" class="btn secondary" id="again">Send another</button></div>`);
             $("again").addEventListener("click", () => { $("demoForm").reset(); showTab("demo"); });
             document.querySelector("[data-admin]").addEventListener("click", () => ModuraPlatform.adminSignIn());

@@ -1,5 +1,5 @@
 /*
- * Modura Demo Mode bar: a small switch on every page to jump between the customer side,
+ * DreamBrixy Demo Mode bar: a small switch on every page to jump between the customer side,
  * the supplier dashboard and the admin dashboard during a presentation, and to reset the demo data.
  * Needs market.js (ModuraMarket).
  */

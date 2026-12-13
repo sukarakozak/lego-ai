@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modura: choose how to get your design</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <title>DreamBrixy: choose how to get your design</title>
+    <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
     <script src="i18n.js"></script>
@@ -66,7 +68,7 @@
     <div class="container">
 
         <div class="brand-bar">
-            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <a class="logo" href="index.html"><img class="brand-icon" src="assets/dreambrixy-icon-160.png" alt="">DreamBrixy</a>
             <nav class="site-nav" aria-label="Main">
                 <a href="bricks.html">Bricks studio</a>
                 <a href="print.html">Print studio</a>
@@ -90,7 +92,7 @@
             <header class="cmp-head">
                 <div>
                     <h1>How do you want it?</h1>
-                    <p>Modura is the design software. Buy the design files and make it yourself, or pick an independent maker to produce it. Makers set their own prices, stock and lead times.</p>
+                    <p>DreamBrixy is the design software. Buy the design files and make it yourself, or pick an independent maker to produce it. Makers set their own prices, stock and lead times.</p>
                 </div>
                 <span class="demo-pill">Demo Mode</span>
             </header>
@@ -182,8 +184,8 @@
             $("packPrice").textContent = ModuraPlatform.premium() ? "Included" : money(packPrice);
             if (ModuraPlatform.premium()) $("buyPack").textContent = "Get the design files, included with Premium";
             const pack = isPrint
-                ? [["3D file (STL)", "To print yourself or at a local print shop"], ["Print sheet", "Material, size and starting settings"], ["Model file (JSON)", "Opens again in Modura"], ["License note", "Personal use"]]
-                : [["Building instructions", "Step by step, bottom to top"], ["Parts list (CSV)", "Colors, quantities and part codes"], ["Model file (JSON)", "Opens again in Modura"], ["License note", "Personal use"]];
+                ? [["3D file (STL)", "To print yourself or at a local print shop"], ["Print sheet", "Material, size and starting settings"], ["Model file (JSON)", "Opens again in DreamBrixy"], ["License note", "Personal use"]]
+                : [["Building instructions", "Step by step, bottom to top"], ["Parts list (CSV)", "Colors, quantities and part codes"], ["Model file (JSON)", "Opens again in DreamBrixy"], ["License note", "Personal use"]];
             $("packList").innerHTML = pack.map(([a, b]) => `<li><b>${a}</b><small>${b}</small></li>`).join("");
             $("buyPack").addEventListener("click", () => {
                 Modura.saveDraft({ ...item, purchase: "digital", digital: { price: packPrice, mode } });
@@ -255,7 +257,7 @@
                 $("makers").innerHTML = sorted.map(o => `
                     <li class="maker${chosen && chosen.id === o.s.id ? " chosen" : ""}" data-id="${e(o.s.id)}">
                         <input type="radio" name="maker" value="${e(o.s.id)}" ${chosen && chosen.id === o.s.id ? "checked" : ""} aria-label="${e(o.s.company)}, ${money(o.total)}">
-                        <span class="mk-name"><b>${e(o.s.company)}</b><small>${e(o.city)}. ${o.done ? `${o.done} delivered in this demo` : "New on Modura"}</small>
+                        <span class="mk-name"><b>${e(o.s.company)}</b><small>${e(o.city)}. ${o.done ? `${o.done} delivered in this demo` : "New on DreamBrixy"}</small>
                             <span class="badges">${o.total === cheapest ? '<span class="badge">Lowest price</span>' : ""}${o.lead === fastest ? '<span class="badge">Ready soonest</span>' : ""}${!o.short ? '<span class="badge good">In stock</span>' : ""}</span></span>
                         <span class="cell"><b>${money(o.total)}</b><small>production ${money(o.est.production)}, shipping ${money(o.est.shipping)}</small></span>
                         <span class="cell"><b>${o.lead} day${o.lead === 1 ? "" : "s"}</b><small>to make</small></span>
