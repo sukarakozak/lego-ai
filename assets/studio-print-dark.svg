@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-label="A dome being 3D printed layer by layer">
+  <rect x="20" y="198" width="280" height="12" rx="4" fill="#C9CEE6"/>
+  <rect x="42.1" y="188" width="235.8" height="8" rx="4.0" fill="#FF5DA2"/>
+  <rect x="42.8" y="179" width="234.4" height="8" rx="4.0" fill="#FF8CC0"/>
+  <rect x="44.2" y="170" width="231.6" height="8" rx="4.0" fill="#FF5DA2"/>
+  <rect x="46.4" y="161" width="227.3" height="8" rx="4.0" fill="#FF8CC0"/>
+  <rect x="49.3" y="152" width="221.4" height="8" rx="4.0" fill="#FF5DA2"/>
+  <rect x="53.1" y="143" width="213.8" height="8" rx="4.0" fill="#FF8CC0"/>
+  <rect x="57.8" y="134" width="204.4" height="8" rx="4.0" fill="#FF5DA2"/>
+  <rect x="63.6" y="125" width="192.8" height="8" rx="4.0" fill="#FF8CC0"/>
+  <rect x="70.7" y="116" width="178.6" height="8" rx="4.0" fill="#FF5DA2"/>
+  <rect x="79.5" y="107" width="161.1" height="8" rx="4.0" fill="#FF8CC0"/>
+  <rect x="90.4" y="98" width="139.1" height="8" rx="4.0" fill="#FF5DA2"/>
+  <rect x="105.0" y="89" width="110.1" height="8" rx="4.0" fill="#FF8CC0"/>
+  <rect x="127.6" y="80" width="35.7" height="8" rx="4.0" fill="#FF5DA2"/>
+  <rect x="20" y="22" width="280" height="8" rx="4" fill="#C9CEE6"/>
+  <rect x="143.2" y="16" width="40" height="44" rx="6" fill="#C9CEE6"/>
+  <rect x="149.2" y="28" width="28" height="4" rx="2" fill="#1A1B3A"/>
+  <path d="M153.2 60 L173.2 60 L166.2 74 L160.2 74 Z" fill="#8D93BE"/>
+  <rect x="161.7" y="74" width="3" height="6.0" rx="1.5" fill="#FF5DA2"/>
+  <circle cx="163.2" cy="83.0" r="6" fill="#FFFFFF" fill-opacity=".9"/>
+</svg>

@@ -3,70 +3,383 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LEGO AI Preview Tool</title>
+    <title>Modura: design it with AI, then build or print it</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <style>
+        .home-head {
+            max-width: 46rem;
+            margin-bottom: 40px;
+        }
+
+        .home-head h1 {
+            font-size: clamp(2.5rem, 6vw, 4.25rem);
+            line-height: 1;
+            font-weight: 790;
+            letter-spacing: -0.02em;
+            font-stretch: 86%;
+            margin-bottom: 16px;
+        }
+
+        .home-head p {
+            font-size: 1.25rem;
+            color: var(--muted);
+            max-width: 36rem;
+        }
+
+        /* The two studios */
+        .studios {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .studio {
+            display: flex;
+            flex-direction: column;
+            border-radius: 24px;
+            overflow: hidden;
+            color: var(--text);
+            text-decoration: none;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .studio:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px -18px var(--shadow);
+        }
+
+        .studio-art {
+            padding: 36px 32px 0;
+            background: var(--bricks-soft);
+        }
+
+        .studio.print .studio-art {
+            background: var(--print-soft);
+        }
+
+        .studio-art img {
+            display: block;
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .studio-body {
+            padding: 28px 32px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .studio-body h2 {
+            font-size: var(--step-2);
+            line-height: 1.1;
+            font-weight: 760;
+            letter-spacing: -0.02em;
+        }
+
+        .studio-body .studio-tag {
+            align-self: flex-start;
+        }
+
+        .studio-body > p {
+            color: var(--muted);
+            font-size: 1.0625rem;
+        }
+
+        .studio ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .studio li {
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--bg);
+            font-size: 0.875rem;
+            font-weight: 550;
+        }
+
+        .studio-cta {
+            margin-top: auto;
+            align-self: flex-start;
+            padding: 12px 20px;
+            border-radius: var(--radius-control);
+            font-weight: 650;
+            color: var(--white);
+            background: #008760;
+        }
+
+        .studio.print .studio-cta {
+            background: #D8307A;
+        }
+
+        .studio:hover .studio-cta {
+            filter: brightness(0.92);
+        }
+
+        .studio-cta small {
+            font-weight: 500;
+            opacity: 0.85;
+        }
+
+        /* How it works */
+        .makers {
+            margin-top: 48px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+            gap: 32px;
+            padding: 32px;
+            border-radius: 24px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+        }
+
+        .makers-tag {
+            background: var(--selected);
+            color: var(--link);
+            margin-bottom: 12px;
+        }
+
+        .makers h2 {
+            font-size: var(--step-2);
+            line-height: 1.1;
+            font-weight: 760;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .makers p {
+            color: var(--muted);
+            margin-bottom: 20px;
+            max-width: 34rem;
+        }
+
+        .makers-points {
+            list-style: none;
+            display: grid;
+            gap: 14px;
+            align-content: center;
+        }
+
+        .makers-points li {
+            padding-left: 16px;
+            border-left: 3px solid var(--link);
+        }
+
+        .makers-points b {
+            display: block;
+            font-weight: 680;
+        }
+
+        .makers-points span {
+            color: var(--muted);
+            font-size: 0.9375rem;
+        }
+
+        .steps {
+            margin-top: 64px;
+            display: grid;
+            grid-template-columns: 14rem 1fr;
+            gap: 32px;
+            padding-top: 40px;
+            border-top: 1px solid var(--line);
+        }
+
+        .steps h2 {
+            font-size: var(--step-1);
+            font-weight: 700;
+        }
+
+        .steps ol {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            counter-reset: step;
+        }
+
+        .steps li {
+            counter-increment: step;
+        }
+
+        .steps li::before {
+            content: counter(step);
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--text);
+            color: var(--bg);
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .steps h3 {
+            font-size: 1.0625rem;
+            font-weight: 680;
+            margin-bottom: 4px;
+        }
+
+        .steps p {
+            color: var(--muted);
+        }
+
+        @media (max-width: 800px) {
+            .studios,
+            .makers,
+            .steps,
+            .steps ol {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .studio-art {
+                padding: 24px 20px 0;
+            }
+
+            .studio-body {
+                padding: 22px 20px 24px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .studio:hover {
+                transform: none;
+            }
+        }
+    </style>
 </head>
 <body>
 
     <div class="container">
 
-        <header>
-            <h1>LEGO AI Preview Tool</h1>
-            <p>Design your own custom LEGO idea and preview it before building.</p>
+        <div class="brand-bar">
+            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="bricks.html">Bricks studio</a>
+                <a href="print.html">Print studio</a>
+                <a href="designs.html">My designs</a>
+                <a href="orders.html">My orders</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="business.html">For businesses</a>
+            </nav>
+        </div>
+
+        <header class="home-head">
+            <h1>Turn an idea into something you can hold</h1>
+            <p>Modura is AI design software. Describe an idea or upload a photo, and it designs a brick set or a 3D print for you. Download the design files and make it yourself, or have an independent partner maker produce it.</p>
         </header>
 
-        <main class="app">
+        <main class="studios">
 
-            <section class="input-card">
-                <h2>Describe Your LEGO Idea</h2>
-
-                <label for="ideaSelect">Choose an idea:</label>
-
-                <select id="ideaSelect">
-                    <option value="">Select a LEGO idea</option>
-                    <option value="gamer">Aesthetic Gamer Room</option>
-                    <option value="cyberpunk">Cyberpunk Future City </option>
-                    <option value="studio">Dream Artist Studio</option>
-                    <option value="castle">Fantasy Wizard Castle</option>
-                    <option value="space">Space Explorer Base</option>
-                </select>
-
-                <button onclick="generatePreview()">Generate Preview</button>
-
-                <p class="note">
-                    Demo version: This prototype uses limited predefined inputs and outputs to simulate an AI-powered custom LEGO preview experience.
-                </p>
-            </section>
-
-            <section class="output-card">
-                <h2 id="resultTitle">Your LEGO Preview</h2>
-
-                <div class="image-box">
-                    <img id="previewImage" src="" alt="LEGO Preview">
-                    <div id="placeholderText">Preview will appear here</div>
+            <a class="studio bricks" href="bricks.html">
+                <div class="studio-art">
+                    <img class="for-light" src="assets/studio-bricks.svg" alt=""><img class="for-dark" src="assets/studio-bricks-dark.svg" alt="">
                 </div>
-
-                <div class="details">
-                    <p><strong>Description:</strong> <span id="description">Choose an idea and click Generate Preview.</span></p>
-                    <p><strong>Theme:</strong> <span id="theme">-</span></p>
-                    <p><strong>Color Palette:</strong> <span id="colors">-</span></p>
-                    <p><strong>Story Idea:</strong> <span id="story">-</span></p>
-                    <p><strong>Variation:</strong> <span id="variation">-</span></p>
+                <div class="studio-body">
+                    <span class="studio-tag bricks">Bricks studio</span>
+                    <h2>Design a brick set and build it yourself</h2>
+                    <p>Get a custom set with every part counted and step-by-step building instructions.</p>
+                    <ul>
+                        <li>Design variations</li>
+                        <li>3D preview</li>
+                        <li>Parts list</li>
+                        <li>Building instructions</li>
+                    </ul>
+                    <span class="studio-cta">Open Bricks studio</span>
                 </div>
+            </a>
 
-                <button id="orderButton" class="order-button" onclick="goToOrderPage()" style="display: none;">
-                    Order This Custom LEGO Set
-                </button>
-            </section>
+            <a class="studio print" href="print.html">
+                <div class="studio-art">
+                    <img class="for-light" src="assets/studio-print.svg" alt=""><img class="for-dark" src="assets/studio-print-dark.svg" alt="">
+                </div>
+                <div class="studio-body">
+                    <span class="studio-tag print">Print studio</span>
+                    <h2>Design a model and get it 3D printed</h2>
+                    <p>Pick the size, color and material, check it from every side, then print it yourself or choose a partner print shop.</p>
+                    <ul>
+                        <li>360° preview</li>
+                        <li>Material choice</li>
+                        <li>Size and color</li>
+                        <li>Price estimate</li>
+                    </ul>
+                    <span class="studio-cta">Open Print studio</span>
+                </div>
+            </a>
 
         </main>
 
+        <section class="steps">
+            <h2>How it works</h2>
+            <ol>
+                <li>
+                    <h3>Describe your idea</h3>
+                    <p>Write a few words or upload a photo of what you have in mind.</p>
+                </li>
+                <li>
+                    <h3>Pick a design</h3>
+                    <p>Compare the variations, then adjust the colors and size.</p>
+                </li>
+                <li>
+                    <h3>Make it</h3>
+                    <p>Buy the design files, or compare partner makers on price, stock and lead time and send a production request.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="makers" aria-labelledby="makersTitle">
+            <div>
+                <span class="studio-tag makers-tag">For makers</span>
+                <h2 id="makersTitle">Produce what our customers design</h2>
+                <p>Modura is a technology platform, not a factory. Brick kit suppliers and 3D print farms join as partners, set their own prices, and receive ready-to-make requests with a 3D model and parts list.</p>
+                <div class="link-buttons">
+                    <a href="partner.html#join">Become a Partner</a>
+                    <a class="secondary" href="partner.html#login">Supplier Login</a>
+                </div>
+            </div>
+            <ul class="makers-points">
+                <li><b>Your catalog, your prices</b><span>Part prices, materials and machine rates feed the customer's estimate.</span></li>
+                <li><b>Quote or accept</b><span>Confirm at the estimate or send your own quote.</span></li>
+                <li><b>Clear split</b><span>Modura keeps the design fee and a commission on the product price, 10% on the free plan.</span></li>
+            </ul>
+        </section>
+
+        <section class="makers business-strip" aria-labelledby="bizTitle">
+            <div>
+                <span class="studio-tag makers-tag">For businesses</span>
+                <h2 id="bizTitle">Put Modura's designer in your own shop</h2>
+                <p>Brands, retailers and schools can use the design software by subscription, license it, run it under their own brand or connect it through an API.</p>
+                <div class="link-buttons">
+                    <a href="business.html#contact">Request a business demo</a>
+                    <a class="secondary" href="business.html">See the options</a>
+                </div>
+            </div>
+            <ul class="makers-points">
+                <li><b>Software subscription</b><span>The partner tools and the AI designer for your customers.</span></li>
+                <li><b>White label and licensing</b><span>Your brand, your domain, your design rules.</span></li>
+                <li><b>API integration</b><span>Designs, estimates and production requests from your systems.</span></li>
+            </ul>
+        </section>
+
         <footer>
-            <p>Build Your Story Campaign | LEGO Digital Marketing Prototype</p>
+            <p>Demo Mode: Modura is a prototype. No real orders, makers or payments.</p>
+            <span class="footer-links"><a href="privacy.html">Privacy and your designs</a> <a href="brand.html">Brand guide</a></span>
         </footer>
 
     </div>
 
-    <script src="script.js"></script>
+    <script src="order.js"></script>
+    <script src="market.js"></script>
+    <script src="demo-switch.js"></script>
 </body>
 </html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modura partner panel</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <link rel="stylesheet" href="studio.css">
+    <link rel="stylesheet" href="supplier.css">
+</head>
+<body>
+
+    <div class="container wide">
+
+        <div class="brand-bar">
+            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <span class="studio-tag panel-tag">Partner panel</span>
+            <div class="who" id="who" hidden>
+                <span class="who-text"><b id="whoCompany"></b><br><small id="whoContact" class="hint"></small></span>
+                <button type="button" id="signOut" class="btn small secondary">Sign out</button>
+            </div>
+        </div>
+
+        <!-- Not signed in -->
+        <section id="gate" class="panel gate" hidden>
+            <h2>Sign in to the partner panel</h2>
+            <p class="hint" style="margin-bottom: 16px;">Makers manage their catalog, prices, requests and payouts here. In Demo Mode you can use the demo supplier account.</p>
+            <div class="btn-row">
+                <button type="button" id="gateDemo" class="btn">Sign in as the demo supplier</button>
+                <a class="btn secondary" href="partner.html#join" style="text-decoration: none; border-radius: var(--radius-control);">Become a Partner</a>
+            </div>
+        </section>
+
+        <!-- Signed in -->
+        <div id="app" class="dash" hidden>
+            <nav class="side" id="side" aria-label="Partner panel"></nav>
+            <main id="view" tabindex="-1"></main>
+        </div>
+
+        <footer>
+            <p>Demo Mode: no real accounts, payments, makers or production. Data is saved in this browser only.</p>
+            <a href="brand.html">Brand guide</a>
+        </footer>
+
+    </div>
+
+    <div id="tip" class="chart-tip" role="tooltip" hidden></div>
+
+    <script src="order.js"></script>
+    <script src="market.js"></script>
+    <script src="platform.js"></script>
+    <script src="model3d.js"></script>
+    <script src="samples3d.js"></script>
+    <script src="printview.js"></script>
+    <script src="printsamples.js"></script>
+    <script src="supplier.js"></script>
+    <script src="demo-switch.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modura: design check</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <link rel="stylesheet" href="supplier.css">
+    <style>
+        .check-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+        .check-head h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; font-weight: 790; letter-spacing: -0.02em; font-stretch: 86%; margin-bottom: 6px; }
+        .check-head p { color: var(--muted); max-width: 46rem; }
+
+        .verdict { display: flex; gap: 14px; align-items: center; padding: 18px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); margin-bottom: 14px; }
+        .verdict .mark { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.4rem; font-weight: 800; color: var(--white); }
+        .verdict.pass .mark { background: var(--ok); color: var(--brand-ink); }
+        .verdict.warn .mark { background: var(--warn); color: var(--brand-ink); }
+        .verdict.fail .mark { background: var(--error); }
+        .verdict h2 { font-size: 1.25rem; margin-bottom: 2px; }
+        .verdict p { color: var(--muted); font-size: 0.9375rem; }
+
+        .check-list { list-style: none; display: grid; gap: 10px; }
+        .check-item { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+        .check-item button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; padding: 14px 16px; cursor: pointer; border-radius: 12px; }
+        .check-item button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .check-item[aria-current="true"] { border-color: var(--link); box-shadow: 0 0 0 1px var(--link); }
+        .check-item .state { grid-row: span 2; align-self: start; font-size: 0.75rem; font-weight: 750; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); margin-top: 2px; }
+        .check-item .state.pass { color: var(--ok); border-color: currentColor; }
+        .check-item .state.warn { color: var(--warn); border-color: currentColor; }
+        .check-item .state.fail { color: var(--error); border-color: currentColor; }
+        .check-item .state.info { color: var(--muted); }
+        .check-item b { font-size: 1rem; }
+        .check-item .sum { color: var(--text); font-size: 0.9375rem; }
+        .check-item .more { grid-column: 2; color: var(--muted); font-size: 0.875rem; }
+
+        .disclaimer { margin-top: 16px; }
+        .viewer-note { margin-top: 10px; font-size: 0.875rem; color: var(--muted); }
+        .check-actions { margin-top: 16px; }
+        .check-actions a.btn { text-decoration: none; }
+
+        @media (max-width: 900px) { .detail { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="brand-bar">
+            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="bricks.html">Bricks studio</a>
+                <a href="print.html">Print studio</a>
+                <a href="designs.html">My designs</a>
+                <a href="orders.html">My orders</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="business.html">For businesses</a>
+            </nav>
+        </div>
+
+        <section id="empty" class="panel empty" hidden>
+            <h2>No design to check</h2>
+            <p>Open a design in one of the studios or in My designs, then choose the check.</p>
+            <div class="link-buttons">
+                <a href="designs.html">Open My designs</a>
+                <a class="secondary" href="bricks.html">Open Bricks studio</a>
+            </div>
+        </section>
+
+        <div id="page" hidden>
+            <header class="check-head">
+                <div>
+                    <h1 id="title">Design check</h1>
+                    <p id="intro"></p>
+                </div>
+                <span class="demo-pill">Demo Mode</span>
+            </header>
+
+            <div class="detail">
+                <div class="stack">
+                    <section class="card">
+                        <div class="viewer" id="viewer"></div>
+                        <p class="viewer-note" id="viewerNote">Select a check to outline the parts it found. Drag to turn the model.</p>
+                    </section>
+                    <p class="notice disclaimer"><b>A sample check, not a guarantee.</b> Modura looks at the design's shape with a few simple rules to show what an automatic review could catch. It is not engineering validation, and passing it doesn't mean the design is ready for production. A maker reviews every design and confirms it with a quote before anything is made.</p>
+                </div>
+                <div class="stack">
+                    <div id="verdict" class="verdict" role="status"></div>
+                    <ul class="check-list" id="checks"></ul>
+                    <div class="btn-row check-actions" id="actions"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Demo Mode: design checks are simplified examples. Nothing is sent to a maker from this page.</p>
+            <a href="privacy.html">Privacy and your designs</a>
+        </footer>
+    </div>
+
+    <script src="order.js"></script>
+    <script src="market.js"></script>
+    <script src="samples3d.js"></script>
+    <script src="printsamples.js"></script>
+    <script src="model3d.js"></script>
+    <script src="printview.js"></script>
+    <script src="checks.js"></script>
+    <script src="platform.js"></script>
+    <script>
+    {
+        const $ = id => document.getElementById(id);
+        const e = Modura.escape;
+        const P = ModuraPlatform;
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // which design: #design=<id> from My designs, or #draft for the one in progress
+        const hash = new URLSearchParams(location.hash.slice(1));
+        const record = hash.get("design") ? P.design(hash.get("design")) : null;
+        const item = record ? record.item : (hash.has("draft") ? Modura.getDraft() : null);
+
+        function makersFor(material) {
+            return ModuraMarket.makersFor("printing").map(s => {
+                const st = ModuraMarket.printSettings(s.id);
+                const m = st.materials.find(x => x.name === material && x.enabled);
+                if (!m || !st.technologies[m.tech] || !st.technologies[m.tech].enabled) return null;
+                return { company: s.company, tech: m.tech, build: st.technologies[m.tech].build };
+            }).filter(Boolean);
+        }
+
+        function showResult(result, viewer, parts) {
+            $("verdict").className = "verdict " + result.verdict;
+            const fails = result.checks.filter(c => c.status === "fail").length;
+            const warns = result.checks.filter(c => c.status === "warn").length;
+            $("verdict").innerHTML = `<span class="mark" aria-hidden="true">${result.verdict === "pass" ? "✓" : "!"}</span>
+                <div><h2>${e(result.headline)}</h2><p>${result.checks.length} checks: ${fails} to fix, ${warns} to look at, ${result.checks.length - fails - warns} fine. Demo Mode.</p></div>`;
+            $("checks").innerHTML = result.checks.map((c, i) => `
+                <li class="check-item" data-i="${i}">
+                    <button type="button" aria-pressed="false">
+                        <span class="state ${c.status}">${{ pass: "Fine", warn: "Look", fail: "Fix", info: "Note" }[c.status]}</span>
+                        <span><b>${e(c.title)}</b><br><span class="sum">${e(c.summary)}</span></span>
+                        <span class="more">${e(c.detail)}${c.parts.length && viewer && viewer.show ? ` ${c.parts.length} part${c.parts.length > 1 ? "s" : ""} outlined.` : ""}</span>
+                    </button>
+                </li>`).join("");
+            $("checks").addEventListener("click", event => {
+                const li = event.target.closest(".check-item");
+                if (!li) return;
+                const c = result.checks[+li.dataset.i];
+                const on = li.getAttribute("aria-current") !== "true";
+                for (const x of $("checks").children) { x.removeAttribute("aria-current"); x.querySelector("button").setAttribute("aria-pressed", "false"); }
+                if (on) { li.setAttribute("aria-current", "true"); li.querySelector("button").setAttribute("aria-pressed", "true"); }
+                if (viewer && viewer.show) {
+                    if (on && c.parts.length) viewer.show(parts.map((_, k) => k), c.parts);
+                    else viewer.showAll();
+                }
+            });
+        }
+
+        function actions() {
+            const links = [];
+            if (record) {
+                links.push(`<a class="btn" href="${item.studio === "print" ? "print" : "bricks"}.html#design=${encodeURIComponent(record.id)}">Edit the design</a>`);
+                links.push(`<a class="btn secondary" href="designs.html">My designs</a>`);
+            } else {
+                links.push(`<a class="btn" href="compare.html">Back to your options</a>`);
+            }
+            $("actions").innerHTML = links.join("");
+        }
+
+        async function run() {
+            if (!item || !item.model) { $("empty").hidden = false; return; }
+            $("page").hidden = false;
+            $("title").textContent = `${item.studio === "print" ? "Printability check" : "Build check"}: ${record ? record.name : item.title}`;
+            $("intro").textContent = item.studio === "print"
+                ? "Checks size against the makers' printers, wall thickness, overhangs, contact with the bed and how many pieces it prints as."
+                : "Checks how the parts connect, whether any parts collide, how the structure holds together and whether it stands steady.";
+            actions();
+            try {
+                await ModuraModel.load();
+            } catch (err) { /* checks still run for bricks without 3D */ }
+            const el = $("viewer");
+            if (item.studio !== "print") {
+                const parts = P.brickParts(item);
+                if (!parts) { $("empty").hidden = false; $("page").hidden = true; return; }
+                const result = ModuraChecks.bricks(parts);
+                let viewer = null;
+                try {
+                    viewer = ModuraModel.mount(el, parts, { reduceMotion });
+                    viewer.recolor((item.model && item.model.colorMap) || {});
+                } catch (err) {
+                    el.innerHTML = `<img src="${e(item.image)}" alt="">`;
+                    $("viewerNote").textContent = "3D isn't available here, so parts can't be outlined.";
+                }
+                showResult(result, viewer, parts);
+                if (record) P.setCheck(record.id, ModuraChecks.summary(result));
+                return;
+            }
+            const m = item.model;
+            const model = m.model || (m.sample && ModuraPrintSamples.has(m.sample) ? ModuraPrintSamples.get(m.sample, m.colors || []) : null);
+            if (!model || typeof THREE === "undefined") {
+                el.innerHTML = `<img src="${e(item.image)}" alt="">`;
+                $("verdict").className = "verdict warn";
+                $("verdict").innerHTML = `<span class="mark">!</span><div><h2>The check couldn't run here</h2><p>The printability check needs the 3D viewer, which didn't load in this browser.</p></div>`;
+                return;
+            }
+            const analysis = ModuraPrintView.analyze(model);
+            const makers = makersFor(m.material || "PLA");
+            const tech = makers.length ? makers[0].tech : "FDM";
+            const result = ModuraChecks.print(analysis, { material: m.material || "PLA", tech, scale: m.scale || 1, makers });
+            try {
+                const viewer = ModuraPrintView.mount(el, model, { reduceMotion });
+                viewer.recolor(m.colorMap || {});
+                $("viewerNote").textContent = `${m.material || "PLA"} with ${tech}, ${result.stats.size.w.toFixed(1)} × ${result.stats.size.d.toFixed(1)} × ${result.stats.size.h.toFixed(1)} cm.${result.stats.notPrinted ? " Items shown for scale only are left out of the check." : ""} Drag to turn it.`;
+            } catch (err) {
+                el.innerHTML = `<img src="${e(item.image)}" alt="">`;
+            }
+            showResult(result, null, []);
+            if (record) P.setCheck(record.id, ModuraChecks.summary(result));
+        }
+        run();
+    }
+    </script>
+    <script src="demo-switch.js"></script>
+</body>
+</html>

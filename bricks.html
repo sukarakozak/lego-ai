@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modura Bricks: design your set</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="brand-bar">
+            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <span class="studio-tag bricks">Bricks studio</span>
+                <nav class="site-nav" aria-label="Main"><a href="print.html">Print studio</a><a href="designs.html">My designs</a><a href="orders.html">My orders</a></nav>
+            </div>
+        </div>
+
+        <header class="page-head">
+            <h1>Describe the brick set you want</h1>
+            <p>Write your idea in your own words. Modura reads it and designs a set to match.</p>
+        </header>
+
+        <main class="app">
+
+            <section class="input-card">
+                <form id="requestForm" novalidate>
+                    <h2><label for="request" style="font: inherit; margin: 0;">Your idea</label></h2>
+                    <textarea id="request" placeholder="For example: a small wizard tower on a rocky hill, with a purple roof and a sleeping dragon. Or add a photo below."></textarea>
+                    <div class="field-foot">
+                        <span>Mention a place, a mood or colors.</span>
+                        <span id="charCount" aria-live="polite"></span>
+                    </div>
+
+                    <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,image/gif" class="visually-hidden">
+                    <label for="photoInput" id="dropZone" class="drop-zone">
+                        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.6-2h6.8L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                        <span><b>Add a photo</b> <span class="hint">(optional)</span><small>Drop it here or choose a file. JPG, PNG or WebP, up to 10 MB.</small></span>
+                    </label>
+                    <div id="photoPreview" class="photo-preview" hidden>
+                        <img id="photoThumb" src="" alt="Your photo">
+                        <span class="photo-meta"><b id="photoName"></b><small id="photoInfo"></small></span>
+                        <button type="button" id="photoRemove" class="small-button">Remove</button>
+                    </div>
+                    <p id="photoNote" class="photo-note" hidden></p>
+                    <p class="privacy-line">Only add photos you took or may use. Your photo stays in this browser. <a href="privacy.html">Privacy and your designs</a></p>
+                    <p id="requestError" role="alert" hidden></p>
+                    <button type="submit" id="designButton">Design my set</button>
+                    <p class="mode-line"><span id="modeBadge" class="mode-badge demo">Demo mode</span><span id="modeNote"></span><button type="button" id="modeSwitch" class="link-button" hidden></button></p>
+                </form>
+
+                <p class="examples-label">Or start from an example</p>
+                <div id="examples"></div>
+
+                <p class="note">In the Claude preview, Claude designs an original set from your words or photo. Your photo stays in this browser and is only sent to Claude. Elsewhere, the demo matches your words to five prepared designs: gamer rooms, cyberpunk cities, artist studios, wizard castles and space bases. English and Turkish both work.</p>
+            </section>
+
+            <section class="output-card" aria-live="polite">
+
+                <div id="stateEmpty" class="state-box">
+                    <h2>Preview</h2>
+                    <div class="empty-art"><p>Your design will appear here</p></div>
+                </div>
+
+                <div id="stateLoading" class="state-box" hidden>
+                    <h2>Designing your set</h2>
+                    <div class="empty-art">
+                        <ol class="loading-steps">
+                            <li>Reading your idea</li>
+                            <li>Choosing parts and colors</li>
+                            <li>Building the preview</li>
+                        </ol>
+                    </div>
+                    <p id="permissionHint" class="permission-hint" hidden><b>First time here?</b> A “Give this artifact access?” window opens. Choose <b>Allow use of Claude</b> so Claude can design your set.</p>
+                    <p id="loadingNote" class="loading-note" role="status" hidden></p>
+                    <button type="button" id="cancelButton" class="cancel-button" hidden>Cancel</button>
+                </div>
+
+                <div id="stateNoMatch" class="state-box" hidden>
+                    <h2>No matching design yet</h2>
+                    <div class="empty-art" style="aspect-ratio: auto; min-height: 220px;">
+                        <p id="noMatchText" style="max-width: 26rem; border-radius: 12px;"></p>
+                    </div>
+                </div>
+
+                <div id="stateResult" hidden>
+                    <h2 id="resultTitle"></h2>
+                    <div id="variants" class="variants" role="group" aria-label="Variations" hidden></div>
+
+                    <div class="echo-row">
+                        <img id="resultPhoto" class="result-photo" src="" alt="Your photo" hidden>
+                        <p class="echo" id="echoWrap"></p>
+                    </div>
+
+                    <div id="viewToggle" class="view-toggle" role="group" aria-label="View" hidden>
+                        <button type="button" data-view="photo" aria-pressed="true">Photo</button>
+                        <button type="button" data-view="3d" aria-pressed="false">3D model</button>
+                    </div>
+                    <div class="image-wrap">
+                        <img id="previewImage" class="result-image" src="" alt="">
+                        <div id="modelStage" class="model-stage" hidden></div>
+                        <div id="drawStatus" class="draw-status" role="status" hidden><span class="pen" aria-hidden="true"></span><span id="drawStatusText"></span></div>
+                    </div>
+                    <div id="modelBar" class="model-bar" hidden>
+                        <span id="partCount" class="word-chip"></span>
+                        <span class="model-actions">
+                            <button type="button" id="stepsButton" class="small-button">Build step by step</button>
+                            <button type="button" id="resetView" class="small-button">Reset view</button>
+                        </span>
+                    </div>
+                    <section id="stepsPanel" class="steps-panel" aria-labelledby="stepTitle" hidden>
+                        <div class="steps-head">
+                            <h3 id="stepTitle" aria-live="polite">Step 1</h3>
+                            <button type="button" id="stepExit" class="link-button">Show finished model</button>
+                        </div>
+                        <div class="step-track"><span id="stepProgress"></span></div>
+                        <p id="stepHint" class="custom-info"></p>
+                        <ul id="stepParts" class="step-parts"></ul>
+                        <div class="step-buttons">
+                            <button type="button" id="stepPrev" class="small-button">Previous</button>
+                            <button type="button" id="stepNext">Next step</button>
+                        </div>
+                    </section>
+                    <p id="imageNote" class="image-note" hidden></p>
+
+                    <section id="customize" class="customize" aria-labelledby="customizeTitle" hidden>
+                        <h3 id="customizeTitle">Customize</h3>
+                        <div class="custom-row">
+                            <span class="custom-label">Size</span>
+                            <div>
+                                <div id="sizeButtons" class="segmented" role="group" aria-label="Size">
+                                    <button type="button" data-size="small" aria-pressed="false">Small</button>
+                                    <button type="button" data-size="medium" aria-pressed="true">Medium</button>
+                                    <button type="button" data-size="large" aria-pressed="false">Large</button>
+                                </div>
+                                <p id="sizeInfo" class="custom-info" aria-live="polite"></p>
+                            </div>
+                        </div>
+                        <div class="custom-row">
+                            <span class="custom-label">Price</span>
+                            <div>
+                                <p class="price-total"><span id="priceTotal"></span></p>
+                                <p id="priceNote" class="custom-info"></p>
+                                <p id="priceMaker" class="custom-info"></p>
+                                <details class="price-details" open>
+                                    <summary>How this price is made</summary>
+                                    <table class="price-table"><tbody id="priceRows"></tbody></table>
+                                    <p class="custom-info">Production and shipping use the prices the maker set in their Modura partner panel. This is an estimate, not a production quote: the maker confirms the final price after you send the request. Demo Mode.</p>
+                                </details>
+                            </div>
+                        </div>
+                        <div class="custom-row">
+                            <span class="custom-label">Colors</span>
+                            <div>
+                                <div id="colorSlots" class="color-slots"></div>
+                                <div id="colorPalette" class="color-palette" hidden></div>
+                                <p id="colorsHint" class="custom-info"></p>
+                                <button type="button" id="colorsReset" class="link-button" hidden>Reset colors</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <details id="partsBox" class="parts-box" hidden>
+                        <summary><span id="partsSummary">Parts list</span></summary>
+                        <div class="parts-inner">
+                            <div class="parts-actions">
+                                <p id="partsNote" class="custom-info"></p>
+                                <button type="button" id="copyParts" class="small-button">Copy list</button>
+                            </div>
+                            <div class="parts-scroll">
+                                <table class="parts-table">
+                                    <thead><tr><th scope="col">Color</th><th scope="col">Part and code</th><th scope="col" class="qty-col">Qty</th><th scope="col" class="qty-col">Unit</th><th scope="col" class="qty-col">Line</th></tr></thead>
+                                    <tbody id="partsTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </details>
+
+                    <div class="reading">
+                        <h3 id="readHeading">How we read your idea</h3>
+                        <div class="reading-row"><span>Theme</span><span id="readTheme"></span></div>
+                        <div class="reading-row"><span>Colors</span><span><span class="chips" id="readColors"></span><span id="readColorsNote"></span></span></div>
+                        <div class="reading-row"><span id="readChipsLabel">Picked up</span><span class="chips" id="readDetails"></span></div>
+                        <div class="reading-row" id="readSizeRow" hidden><span>Size</span><span id="readSize"></span></div>
+                    </div>
+
+                    <div class="details">
+                        <p><strong>Description:</strong> <span id="description"></span></p>
+                        <p><strong>Story:</strong> <span id="story"></span></p>
+                        <p id="variationRow"><strong>Image:</strong> <span id="variation"></span></p>
+                    </div>
+
+                    <div class="result-actions">
+                        <button id="orderButton" class="order-button" type="button">Get this set</button>
+                        <p class="custom-info">Compare makers for a physical kit, or buy only the design files.</p>
+                        <div class="secondary-actions">
+                            <button type="button" id="saveDesign" class="small-button">Save to My designs</button>
+                            <button type="button" id="checkDesign" class="small-button">Check the build</button>
+                        </div>
+                        <p id="saveNote" class="custom-info" aria-live="polite"></p>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Demo Mode: Modura is a prototype. No real orders, makers or payments.</p>
+            <span class="footer-links"><a href="privacy.html">Privacy and your designs</a> <a href="brand.html">Brand guide</a></span>
+        </footer>
+
+    </div>
+
+    <script src="order.js"></script>
+    <script src="market.js"></script>
+    <script src="platform.js"></script>
+    <script src="ai.js"></script>
+    <script src="model3d.js"></script>
+    <script src="samples3d.js"></script>
+    <script src="script.js"></script>
+    <script src="demo-switch.js"></script>
+</body>
+</html>

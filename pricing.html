@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modura pricing</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <link rel="stylesheet" href="supplier.css">
+    <style>
+        .pr-head { text-align: left; margin: 8px 0 28px; }
+        .pr-head h1 { font-size: clamp(2.4rem, 5.6vw, 4rem); line-height: 1; font-weight: 790; letter-spacing: -0.025em; font-stretch: 84%; margin: 14px 0 14px; max-width: 16ch; }
+        .pr-head p { font-size: 1.125rem; color: var(--muted); max-width: 40rem; }
+
+        .billing { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--bg); border: 1.5px solid var(--line); margin-bottom: 18px; }
+        .billing button { width: auto; padding: 8px 16px; border-radius: 999px; background: transparent; color: var(--muted); font-size: 0.9375rem; }
+        .billing button:hover { background: transparent; color: var(--text); }
+        .billing button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px var(--shadow); }
+        .billing small { color: var(--ok); font-weight: 700; margin-left: 4px; }
+
+        .tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; margin-bottom: 44px; }
+        .tier { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius-panel); }
+        .tier.featured { border-color: var(--cobalt); box-shadow: 0 0 0 1px var(--cobalt); }
+        .tier .kind { font-size: 0.8125rem; font-weight: 700; color: var(--muted); }
+        .tier h2 { font-size: 1.375rem; font-weight: 760; }
+        .tier .amount { font-size: 2.25rem; font-weight: 790; letter-spacing: -0.02em; line-height: 1.05; }
+        .tier .amount small { font-size: 0.9375rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+        .tier .lead { color: var(--muted); font-size: 0.9375rem; min-height: 3em; }
+        .tier ul { list-style: none; display: grid; gap: 7px; font-size: 0.9375rem; margin: 6px 0 12px; }
+        .tier li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; }
+        .tier li::before { content: "✓"; color: var(--link); font-weight: 800; }
+        .tier .btn, .tier a.btn { margin-top: auto; width: 100%; }
+        .tier .ribbon { position: absolute; top: -12px; left: 20px; background: var(--cobalt); color: var(--white); font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+        .tier .prem-status { font-size: 0.8125rem; color: var(--ok); font-weight: 650; }
+
+        .pr-section { margin-bottom: 44px; }
+        .pr-section > h2 { font-size: var(--step-2); font-weight: 760; letter-spacing: -0.015em; margin-bottom: 6px; }
+        .pr-section > p { color: var(--muted); max-width: 44rem; margin-bottom: 18px; }
+
+        .calc { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+        .calc input[type="range"] { width: 100%; accent-color: var(--cobalt); margin: 6px 0 2px; }
+        .calc .out { font-variant-numeric: tabular-nums; }
+        .calc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+        .calc-row b { font-size: 1.25rem; }
+
+        table.compare { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+        table.compare th, table.compare td { padding: 11px 12px; border-bottom: 1px solid var(--line); text-align: center; }
+        table.compare th:first-child, table.compare td:first-child { text-align: left; }
+        table.compare thead th { font-size: 0.875rem; color: var(--muted); font-weight: 700; }
+        table.compare .yes { color: var(--ok); font-weight: 800; }
+        table.compare .no { color: var(--muted); }
+
+        .faq { display: grid; gap: 8px; max-width: 52rem; }
+        .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+        .faq summary { cursor: pointer; font-weight: 650; }
+        .faq p { color: var(--muted); margin-top: 8px; }
+
+        @media (max-width: 1060px) { .tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 860px) { .calc { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 560px) { .tiers { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="brand-bar">
+            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="bricks.html">Bricks studio</a>
+                <a href="print.html">Print studio</a>
+                <a href="designs.html">My designs</a>
+                <a href="orders.html">My orders</a>
+                <a href="pricing.html" aria-current="page">Pricing</a>
+                <a href="business.html">For businesses</a>
+            </nav>
+        </div>
+
+        <header class="pr-head">
+            <span class="demo-pill">Demo Mode: example prices</span>
+            <h1>Pay for the design, not for a factory</h1>
+            <p>Modura sells AI design software. Designing is free, design files are a one-time purchase, Premium is for people who design a lot, and businesses license the software. When a partner maker produces something, the maker sets that price.</p>
+        </header>
+
+        <div class="billing" role="group" aria-label="Billing period">
+            <button type="button" data-period="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" data-period="yearly" aria-pressed="false">Yearly <small id="saveBadge"></small></button>
+        </div>
+
+        <div class="tiers" id="tiers"></div>
+
+        <section class="pr-section" aria-labelledby="makeTitle">
+            <h2 id="makeTitle">When a partner maker makes it</h2>
+            <p>Production isn't a Modura price. Each maker sets their own prices for parts, materials, printing and shipping, and you compare them before you order. Modura adds a design fee and keeps a commission from the maker.</p>
+            <div class="calc">
+                <div class="card">
+                    <div class="calc-row"><label for="prodRange" style="margin: 0;">Maker's product price</label><b class="out" id="prodOut"></b></div>
+                    <input type="range" id="prodRange" min="5" max="200" step="1" value="30" aria-describedby="prodHint">
+                    <p class="hint" id="prodHint">Drag to try another price. Shipping in the example: $6.00.</p>
+                    <div class="calc-row" style="margin-top: 14px;"><span>Designed by</span>
+                        <span class="billing" role="group" aria-label="Designed by" style="margin: 0;">
+                            <button type="button" data-mode="ai" aria-pressed="true">Claude (AI)</button>
+                            <button type="button" data-mode="demo" aria-pressed="false">Matched design</button>
+                        </span></div>
+                </div>
+                <div class="card">
+                    <div class="split-bar" id="calcBar" role="img"></div>
+                    <div class="money" id="calcRows" style="margin-top: 14px;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pr-section" aria-labelledby="bizTitle">
+            <h2 id="bizTitle">Business software packages</h2>
+            <p>For makers, brands and retailers. Makers on the marketplace pay a commission by plan; brands can use the software under their own name.</p>
+            <div class="plans" id="bizPlans"></div>
+        </section>
+
+        <section class="pr-section" aria-labelledby="cmpTitle">
+            <h2 id="cmpTitle">Compare personal options</h2>
+            <div class="table-wrap">
+                <table class="compare">
+                    <thead><tr><th>What you get</th><th>Free</th><th>Design pack</th><th>Premium</th></tr></thead>
+                    <tbody id="cmpRows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="pr-section" aria-labelledby="faqTitle">
+            <h2 id="faqTitle">Questions</h2>
+            <div class="faq">
+                <details><summary>Do I pay anything to design?</summary><p>No. Designing, the 3D preview, saving designs and the design checks are free. You pay when you buy the design files or order from a maker.</p></details>
+                <details><summary>What's the difference between the design pack and an order?</summary><p>The design pack is the files only: you build or print it yourself. An order means a partner maker produces and ships it; you then pay the design fee plus the maker's price.</p></details>
+                <details><summary>Who sets production prices?</summary><p>The makers. Modura shows each maker's estimate side by side. The maker confirms the price or sends a quote before anything is made.</p></details>
+                <details><summary>Can I sell what I design?</summary><p>Design packs and Premium are for personal use. Selling designs or products made from them needs a business license.</p></details>
+                <details><summary>Is anything charged in this demo?</summary><p>No. Prices are examples for the investor presentation. Starting Premium or buying a pack only changes the demo in this browser.</p></details>
+            </div>
+        </section>
+
+        <footer>
+            <p>Demo Mode: example prices. No payments are taken.</p>
+            <span class="footer-links"><a href="privacy.html">Privacy and your designs</a> <a href="brand.html">Brand guide</a></span>
+        </footer>
+    </div>
+
+    <script src="order.js"></script>
+    <script src="market.js"></script>
+    <script src="platform.js"></script>
+    <script>
+    {
+        const $ = id => document.getElementById(id);
+        const money = Modura.money;
+        const P = ModuraPlatform;
+        let period = "monthly";
+        let calcMode = "ai";
+
+        function tiers() {
+            const st = ModuraMarket.settings();
+            const prem = P.premium();
+            const yearly = period === "yearly";
+            const premPrice = yearly ? st.premium.yearly : st.premium.monthly;
+            const saving = Math.round((1 - st.premium.yearly / (st.premium.monthly * 12)) * 100);
+            $("saveBadge").textContent = saving > 0 ? `Save ${saving}%` : "";
+            const T = [
+                {
+                    kind: "Personal", name: "Free", amount: "$0", per: "",
+                    lead: "Design as much as you like and try every studio.",
+                    points: ["Bricks and Print studios", "AI design from words or a photo", "3D preview, colors, size and material", "Parts list and step-by-step preview", "Save, share and check designs", "Compare makers and order"],
+                    cta: `<a class="btn secondary" href="bricks.html">Start designing</a>`
+                },
+                {
+                    kind: "One-time", name: "Design pack", amount: money(st.digitalPack.ai), per: "per design",
+                    lead: `Files for one design to make yourself. ${money(st.digitalPack.demo)} for a matched design.`,
+                    points: ["Building instructions and parts list", "3D file (STL) for prints", "Model file that opens again in Modura", "Personal use license", "No maker, no shipping"],
+                    cta: `<a class="btn secondary" href="designs.html">Choose a design</a>`
+                },
+                {
+                    kind: "Subscription", name: "Premium", amount: money(premPrice), per: yearly ? "/ year" : "/ month", featured: true,
+                    lead: yearly ? `${money(st.premium.yearly / 12)} a month, billed yearly.` : "For people who design and build often.",
+                    points: ["Everything in Free", "All design packs included", "Priority AI design", "More saved designs and versions", "Early access to new studios"],
+                    cta: prem
+                        ? `<p class="prem-status">Premium is on in this browser (${prem.period}).</p><button type="button" class="btn secondary" id="stopPrem">Turn Premium off</button>`
+                        : `<button type="button" class="btn" id="startPrem">Try Premium</button>`
+                },
+                {
+                    kind: "For businesses", name: "Business software", amount: `From ${money(st.planPrices.business)}`, per: "/ month",
+                    lead: "Subscription, licensing, white label and API for makers and brands.",
+                    points: ["Partner panel, catalog and pricing", "Lower commission on orders", "AI designer for your own customers", "White label and API on Enterprise"],
+                    cta: `<a class="btn secondary" href="business.html#contact">Request a business demo</a>`
+                }
+            ];
+            $("tiers").innerHTML = T.map(t => `
+                <section class="tier${t.featured ? " featured" : ""}" aria-labelledby="t-${t.name.replace(/\W/g, "")}">
+                    ${t.featured ? '<span class="ribbon">Best value for frequent designers</span>' : ""}
+                    <span class="kind">${t.kind}</span>
+                    <h2 id="t-${t.name.replace(/\W/g, "")}">${t.name}</h2>
+                    <p class="amount">${t.amount} <small>${t.per}</small></p>
+                    <p class="lead">${t.lead}</p>
+                    <ul>${t.points.map(x => `<li><span>${x}</span></li>`).join("")}</ul>
+                    ${t.cta}
+                </section>`).join("");
+            if ($("startPrem")) $("startPrem").addEventListener("click", () => { P.startPremium(period); tiers(); });
+            if ($("stopPrem")) $("stopPrem").addEventListener("click", () => { P.endPremium(); tiers(); });
+            const note = document.createElement("p");
+            note.className = "hint";
+            note.style.gridColumn = "1 / -1";
+            note.textContent = "Demo Mode: Try Premium switches it on in this browser without any payment. Design packs then show as included.";
+            $("tiers").appendChild(note);
+        }
+
+        function calc() {
+            const st = ModuraMarket.settings();
+            const prod = +$("prodRange").value;
+            const ship = 6;
+            const fee = st.designFee[calcMode];
+            const rate = st.rates.marketplace;
+            const commission = Math.round(prod * rate * 100) / 100;
+            const maker = prod - commission + ship;
+            $("prodOut").textContent = money(prod);
+            const parts = [
+                ["Maker receives", `Product minus ${Math.round(rate * 1000) / 10}% commission, plus shipping`, maker, "var(--chart-modular)"],
+                ["Design fee, to Modura", calcMode === "ai" ? "AI design and 3D model" : "Matched design and 3D model", fee, "var(--chart-mine)"],
+                ["Commission, to Modura", "Paid by the maker", commission, "var(--chart-printing)"]
+            ];
+            $("calcBar").setAttribute("aria-label", `Customer pays ${money(prod + ship + fee)}`);
+            $("calcBar").innerHTML = parts.map(p => `<span style="flex: ${p[2]}; background: ${p[3]}"></span>`).join("");
+            $("calcRows").innerHTML = `
+                <div><span>Maker's product price</span><span>${money(prod)}</span></div>
+                <div><span>Shipping</span><span>${money(ship)}</span></div>
+                <div><span>Design fee</span><span>${money(fee)}</span></div>
+                <div class="sum"><span>You pay</span><span>${money(prod + ship + fee)}</span></div>
+                ${parts.map(p => `<div class="muted"><span><i style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: ${p[3]}; margin-right: 6px;"></i>${p[0]}</span><span>${money(p[2])}</span></div>`).join("")}`;
+        }
+
+        function compare() {
+            const Y = '<span class="yes" aria-label="Included">✓</span>', N = '<span class="no" aria-label="Not included">–</span>';
+            const rows = [
+                ["AI design from words or a photo", Y, Y, Y],
+                ["3D preview and customizing", Y, Y, Y],
+                ["Save, share and check designs", Y, Y, Y],
+                ["Compare makers and order", Y, Y, Y],
+                ["Building instructions and parts list to download", N, Y, Y],
+                ["3D file (STL) for prints", N, Y, Y],
+                ["Design packs for every design", N, "One design", Y],
+                ["Priority AI design", N, N, Y]
+            ];
+            $("cmpRows").innerHTML = rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(c => `<td>${c}</td>`).join("")}</tr>`).join("");
+        }
+
+        $("bizPlans").innerHTML = P.plans().map(p => `
+            <section class="plan" aria-labelledby="plan-${p.id}">
+                <h2 id="plan-${p.id}">${Modura.escape(p.name)}</h2>
+                <p class="price">${Modura.escape(p.price)} <small>${Modura.escape(p.per)}</small></p>
+                <p class="who-for">${Modura.escape(p.who)}</p>
+                <ul>${p.points.map(x => `<li>${Modura.escape(x)}</li>`).join("")}</ul>
+                <a class="btn${p.id === "business" ? "" : " secondary"}" href="${p.id === "marketplace" ? "partner.html#join" : "business.html#contact"}">${p.id === "marketplace" ? "Join as a partner" : p.id === "business" ? "Request a demo" : "Talk to us"}</a>
+            </section>`).join("");
+
+        document.querySelectorAll("[data-period]").forEach(b => b.addEventListener("click", () => {
+            period = b.dataset.period;
+            document.querySelectorAll("[data-period]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+            tiers();
+        }));
+        document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
+            calcMode = b.dataset.mode;
+            document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+            calc();
+        }));
+        $("prodRange").addEventListener("input", calc);
+        tiers();
+        calc();
+        compare();
+    }
+    </script>
+    <script src="demo-switch.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modura admin</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <link rel="stylesheet" href="supplier.css">
+    <style>
+        .admin-tag { background: var(--brand-ink); color: var(--brand-paper); }
+        :root[data-color="dark"] .admin-tag { background: var(--brand-paper); color: var(--brand-ink); }
+        .rate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+        .rate-grid label { font-size: 0.875rem; }
+        .rate-grid input { margin-bottom: 0; }
+        .pct { position: relative; }
+        .pct input { padding-right: 32px; }
+        .pct::after { content: "%"; position: absolute; right: 12px; bottom: 11px; color: var(--muted); }
+        .queue { display: grid; gap: 10px; }
+        .queue-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); }
+        .queue-item small { color: var(--muted); display: block; }
+        .reject-form { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; }
+        .reject-form input { flex: 1 1 220px; margin: 0; }
+        .state-ok { color: var(--ok); font-weight: 650; }
+        .state-wait { color: var(--warn); font-weight: 650; }
+        .state-stop { color: var(--error); font-weight: 650; }
+        @media (max-width: 640px) { .queue-item { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+</head>
+<body>
+
+    <div class="container wide">
+
+        <div class="brand-bar">
+            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <span class="studio-tag panel-tag admin-tag">Admin</span>
+            <div class="who" id="who" hidden>
+                <span class="who-text"><b>Modura team</b><br><small class="hint">Demo admin</small></span>
+                <button type="button" id="signOut" class="btn small secondary">Sign out</button>
+            </div>
+        </div>
+
+        <section id="gate" class="panel gate" hidden>
+            <h2>Admin dashboard</h2>
+            <p class="hint" style="margin-bottom: 16px;">Users, maker approvals, orders, commission rates, subscriptions and platform revenue. In Demo Mode anyone can open it; a live version would need a staff account.</p>
+            <button type="button" id="gateDemo" class="btn">Open as the demo admin</button>
+        </section>
+
+        <div id="app" class="dash" hidden>
+            <nav class="side" id="side" aria-label="Admin"></nav>
+            <main id="view" tabindex="-1"></main>
+        </div>
+
+        <footer>
+            <p>Demo Mode: sample people, makers, orders and money. No real users, payments or payouts.</p>
+            <a href="brand.html">Brand guide</a>
+        </footer>
+    </div>
+
+    <div id="tip" class="chart-tip" role="tooltip" hidden></div>
+
+    <script src="order.js"></script>
+    <script src="market.js"></script>
+    <script src="platform.js"></script>
+    <script src="admin.js"></script>
+    <script src="demo-switch.js"></script>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modura Print: design a 3D print</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <link rel="stylesheet" href="studio.css">
+    <style>
+        /* Print studio accent: filament pink instead of the Bricks green */
+        .print-studio .loading-steps li::before,
+        .print-studio .draw-status .pen {
+            background: var(--print);
+        }
+
+        .print-art {
+            aspect-ratio: 3 / 2;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            display: grid;
+            place-items: center;
+            padding: 24px 40px;
+            background: var(--print-soft);
+        }
+
+        .print-art img {
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .spin-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: -6px 0 10px;
+        }
+
+        .spin-toggle {
+            flex: none;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--print);
+            color: #1A1B3A;
+        }
+
+        .spin-toggle:hover {
+            background: var(--print);
+            filter: brightness(1.08);
+        }
+
+        .spin-toggle[aria-pressed="true"] .icon-play,
+        .spin-toggle[aria-pressed="false"] .icon-pause {
+            display: none;
+        }
+
+        #angleSlider {
+            flex: 1;
+            margin: 0;
+            padding: 0;
+            border: none;
+            background: transparent;
+            accent-color: var(--print);
+            height: 28px;
+        }
+
+        #angleSlider:focus {
+            box-shadow: none;
+        }
+
+        #angleValue {
+            flex: none;
+            width: 3.2rem;
+            text-align: right;
+            font-weight: 650;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .view-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .view-presets button {
+            width: auto;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--bg);
+            color: var(--text);
+            border: 1.5px solid var(--line);
+            font-size: 0.875rem;
+        }
+
+        .view-presets button:hover {
+            background: var(--selected);
+            border-color: var(--link);
+        }
+
+        .view-presets button[aria-pressed="true"] {
+            border-color: var(--print);
+            box-shadow: 0 0 0 1px var(--print);
+        }
+
+        .size-slider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #sizeSlider {
+            flex: 1;
+            margin: 0;
+            padding: 0;
+            border: none;
+            background: transparent;
+            accent-color: var(--print);
+            height: 28px;
+        }
+
+        #sizeSlider:focus {
+            box-shadow: none;
+        }
+
+        #sizeValue {
+            flex: none;
+            min-width: 4rem;
+            text-align: right;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .material-choices {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+            gap: 6px;
+        }
+
+        .material-choice {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            padding: 8px 10px;
+            text-align: left;
+            background: var(--bg);
+            color: var(--text);
+            border: 1.5px solid var(--line);
+            border-radius: 10px;
+            font-size: 0.875rem;
+        }
+
+        .material-choice:hover {
+            background: var(--selected);
+        }
+
+        .material-choice[aria-pressed="true"] {
+            border-color: var(--print);
+            box-shadow: 0 0 0 1px var(--print);
+            background: var(--print-soft);
+        }
+
+        .material-choice small {
+            color: var(--print-text);
+            font-size: 0.75rem;
+            font-weight: 650;
+        }
+
+        .material-blurb {
+            margin: 10px 0 8px;
+            font-size: 0.9375rem;
+        }
+
+        .ratings {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 4px 16px;
+        }
+
+        .rating {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        .dots {
+            display: inline-flex;
+            gap: 3px;
+        }
+
+        .dots i {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--line);
+        }
+
+        .dots i.on {
+            background: var(--print);
+        }
+
+        .request-row {
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+        }
+
+        .request-button {
+            background: var(--print);
+            color: #1A1B3A;
+        }
+
+        .request-button:hover {
+            background: var(--print);
+            filter: brightness(1.08);
+        }
+
+        .request-row .custom-info {
+            margin-top: 8px;
+        }
+
+        .next-note {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: var(--bg);
+            font-size: 0.9375rem;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body class="print-studio">
+
+    <div class="container">
+
+        <div class="brand-bar">
+            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <span class="studio-tag print">Print studio</span>
+                <nav class="site-nav" aria-label="Main"><a href="bricks.html">Bricks studio</a><a href="designs.html">My designs</a><a href="orders.html">My orders</a></nav>
+            </div>
+        </div>
+
+        <header class="page-head">
+            <h1>Describe what you want printed</h1>
+            <p>Write your idea or add a photo. Modura designs an object to 3D print in one piece.</p>
+        </header>
+
+        <main class="app">
+
+            <section class="input-card">
+                <form id="requestForm" novalidate>
+                    <h2><label for="request" style="font: inherit; margin: 0;">Your idea</label></h2>
+                    <textarea id="request" placeholder="For example: a small vase shaped like a wave, in ocean blue. Or add a photo below."></textarea>
+                    <div class="field-foot">
+                        <span>Mention the object, its size, colors or style.</span>
+                        <span id="charCount" aria-live="polite"></span>
+                    </div>
+
+                    <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,image/gif" class="visually-hidden">
+                    <label for="photoInput" id="dropZone" class="drop-zone">
+                        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.6-2h6.8L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                        <span><b>Add a photo</b> <span class="hint">(optional)</span><small>Drop it here or choose a file. JPG, PNG or WebP, up to 10 MB.</small></span>
+                    </label>
+                    <div id="photoPreview" class="photo-preview" hidden>
+                        <img id="photoThumb" src="" alt="Your photo">
+                        <span class="photo-meta"><b id="photoName"></b><small id="photoInfo"></small></span>
+                        <button type="button" id="photoRemove" class="small-button">Remove</button>
+                    </div>
+                    <p id="photoNote" class="photo-note" hidden></p>
+                    <p class="privacy-line">Only add photos you took or may use. Your photo stays in this browser. <a href="privacy.html">Privacy and your designs</a></p>
+
+                    <p id="requestError" role="alert" hidden></p>
+                    <button type="submit" id="designButton">Design my print</button>
+                    <p class="mode-line"><span id="modeBadge" class="mode-badge demo">Demo mode</span><span id="modeNote"></span><button type="button" id="modeSwitch" class="link-button" hidden></button></p>
+                </form>
+
+                <p class="examples-label">Or start from an example</p>
+                <div id="examples"></div>
+
+                <p class="note">In the Claude preview, Claude designs an object from your words or photo. Elsewhere, the demo matches your words to seven prepared designs: figurines, vases, lamp shades, phone stands, planters, keychains and miniature buildings. Your photo stays in this browser and is only sent to Claude.</p>
+            </section>
+
+            <section class="output-card" aria-live="polite">
+
+                <div id="stateEmpty" class="state-box">
+                    <h2>Preview</h2>
+                    <div class="print-art">
+                        <img class="for-light" src="assets/studio-print.svg" alt="">
+                        <img class="for-dark" src="assets/studio-print-dark.svg" alt="">
+                    </div>
+                    <p class="image-note">Your design will appear here.</p>
+                </div>
+
+                <div id="stateLoading" class="state-box" hidden>
+                    <h2>Designing your print</h2>
+                    <div class="empty-art">
+                        <ol class="loading-steps">
+                            <li>Reading your idea</li>
+                            <li>Choosing shape and material</li>
+                            <li>Preparing the design</li>
+                        </ol>
+                    </div>
+                    <p id="permissionHint" class="permission-hint" hidden><b>First time here?</b> A “Give this artifact access?” window opens. Choose <b>Allow use of Claude</b> so Claude can design your print.</p>
+                    <p id="loadingNote" class="loading-note" role="status" hidden></p>
+                    <button type="button" id="cancelButton" class="cancel-button" hidden>Cancel</button>
+                </div>
+
+                <div id="stateNoMatch" class="state-box" hidden>
+                    <h2>No matching design yet</h2>
+                    <div class="empty-art" style="aspect-ratio: auto; min-height: 220px;">
+                        <p id="noMatchText" style="max-width: 26rem; border-radius: 12px;"></p>
+                    </div>
+                </div>
+
+                <div id="stateResult" hidden>
+                    <h2 id="resultTitle"></h2>
+                    <div class="echo-row">
+                        <img id="resultPhoto" class="result-photo" src="" alt="Your photo" hidden>
+                        <p class="echo" id="echoWrap"></p>
+                    </div>
+
+                    <div class="image-wrap">
+                        <div id="printPlaceholder" class="print-art">
+                            <img class="for-light" src="assets/studio-print.svg" alt="">
+                            <img class="for-dark" src="assets/studio-print-dark.svg" alt="">
+                        </div>
+                        <div id="modelStage" class="model-stage" hidden></div>
+                        <div id="drawStatus" class="draw-status" role="status" hidden><span class="pen" aria-hidden="true"></span><span id="drawStatusText"></span></div>
+                    </div>
+                    <div id="spinBar" class="spin-bar" hidden>
+                        <button type="button" id="spinToggle" class="spin-toggle" aria-pressed="true" aria-label="Turn automatically">
+                            <svg class="icon-pause" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
+                            <svg class="icon-play" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>
+                        </button>
+                        <input type="range" id="angleSlider" min="0" max="359" step="1" value="0" aria-label="Turn the model, in degrees">
+                        <output id="angleValue" for="angleSlider">0°</output>
+                    </div>
+                    <div id="viewPresets" class="view-presets" role="group" aria-label="Views" hidden>
+                        <button type="button" data-az="0" data-el="12">Front</button>
+                        <button type="button" data-az="90" data-el="12">Right</button>
+                        <button type="button" data-az="180" data-el="12">Back</button>
+                        <button type="button" data-az="270" data-el="12">Left</button>
+                        <button type="button" data-az="0" data-el="89">Top</button>
+                    </div>
+                    <div id="modelBar" class="model-bar" hidden>
+                        <span id="sizeChip" class="word-chip"></span>
+                        <span class="model-actions"><button type="button" id="resetView" class="small-button">Reset view</button></span>
+                    </div>
+                    <p id="imageNote" class="image-note" hidden></p>
+
+                    <section id="customize" class="customize" aria-labelledby="customizeTitle" hidden>
+                        <h3 id="customizeTitle">Customize</h3>
+                        <div class="custom-row">
+                            <span class="custom-label">Material</span>
+                            <div>
+                                <div id="materialChoices" class="material-choices" role="group" aria-label="Material"></div>
+                                <p id="materialBlurb" class="material-blurb"></p>
+                                <div id="materialRatings" class="ratings"></div>
+                                <p id="materialFacts" class="custom-info"></p>
+                            </div>
+                        </div>
+                        <div class="custom-row">
+                            <span class="custom-label">Size</span>
+                            <div>
+                                <div class="size-slider">
+                                    <input type="range" id="sizeSlider" min="2" max="30" step="0.5" value="10" aria-label="Longest side, in centimeters">
+                                    <output id="sizeValue" for="sizeSlider"></output>
+                                </div>
+                                <p id="sizeInfo" class="custom-info" aria-live="polite"></p>
+                            </div>
+                        </div>
+                        <div class="custom-row">
+                            <span class="custom-label">Colors</span>
+                            <div>
+                                <div id="colorSlots" class="color-slots"></div>
+                                <div id="colorPalette" class="color-palette" hidden></div>
+                                <p id="colorsHint" class="custom-info"></p>
+                                <button type="button" id="colorsReset" class="link-button" hidden>Reset colors</button>
+                            </div>
+                        </div>
+                        <div class="custom-row">
+                            <span class="custom-label">Price</span>
+                            <div>
+                                <p class="price-total"><span id="priceTotal"></span></p>
+                                <p id="priceNote" class="custom-info"></p>
+                                <details class="price-details" open>
+                                    <summary>How this price is made</summary>
+                                    <table class="price-table"><tbody id="priceRows"></tbody></table>
+                                    <p class="custom-info">The weight comes from the model's shape: a solid outer wall and a light infill inside (resin models are hollowed). Material, printer time, finishing, painting and shipping use the prices the maker set in their Modura partner panel. This is an estimate, not a production quote: the maker confirms the final price after you send the request. Demo Mode.</p>
+                                </details>
+                            </div>
+                        </div>
+                        <div class="request-row">
+                            <button type="button" id="requestButton" class="request-button">Get this print</button>
+                            <p id="requestNote" class="custom-info"></p>
+                            <p class="custom-info">Next you can compare makers, or buy only the design files with a 3D file to print yourself.</p>
+                            <div class="secondary-actions">
+                                <button type="button" id="saveDesign" class="small-button">Save to My designs</button>
+                                <button type="button" id="checkDesign" class="small-button">Check printability</button>
+                            </div>
+                            <p id="saveNote" class="custom-info" aria-live="polite"></p>
+                        </div>
+                    </section>
+
+                    <div class="reading">
+                        <h3 id="readHeading">How we read your idea</h3>
+                        <div class="reading-row"><span>Object</span><span id="readObject"></span></div>
+                        <div class="reading-row"><span>Colors</span><span><span class="chips" id="readColors"></span><span id="readColorsNote"></span></span></div>
+                        <div class="reading-row"><span>Shape</span><span class="chips" id="readFeatures"></span></div>
+                        <div class="reading-row"><span>Material</span><span id="readMaterial"></span></div>
+                        <div class="reading-row"><span>Size</span><span id="readSize"></span></div>
+                        <div class="reading-row" id="readWordsRow" hidden><span>Picked up</span><span class="chips" id="readWords"></span></div>
+                    </div>
+
+                    <div class="details">
+                        <p><strong>Description:</strong> <span id="description"></span></p>
+                        <p><strong>Use:</strong> <span id="use"></span></p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Demo Mode: Modura is a prototype. No real orders, makers or payments.</p>
+            <span class="footer-links"><a href="privacy.html">Privacy and your designs</a> <a href="brand.html">Brand guide</a></span>
+        </footer>
+
+    </div>
+
+    <script src="order.js"></script>
+    <script src="market.js"></script>
+    <script src="platform.js"></script>
+    <script src="ai.js"></script>
+    <script src="photo.js"></script>
+    <script src="model3d.js"></script>
+    <script src="printview.js"></script>
+    <script src="printsamples.js"></script>
+    <script src="print.js"></script>
+    <script src="demo-switch.js"></script>
+</body>
+</html>

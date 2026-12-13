@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modura for businesses: AI design software</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <link rel="stylesheet" href="supplier.css">
+    <style>
+        .biz-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: center; margin: 8px 0 40px; }
+        .biz-hero h1 { font-size: clamp(2.4rem, 5.6vw, 4rem); line-height: 1; font-weight: 790; letter-spacing: -0.025em; font-stretch: 84%; margin-bottom: 16px; }
+        .biz-hero > div > p { font-size: 1.125rem; color: var(--muted); max-width: 34rem; margin-bottom: 22px; }
+        .biz-hero .link-buttons { margin-bottom: 0; }
+
+        .pipeline { list-style: none; display: grid; gap: 10px; }
+        .pipeline li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: center; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+        .pipeline li .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; color: var(--white); }
+        .pipeline li:nth-child(1) .ic { background: var(--cobalt); }
+        .pipeline li:nth-child(2) .ic { background: var(--bricks); color: var(--brand-ink); }
+        .pipeline li:nth-child(3) .ic { background: var(--print); color: var(--brand-ink); }
+        .pipeline b { display: block; }
+        .pipeline span { color: var(--muted); font-size: 0.9375rem; }
+
+        .biz-section { margin-bottom: 44px; }
+        .biz-section > h2 { font-size: var(--step-2); font-weight: 760; letter-spacing: -0.015em; margin-bottom: 6px; }
+        .biz-section > p { color: var(--muted); max-width: 44rem; margin-bottom: 18px; }
+
+        .offers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .offer { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-panel); padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+        .offer h3 { font-size: 1.125rem; }
+        .offer p { color: var(--muted); font-size: 0.9375rem; }
+        .offer ul { list-style: none; display: grid; gap: 4px; font-size: 0.875rem; margin-top: auto; }
+        .offer li::before { content: "✓ "; color: var(--link); font-weight: 700; }
+
+        .wl { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+        .swatches { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .swatches button { width: 34px; height: 34px; padding: 0; border-radius: 50%; border: 2px solid var(--line); }
+        .swatches button[aria-pressed="true"] { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+        .mock { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #FFFFFF; color: #1A1B3A; box-shadow: 0 20px 50px -30px var(--shadow); }
+        .mock-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; color: #FFFFFF; font-weight: 750; }
+        .mock-bar i { width: 22px; height: 22px; border-radius: 6px; background: rgba(255,255,255,.85); }
+        .mock-body { padding: 18px; display: grid; gap: 12px; }
+        .mock-body h4 { font-size: 1.25rem; line-height: 1.2; }
+        .mock-input { border: 1.5px solid #D6DAE6; border-radius: 10px; padding: 12px; color: #6B7089; font-size: 0.9375rem; }
+        .mock-cta { border-radius: 10px; padding: 12px; color: #FFFFFF; font-weight: 700; text-align: center; }
+        .mock-foot { font-size: 0.75rem; color: #6B7089; text-align: center; padding-bottom: 12px; }
+
+        .api { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 20px; align-items: start; }
+        .api-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+        pre.code { background: #12132B; color: #DDE2F5; border-radius: 12px; padding: 16px; overflow: auto; font-size: 0.8125rem; line-height: 1.5; max-height: 380px; }
+        pre.code .k { color: #9DB0FF; }
+        pre.code .s { color: #7FE0B8; }
+
+        .forms { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 24px; align-items: start; }
+        .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--bg); margin-bottom: 20px; }
+        .tabs button { flex: 1; padding: 10px; background: transparent; color: var(--muted); border-radius: 9px; }
+        .tabs button:hover { background: transparent; color: var(--text); }
+        .tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px var(--shadow); }
+        .checks-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+        .checks-row label { display: flex; gap: 8px; align-items: center; font-weight: 500; margin: 0; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; }
+        .checks-row input { width: 18px; height: 18px; margin: 0; accent-color: var(--cobalt); }
+        .activity { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+        .activity .choice { flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; }
+        .activity .choice input { width: 18px; height: 18px; }
+        .form-error { color: var(--error); font-size: 0.9375rem; margin-bottom: 12px; }
+        .demo-note { margin-top: 14px; font-size: 0.875rem; color: var(--muted); }
+        .sent { text-align: left; }
+        .sent h3 { font-size: 1.25rem; margin-bottom: 6px; }
+
+        @media (max-width: 960px) {
+            .biz-hero, .wl, .api, .forms { grid-template-columns: minmax(0, 1fr); }
+            .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 560px) {
+            .offers, .checks-row, .activity { grid-template-columns: minmax(0, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="brand-bar">
+            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="bricks.html">Bricks studio</a>
+                <a href="print.html">Print studio</a>
+                <a href="designs.html">My designs</a>
+                <a href="orders.html">My orders</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="business.html" aria-current="page">For businesses</a>
+            </nav>
+        </div>
+
+        <section class="biz-hero">
+            <div>
+                <span class="studio-tag panel-tag">For businesses</span>
+                <h1 style="margin-top: 14px;">AI design software for anyone who makes things</h1>
+                <p>Modura turns a customer's words or photo into a buildable design with a parts list or a 3D file, and prices it with your own catalog. Use it on the Modura marketplace, inside your own shop, or through the API. Production stays with you or your partners.</p>
+                <div class="link-buttons">
+                    <a href="#contact" data-tab="demo">Request a business demo</a>
+                    <a class="secondary" href="#contact" data-tab="partner">Become a partner</a>
+                </div>
+            </div>
+            <ol class="pipeline" aria-label="How Modura works for a business">
+                <li><span class="ic" aria-hidden="true">AI</span><span><b>Your customer describes an idea</b><span>In words or with a photo, in your shop or on Modura.</span></span></li>
+                <li><span class="ic" aria-hidden="true">≡</span><span><b>Modura designs and prices it</b><span>3D model, parts list or print file, priced with your catalog and machine rates.</span></span></li>
+                <li><span class="ic" aria-hidden="true">✓</span><span><b>Your workshop makes it</b><span>Accept, quote or decline in the partner panel, then ship.</span></span></li>
+            </ol>
+        </section>
+
+        <section class="biz-section" aria-labelledby="offersTitle">
+            <h2 id="offersTitle">Four ways to use Modura</h2>
+            <p>Modura's product is the design software. Physical production is always done by independent partners.</p>
+            <div class="offers">
+                <article class="offer">
+                    <h3>Software subscription</h3>
+                    <p>The partner panel, catalog and pricing tools, and the AI designer for your own customers.</p>
+                    <ul><li>Monthly plan</li><li>Lower commission</li><li>Analytics</li></ul>
+                </article>
+                <article class="offer">
+                    <h3>Licensing</h3>
+                    <p>License the design engine for your product line, priced by seats or by number of designs.</p>
+                    <ul><li>Annual license</li><li>Your own design rules</li><li>Volume pricing</li></ul>
+                </article>
+                <article class="offer">
+                    <h3>White label</h3>
+                    <p>The Modura designer under your name, colors and domain, embedded in your website.</p>
+                    <ul><li>Your brand</li><li>Embeddable widget</li><li>Single sign-on</li></ul>
+                </article>
+                <article class="offer">
+                    <h3>API integration</h3>
+                    <p>Create designs, get price estimates and send production requests from your own systems.</p>
+                    <ul><li>REST and webhooks</li><li>ERP and slicer links</li><li>Sandbox keys</li></ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="biz-section" aria-labelledby="wlTitle">
+            <h2 id="wlTitle">See it under your brand</h2>
+            <p>Type a brand name and pick a color to preview a white label designer. This is a mock-up for the demo.</p>
+            <div class="wl">
+                <div class="card">
+                    <label for="wlName">Brand name</label>
+                    <input id="wlName" value="Kale Toys" maxlength="28">
+                    <span class="hint" style="display: block; margin-bottom: 8px;">Brand color</span>
+                    <div class="swatches" id="wlColors" role="group" aria-label="Brand color"></div>
+                    <label for="wlKind">What your customers design</label>
+                    <select id="wlKind">
+                        <option value="bricks">Brick sets</option>
+                        <option value="print">3D printed objects</option>
+                    </select>
+                </div>
+                <div class="mock" aria-label="White label preview" role="img" id="wlMock"></div>
+            </div>
+        </section>
+
+        <section class="biz-section" aria-labelledby="apiTitle">
+            <h2 id="apiTitle">API integration</h2>
+            <p>An example of how the API could look. Illustrative only: there is no live API in this demo and nothing is sent.</p>
+            <div class="api">
+                <div class="card">
+                    <h3 style="margin-bottom: 8px;">What you can do</h3>
+                    <ul class="pack" style="list-style: none; display: grid; gap: 10px;">
+                        <li><b>Create a design</b><br><span class="hint">Send a description or photo, get a 3D model and parts list.</span></li>
+                        <li><b>Price it with your catalog</b><br><span class="hint">Your parts, materials and machine rates.</span></li>
+                        <li><b>Send it to production</b><br><span class="hint">Into your queue or to a partner maker, with status webhooks.</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="api-tabs" role="group" aria-label="API example">
+                        <button type="button" class="chip-filter" data-api="design" aria-pressed="true">Create a design</button>
+                        <button type="button" class="chip-filter" data-api="estimate" aria-pressed="false">Price estimate</button>
+                        <button type="button" class="chip-filter" data-api="order" aria-pressed="false">Production request</button>
+                    </div>
+                    <pre class="code" id="apiCode" aria-live="polite"></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="biz-section" aria-labelledby="plansTitle">
+            <h2 id="plansTitle">Plans</h2>
+            <p>Example prices for the investor demo. Nothing is charged.</p>
+            <div class="plans" id="plans"></div>
+        </section>
+
+        <section class="biz-section forms" id="contact" aria-labelledby="contactTitle">
+            <div>
+                <h2 id="contactTitle" style="font-size: var(--step-2); font-weight: 760; margin-bottom: 8px;">Talk to us</h2>
+                <p class="hint" style="font-size: 1rem; margin-bottom: 14px;">Brands, retailers and schools can ask for a demo of the software. Workshops and print farms can join as partner makers.</p>
+                <p class="notice">Demo Mode: what you send is saved in this browser only and shows up in the Admin view. Nobody is emailed or called. <a href="privacy.html">Privacy and your designs</a></p>
+            </div>
+            <div class="panel">
+                <div class="tabs" role="tablist" aria-label="Contact form">
+                    <button type="button" role="tab" id="tabDemo" aria-controls="demoForm" aria-selected="true">Request a business demo</button>
+                    <button type="button" role="tab" id="tabPartner" aria-controls="partnerForm" aria-selected="false">Become a partner</button>
+                </div>
+
+                <form id="demoForm" role="tabpanel" aria-labelledby="tabDemo" novalidate>
+                    <label for="bCompany">Company</label>
+                    <input id="bCompany" autocomplete="organization" required>
+                    <div class="field-row">
+                        <div><label for="bName">Your name</label><input id="bName" autocomplete="name" required></div>
+                        <div><label for="bEmail">Work email</label><input id="bEmail" type="email" autocomplete="email" required></div>
+                    </div>
+                    <div class="field-row">
+                        <div><label for="bPhone">Phone <span class="hint">(optional)</span></label><input id="bPhone" type="tel" autocomplete="tel"></div>
+                        <div><label for="bCountry">Country</label><input id="bCountry" autocomplete="country-name" value="Türkiye" required></div>
+                    </div>
+                    <div class="field-row">
+                        <div><label for="bType">Type of business</label>
+                            <select id="bType"><option>Toy or hobby brand</option><option>Retailer or online shop</option><option>Manufacturer</option><option>3D print farm</option><option>School or education</option><option>Other</option></select></div>
+                        <div><label for="bSize">Team size</label>
+                            <select id="bSize"><option>1–10 people</option><option>11–50 people</option><option>51–250 people</option><option>More than 250</option></select></div>
+                    </div>
+                    <span class="hint" style="display: block; margin-bottom: 8px;">Interested in</span>
+                    <div class="checks-row">
+                        <label><input type="checkbox" name="interest" value="Software subscription" checked> Software subscription</label>
+                        <label><input type="checkbox" name="interest" value="Licensing"> Licensing</label>
+                        <label><input type="checkbox" name="interest" value="White label"> White label</label>
+                        <label><input type="checkbox" name="interest" value="API integration"> API integration</label>
+                    </div>
+                    <label for="bMessage">What would you like to see? <span class="hint">(optional)</span></label>
+                    <textarea id="bMessage" placeholder="For example: custom sets for our toy line, sold on our website"></textarea>
+                    <p id="demoError" class="form-error" role="alert" hidden></p>
+                    <button type="submit">Request a business demo</button>
+                </form>
+
+                <form id="partnerForm" role="tabpanel" aria-labelledby="tabPartner" novalidate hidden>
+                    <label for="pCompany">Company name</label>
+                    <input id="pCompany" autocomplete="organization" required>
+                    <div class="field-row">
+                        <div><label for="pContact">Contact person</label><input id="pContact" autocomplete="name" required></div>
+                        <div><label for="pPhone">Phone</label><input id="pPhone" type="tel" autocomplete="tel" required></div>
+                    </div>
+                    <label for="pEmail">Email</label>
+                    <input id="pEmail" type="email" autocomplete="email" required>
+                    <div class="field-row">
+                        <div><label for="pCountry">Country</label><input id="pCountry" autocomplete="country-name" value="Türkiye" required></div>
+                        <div><label for="pCity">City</label><input id="pCity" autocomplete="address-level2" required></div>
+                    </div>
+                    <label for="pAbout">About your company <span class="hint">(optional)</span></label>
+                    <textarea id="pAbout" placeholder="Machines, capacity, materials, years in business"></textarea>
+                    <fieldset>
+                        <legend style="font-size: 1rem; margin-bottom: 8px;">What do you produce?</legend>
+                        <div class="activity">
+                            <label class="choice"><input type="radio" name="activity" value="modular" checked><span><b>Modular Building</b><small>Brick parts and kits</small></span></label>
+                            <label class="choice"><input type="radio" name="activity" value="printing"><span><b>3D Printing</b><small>FDM, SLA, SLS</small></span></label>
+                            <label class="choice"><input type="radio" name="activity" value="both"><span><b>Both</b><small>Kits and prints</small></span></label>
+                        </div>
+                    </fieldset>
+                    <p id="partnerError" class="form-error" role="alert" hidden></p>
+                    <button type="submit">Apply as a partner</button>
+                    <p class="demo-note">Modura reviews new partners before customers see them. Demo Mode: approve your application yourself in the Admin view.</p>
+                </form>
+
+                <div id="sent" class="sent" hidden tabindex="-1"></div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Demo Mode: example offers, prices and API. No real accounts, contracts or payments.</p>
+            <a href="privacy.html">Privacy and your designs</a>
+        </footer>
+    </div>
+
+    <script src="order.js"></script>
+    <script src="market.js"></script>
+    <script src="platform.js"></script>
+    <script>
+    {
+        const $ = id => document.getElementById(id);
+        const e = Modura.escape;
+
+        // ---------- White label preview ----------
+        const COLORS = [["Cobalt", "#2340E0"], ["Red", "#C8283A"], ["Forest", "#1E7A4E"], ["Orange", "#D9600F"], ["Plum", "#6B2FB3"], ["Ink", "#1A1B3A"]];
+        let color = COLORS[1][1];
+        $("wlColors").innerHTML = COLORS.map(([n, h]) => `<button type="button" style="background: ${h}" data-color="${h}" aria-label="${n}" aria-pressed="${h === color}"></button>`).join("");
+        function mock() {
+            const name = $("wlName").value.trim() || "Your brand";
+            const bricks = $("wlKind").value === "bricks";
+            $("wlMock").setAttribute("aria-label", `White label preview for ${name}`);
+            $("wlMock").innerHTML = `
+                <div class="mock-bar" style="background: ${color}"><i></i>${e(name)}</div>
+                <div class="mock-body">
+                    <h4>${bricks ? `Design your own ${e(name)} set` : `Design it, ${e(name)} prints it`}</h4>
+                    <div class="mock-input">${bricks ? "A lighthouse on a rocky island, with a red roof…" : "A small planter shaped like a cat…"}</div>
+                    <div class="mock-cta" style="background: ${color}">${bricks ? "Design my set" : "Design my print"}</div>
+                </div>
+                <p class="mock-foot">Powered by Modura</p>`;
+        }
+        $("wlColors").addEventListener("click", event => {
+            const b = event.target.closest("[data-color]");
+            if (!b) return;
+            color = b.dataset.color;
+            $("wlColors").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+            mock();
+        });
+        $("wlName").addEventListener("input", mock);
+        $("wlKind").addEventListener("change", mock);
+        mock();
+
+        // ---------- API example ----------
+        const API = {
+            design: `<span class="k">POST</span> /v1/designs
+{
+  <span class="s">"studio"</span>: "bricks",
+  <span class="s">"prompt"</span>: "a lighthouse on a rocky island",
+  <span class="s">"size"</span>: "medium"
+}
+
+<span class="k">200</span>
+{
+  <span class="s">"id"</span>: "dsn_8fK2",
+  <span class="s">"title"</span>: "Island Lighthouse",
+  <span class="s">"parts"</span>: 214,
+  <span class="s">"model_url"</span>: "…/dsn_8fK2/model.json",
+  <span class="s">"checked_by_maker"</span>: false
+}`,
+            estimate: `<span class="k">POST</span> /v1/designs/dsn_8fK2/estimate
+{ <span class="s">"catalog"</span>: "your-catalog", <span class="s">"quantity"</span>: 50 }
+
+<span class="k">200</span>
+{
+  <span class="s">"design_fee"</span>: 8.00,
+  <span class="s">"production"</span>: 1240.50,
+  <span class="s">"shipping"</span>: 45.00,
+  <span class="s">"lead_days"</span>: 6,
+  <span class="s">"is_quote"</span>: false
+}`,
+            order: `<span class="k">POST</span> /v1/production-requests
+{ <span class="s">"design"</span>: "dsn_8fK2", <span class="s">"maker"</span>: "self", <span class="s">"quantity"</span>: 50 }
+
+<span class="k">201</span>
+{ <span class="s">"id"</span>: "req_31Lq", <span class="s">"status"</span>: "pending_request" }
+
+<span class="k">Webhook</span> request.status_changed
+{ <span class="s">"id"</span>: "req_31Lq", <span class="s">"status"</span>: "in_production" }`
+        };
+        const showApi = key => {
+            $("apiCode").innerHTML = API[key];
+            document.querySelectorAll("[data-api]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.api === key)));
+        };
+        document.querySelectorAll("[data-api]").forEach(b => b.addEventListener("click", () => showApi(b.dataset.api)));
+        showApi("design");
+
+        // ---------- Plans ----------
+        $("plans").innerHTML = ModuraPlatform.plans().map(p => `
+            <section class="plan" aria-labelledby="plan-${p.id}">
+                <h2 id="plan-${p.id}">${e(p.name)}</h2>
+                <p class="price">${e(p.price)} <small>${e(p.per)}</small></p>
+                <p class="who-for">${e(p.who)}</p>
+                <ul>${p.points.map(x => `<li>${e(x)}</li>`).join("")}</ul>
+                <a class="btn${p.id === "business" ? "" : " secondary"}" href="#contact" data-tab="${p.id === "marketplace" ? "partner" : "demo"}">${p.id === "marketplace" ? "Join as a partner" : p.id === "business" ? "Request a demo" : "Talk to us"}</a>
+            </section>`).join("");
+
+        // ---------- Forms ----------
+        function showTab(name) {
+            const demo = name !== "partner";
+            $("tabDemo").setAttribute("aria-selected", String(demo));
+            $("tabPartner").setAttribute("aria-selected", String(!demo));
+            $("demoForm").hidden = !demo;
+            $("partnerForm").hidden = demo;
+            $("sent").hidden = true;
+        }
+        $("tabDemo").addEventListener("click", () => showTab("demo"));
+        $("tabPartner").addEventListener("click", () => showTab("partner"));
+        document.querySelectorAll("[data-tab]").forEach(a => a.addEventListener("click", () => showTab(a.dataset.tab)));
+
+        function missing(ids, errorId, text) {
+            const bad = ids.filter(id => !$(id).value.trim() || !$(id).checkValidity());
+            if (!bad.length) return false;
+            $(errorId).textContent = text;
+            $(errorId).hidden = false;
+            $(bad[0]).focus();
+            return true;
+        }
+
+        function sent(html) {
+            $("demoForm").hidden = true;
+            $("partnerForm").hidden = true;
+            $("sent").innerHTML = html;
+            $("sent").hidden = false;
+            $("sent").focus();
+        }
+
+        $("demoForm").addEventListener("input", () => { $("demoError").hidden = true; });
+        $("demoForm").addEventListener("submit", event => {
+            event.preventDefault();
+            if (missing(["bCompany", "bName", "bEmail", "bCountry"], "demoError", "Add your company, your name, a valid work email and your country.")) return;
+            const interest = [...document.querySelectorAll("input[name=interest]:checked")].map(x => x.value);
+            if (!interest.length) {
+                $("demoError").textContent = "Choose at least one thing you're interested in.";
+                $("demoError").hidden = false;
+                return;
+            }
+            const lead = ModuraPlatform.addLead("business-demo", {
+                company: $("bCompany").value.trim(), name: $("bName").value.trim(), email: $("bEmail").value.trim(),
+                phone: $("bPhone").value.trim(), country: $("bCountry").value.trim(), type: $("bType").value, size: $("bSize").value,
+                interest, message: $("bMessage").value.trim()
+            });
+            sent(`<h3>Demo request saved</h3><p class="hint" style="margin-bottom: 14px;">Thanks, ${e(lead.name)}. In a live version the Modura team would reply to ${e(lead.email)} about ${e(interest.join(", ").toLowerCase())}. Demo Mode: nobody is emailed; the request shows up under Business leads in the Admin view.</p>
+                <div class="btn-row"><a class="btn" href="admin.html#leads" data-admin>See it in the Admin view</a><button type="button" class="btn secondary" id="again">Send another</button></div>`);
+            $("again").addEventListener("click", () => { $("demoForm").reset(); showTab("demo"); });
+            document.querySelector("[data-admin]").addEventListener("click", () => ModuraPlatform.adminSignIn());
+        });
+
+        $("partnerForm").addEventListener("input", () => { $("partnerError").hidden = true; });
+        $("partnerForm").addEventListener("submit", event => {
+            event.preventDefault();
+            if (missing(["pCompany", "pContact", "pPhone", "pEmail", "pCountry", "pCity"], "partnerError", "Fill in the company name, contact person, phone, a valid email, country and city.")) return;
+            const email = $("pEmail").value.trim();
+            if (ModuraMarket.suppliers().some(s => s.email.toLowerCase() === email.toLowerCase())) {
+                $("partnerError").textContent = "A partner account with this email already exists in this browser. Use Supplier Login on the partner page.";
+                $("partnerError").hidden = false;
+                return;
+            }
+            ModuraMarket.register({
+                company: $("pCompany").value.trim(), contact: $("pContact").value.trim(), phone: $("pPhone").value.trim(),
+                email, country: $("pCountry").value.trim(), city: $("pCity").value.trim(), about: $("pAbout").value.trim(),
+                activity: document.querySelector("#partnerForm input[name=activity]:checked").value
+            });
+            location.href = "supplier.html#welcome";
+        });
+
+        if (location.hash === "#partner") showTab("partner");
+    }
+    </script>
+    <script src="demo-switch.js"></script>
+</body>
+</html>

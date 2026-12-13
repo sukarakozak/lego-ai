@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modura: my designs</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <link rel="stylesheet" href="supplier.css">
+    <style>
+        .lib-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+        .lib-head h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.05; font-weight: 790; letter-spacing: -0.02em; font-stretch: 86%; margin-bottom: 6px; }
+        .lib-head p { color: var(--muted); max-width: 44rem; }
+
+        .grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+        .dcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-panel); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+        .dcard.focus { border-color: var(--link); box-shadow: 0 0 0 1px var(--link); }
+        .dcard img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: var(--bg); }
+        .dcard h2 { font-size: 1.125rem; line-height: 1.25; }
+        .dcard .meta { color: var(--muted); font-size: 0.875rem; }
+        .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+        .tag { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+        .tag.on { color: var(--link); border-color: currentColor; }
+        .tag.pass { color: var(--ok); border-color: currentColor; }
+        .tag.warn { color: var(--warn); border-color: currentColor; }
+        .tag.fail { color: var(--error); border-color: currentColor; }
+        .acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+        .acts a.btn { text-decoration: none; }
+        .drawer { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 10px; font-size: 0.9375rem; }
+        .drawer h3 { font-size: 1rem; }
+        .files { list-style: none; display: grid; gap: 6px; }
+        .files li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+        .files li span { min-width: 0; overflow-wrap: anywhere; }
+        .files li small { display: block; color: var(--muted); }
+        .files .locked { opacity: 0.6; }
+        .share-link { display: flex; gap: 6px; }
+        .share-link input { margin: 0; font-size: 0.875rem; }
+        .rename { display: flex; gap: 6px; }
+        .rename input { margin: 0; }
+
+        .shared-page { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+        @media (max-width: 860px) { .shared-page { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="brand-bar">
+            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="bricks.html">Bricks studio</a>
+                <a href="print.html">Print studio</a>
+                <a href="designs.html" aria-current="page">My designs</a>
+                <a href="orders.html">My orders</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="business.html">For businesses</a>
+            </nav>
+        </div>
+
+        <!-- Library -->
+        <div id="library">
+            <header class="lib-head">
+                <div>
+                    <h1>My designs</h1>
+                    <p>Designs you saved from the studios. Reopen and change them, check them, share them, download the files, or get them made. Saved in this browser only.</p>
+                </div>
+                <span class="demo-pill">Demo Mode</span>
+            </header>
+
+            <div class="toolbar" role="group" aria-label="Filter designs">
+                <button type="button" class="chip-filter" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="chip-filter" data-filter="bricks" aria-pressed="false">Bricks</button>
+                <button type="button" class="chip-filter" data-filter="print" aria-pressed="false">Prints</button>
+                <button type="button" class="chip-filter" data-filter="bought" aria-pressed="false">Files bought</button>
+                <span class="spacer"></span>
+                <input type="search" id="search" placeholder="Search your designs" aria-label="Search your designs" style="max-width: 260px; margin: 0;">
+            </div>
+
+            <section id="empty" class="panel empty" hidden>
+                <h2>No saved designs yet</h2>
+                <p>Design something in a studio and choose Save to My designs. It shows up here.</p>
+                <div class="link-buttons">
+                    <a href="bricks.html">Open Bricks studio</a>
+                    <a class="secondary" href="print.html">Open Print studio</a>
+                </div>
+            </section>
+
+            <ul class="grid" id="grid"></ul>
+
+            <p class="notice" style="margin-top: 20px;"><b>Your designs and photos.</b> Saved designs stay in this browser. If you used a photo, a small copy is kept with the design so you can reopen it; it's never part of a shared page or the design files. <a href="privacy.html">Privacy and your designs</a></p>
+        </div>
+
+        <!-- A shared design, as someone with the link would see it -->
+        <div id="shared" hidden></div>
+
+        <footer>
+            <p>Demo Mode: designs, downloads and share links work in this browser only.</p>
+            <a href="privacy.html">Privacy and your designs</a>
+        </footer>
+    </div>
+
+    <script src="order.js"></script>
+    <script src="market.js"></script>
+    <script src="samples3d.js"></script>
+    <script src="printsamples.js"></script>
+    <script src="model3d.js"></script>
+    <script src="printview.js"></script>
+    <script src="platform.js"></script>
+    <script>
+    {
+        const $ = id => document.getElementById(id);
+        const e = Modura.escape;
+        const P = ModuraPlatform;
+        const money = Modura.money;
+        const dateFmt = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let filter = "all", query = "", openId = null, openKind = null;
+        let viewer = null;
+
+        const modeOf = d => ((d.item.details || []).find(x => x.label === "Designed by") || {}).value === "Claude (AI)" ? "ai" : "demo";
+        const studioPage = d => d.item.studio === "print" ? "print.html" : "bricks.html";
+        const shareUrl = d => {
+            const url = new URL("designs.html", location.href);
+            url.hash = "view=" + d.id;
+            return url.href;
+        };
+
+        function tags(d) {
+            const out = [`<span class="studio-tag ${e(d.item.studio)}">${e(Modura.STUDIOS[d.item.studio].name)}</span>`];
+            if (d.purchased) out.push('<span class="tag on">Files bought</span>');
+            if (d.orders && d.orders.length) out.push(`<span class="tag on">Ordered ${d.orders.length}×</span>`);
+            if (d.check) out.push(`<span class="tag ${e(d.check.verdict)}">${d.check.verdict === "pass" ? "Check: fine" : d.check.verdict === "warn" ? "Check: look" : "Check: fix"}</span>`);
+            if (d.shared) out.push('<span class="tag on">Shared</span>');
+            return out.join("");
+        }
+
+        function filesDrawer(d) {
+            const pack = P.packFiles(d);
+            const locked = !d.purchased;
+            const stl = d.item.studio === "print" ? [{ name: `${P.slug(d.name)}.stl`, label: "3D file (STL), millimeters", stl: true }] : [];
+            const packRows = stl.concat(pack.map(f => ({ name: f.name, label: f.type === "text/csv" ? "Parts list" : f.type === "text/html" ? "Building instructions" : f.name.endsWith("license.txt") ? "License note" : f.name.endsWith("sheet.txt") ? "Print sheet" : "Model file" })));
+            return `
+                <div class="drawer" data-drawer="files">
+                    <h3>Free with every design</h3>
+                    <ul class="files">
+                        <li><span>Preview picture<small>${e(P.slug(d.name))}.jpg</small></span><button type="button" class="btn small secondary" data-get="image">Download</button></li>
+                        <li><span>Design summary<small>${e(P.slug(d.name))}-summary.txt</small></span><span class="btn-row"><button type="button" class="btn small secondary" data-get="summary">Download</button><button type="button" class="btn small secondary" data-copy="summary">Copy</button></span></li>
+                    </ul>
+                    <h3>Design pack ${locked ? `<span class="tag">Locked</span>` : `<span class="tag on">Bought</span>`}</h3>
+                    <ul class="files">${packRows.map(f => `
+                        <li class="${locked ? "locked" : ""}"><span>${e(f.label)}<small>${e(f.name)}</small></span>
+                        ${locked ? "" : `<span class="btn-row"><button type="button" class="btn small secondary" data-get="${e(f.name)}">Download</button>${f.stl ? "" : `<button type="button" class="btn small secondary" data-copy="${e(f.name)}">Copy</button>`}</span>`}</li>`).join("")}</ul>
+                    ${locked ? `<div class="btn-row"><button type="button" class="btn small" data-unlock>${P.premium() ? "Unlock the design pack, included with Premium" : `Unlock the design pack, ${money(P.packPrice(modeOf(d)))}`}</button><span class="hint">Personal use. Demo Mode, nothing is charged.</span></div>` : ""}
+                    <p class="hint" data-file-note>If a download doesn't start in this preview, use Copy instead.</p>
+                </div>`;
+        }
+
+        function shareDrawer(d) {
+            return `
+                <div class="drawer" data-drawer="share">
+                    <label class="switch"><input type="checkbox" data-share ${d.shared ? "checked" : ""}> Share this design with a link</label>
+                    ${d.shared ? `
+                        <div class="share-link"><input readonly value="${e(shareUrl(d))}" aria-label="Share link"><button type="button" class="btn small secondary" data-copy-link>Copy</button></div>
+                        <a href="designs.html#view=${encodeURIComponent(d.id)}">See the shared page</a>` : ""}
+                    <p class="hint">Demo Mode: there's no server, so the link only opens in this browser. In a live version anyone with the link could view the design and its 3D model, never your photo or your account.</p>
+                </div>`;
+        }
+
+        function renameDrawer(d) {
+            return `<form class="drawer rename" data-drawer="rename"><input value="${e(d.name)}" aria-label="Design name" maxlength="80" data-name><button type="submit" class="btn small">Save name</button></form>`;
+        }
+
+        function card(d) {
+            const drawers = openId === d.id ? ({ files: filesDrawer, share: shareDrawer, rename: renameDrawer }[openKind] || (() => ""))(d) : "";
+            return `
+                <li class="dcard${openId === d.id ? " focus" : ""}" data-id="${e(d.id)}" id="d-${e(d.id)}">
+                    <img src="${e(d.item.image)}" alt="">
+                    <div class="tags">${tags(d)}</div>
+                    <div><h2>${e(d.name)}</h2><p class="meta">Saved ${dateFmt.format(new Date(d.updatedAt))}${d.item.price ? `, estimate from ${money(d.item.price)}` : ""}</p></div>
+                    <div class="acts">
+                        ${d.state ? `<a class="btn small" href="${studioPage(d)}#design=${encodeURIComponent(d.id)}">Edit</a>` : ""}
+                        <button type="button" class="btn small${d.state ? " secondary" : ""}" data-act="get">Get it</button>
+                        <a class="btn small secondary" href="check.html#design=${encodeURIComponent(d.id)}">Check</a>
+                        <button type="button" class="btn small secondary" data-act="files" aria-expanded="${openId === d.id && openKind === "files"}">Download</button>
+                        <button type="button" class="btn small secondary" data-act="share" aria-expanded="${openId === d.id && openKind === "share"}">Share</button>
+                        <button type="button" class="btn small secondary" data-act="rename" aria-expanded="${openId === d.id && openKind === "rename"}">Rename</button>
+                        <button type="button" class="btn small danger" data-act="delete">Delete</button>
+                    </div>
+                    ${drawers}
+                </li>`;
+        }
+
+        function render() {
+            const all = P.designs();
+            const list = all.filter(d => (filter === "all" || (filter === "bought" ? !!d.purchased : d.item.studio === filter)) &&
+                (!query || `${d.name} ${d.item.title}`.toLowerCase().includes(query.toLowerCase())));
+            $("empty").hidden = all.length > 0;
+            $("grid").innerHTML = list.map(card).join("") || (all.length ? `<li class="hint">No designs match.</li>` : "");
+        }
+
+        function flashNote(li, text) {
+            const note = li.querySelector("[data-file-note]");
+            if (note) note.textContent = text;
+        }
+
+        async function getFile(d, what, li) {
+            if (what === "image") {
+                const ok = P.download(`${P.slug(d.name)}.jpg`, await (await fetch(d.item.image)).blob());
+                return flashNote(li, ok ? "Downloading the picture." : "The download was blocked here.");
+            }
+            if (what === "summary") return flashNote(li, P.download(`${P.slug(d.name)}-summary.txt`, P.summaryText(d)) ? "Downloading the summary." : "The download was blocked here. Use Copy.");
+            if (!d.purchased) return;
+            if (what.endsWith(".stl")) {
+                flashNote(li, "Making the 3D file…");
+                try {
+                    await ModuraModel.load();
+                    const m = d.item.model;
+                    const model = m.model || ModuraPrintSamples.get(m.sample, m.colors || []);
+                    const blob = ModuraPrintView.toSTL(model, m.scale || 1);
+                    flashNote(li, P.download(what, blob) ? `Downloading the 3D file (${Math.round(blob.size / 1024)} KB).` : "The download was blocked here.");
+                } catch (err) {
+                    flashNote(li, "The 3D file couldn't be made in this browser.");
+                }
+                return;
+            }
+            const f = P.packFiles(d).find(x => x.name === what);
+            if (f) flashNote(li, P.download(f.name, f.text, f.type) ? `Downloading ${f.name}.` : "The download was blocked here. Use Copy.");
+        }
+
+        async function copyFile(d, what, li) {
+            const text = what === "summary" ? P.summaryText(d) : (P.packFiles(d).find(x => x.name === what) || {}).text;
+            if (!text) return;
+            try {
+                await navigator.clipboard.writeText(text);
+                flashNote(li, "Copied.");
+            } catch (err) {
+                flashNote(li, "Copying isn't allowed here.");
+            }
+        }
+
+        $("grid").addEventListener("click", async event => {
+            const li = event.target.closest(".dcard");
+            if (!li) return;
+            const d = P.design(li.dataset.id);
+            if (!d) return;
+            const b = event.target.closest("button");
+            if (!b) return;
+            const act = b.dataset.act;
+            if (act === "get") {
+                Modura.saveDraft({ ...d.item, designId: d.id, purchase: undefined, digital: undefined });
+                location.href = "compare.html";
+            } else if (act === "files" || act === "share" || act === "rename") {
+                const same = openId === d.id && openKind === act;
+                openId = same ? null : d.id;
+                openKind = same ? null : act;
+                render();
+                const input = document.querySelector(`#d-${CSS.escape(d.id)} [data-name]`);
+                if (input) input.focus();
+            } else if (act === "delete") {
+                if (b.dataset.armed !== "1") {
+                    b.dataset.armed = "1";
+                    b.textContent = "Select again to delete";
+                    setTimeout(() => { if (b.isConnected) { b.dataset.armed = ""; b.textContent = "Delete"; } }, 4000);
+                    return;
+                }
+                P.removeDesign(d.id);
+                render();
+            } else if (b.dataset.get) {
+                getFile(d, b.dataset.get, li);
+            } else if (b.dataset.copy) {
+                copyFile(d, b.dataset.copy, li);
+            } else if (b.hasAttribute("data-unlock")) {
+                Modura.saveDraft({ ...d.item, designId: d.id, purchase: "digital", digital: { price: P.packPrice(modeOf(d)), mode: modeOf(d) } });
+                location.href = "order.html";
+            } else if (b.hasAttribute("data-copy-link")) {
+                try { await navigator.clipboard.writeText(shareUrl(d)); b.textContent = "Copied"; } catch (err) { b.textContent = "Select the link to copy"; }
+            }
+        });
+
+        $("grid").addEventListener("change", event => {
+            const li = event.target.closest(".dcard");
+            if (li && event.target.matches("[data-share]")) {
+                P.setShared(li.dataset.id, event.target.checked);
+                render();
+            }
+        });
+
+        $("grid").addEventListener("submit", event => {
+            event.preventDefault();
+            const li = event.target.closest(".dcard");
+            const input = li && li.querySelector("[data-name]");
+            if (!input) return;
+            P.renameDesign(li.dataset.id, input.value);
+            openId = openKind = null;
+            render();
+        });
+
+        document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => {
+            filter = b.dataset.filter;
+            document.querySelectorAll("[data-filter]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+            render();
+        }));
+        $("search").addEventListener("input", () => { query = $("search").value; render(); });
+
+        // ---------- Shared page ----------
+        function showShared(id) {
+            const d = P.design(id);
+            $("library").hidden = true;
+            $("shared").hidden = false;
+            if (!d || !d.shared) {
+                $("shared").innerHTML = `<section class="panel empty"><h2>This design isn't shared</h2><p>The owner hasn't shared it, or it was deleted.</p><div class="link-buttons"><a href="designs.html">My designs</a></div></section>`;
+                return;
+            }
+            const facts = (d.item.details || []).filter(r => r.value && !["Your request", "Photo", "Price estimate", "Maker"].includes(r.label));
+            $("shared").innerHTML = `
+                <header class="lib-head"><div><span class="studio-tag ${e(d.item.studio)}">${e(Modura.STUDIOS[d.item.studio].name)}</span>
+                    <h1 style="margin-top: 10px;">${e(d.name)}</h1><p>${e(d.item.description || "")}</p></div><span class="demo-pill">Shared design, Demo Mode</span></header>
+                <div class="shared-page">
+                    <section class="card"><div class="viewer" id="sharedViewer"><img src="${e(d.item.image)}" alt=""></div><p class="hint" style="margin-top: 8px;">Drag to turn the model.</p></section>
+                    <section class="card"><h2>About this design</h2><dl class="facts" style="margin-top: 10px;">${facts.map(r => `<dt>${e(r.label)}</dt><dd>${e(r.value)}</dd>`).join("")}</dl>
+                        <p class="notice" style="margin-top: 14px;">Designed on Modura. Not checked by a maker, so it isn't confirmed as ready for production.</p>
+                        <div class="btn-row" style="margin-top: 14px;"><a class="btn" href="designs.html" style="text-decoration: none;">Back to My designs</a></div></section>
+                </div>`;
+            ModuraModel.load().then(() => {
+                const el = $("sharedViewer");
+                if (!el) return;
+                const m = d.item.model || {};
+                if (d.item.studio === "print") {
+                    const model = m.model || (m.sample ? ModuraPrintSamples.get(m.sample, m.colors || []) : null);
+                    if (!model) return;
+                    el.innerHTML = "";
+                    viewer = ModuraPrintView.mount(el, model, { reduceMotion });
+                } else {
+                    const parts = P.brickParts(d.item);
+                    if (!parts) return;
+                    el.innerHTML = "";
+                    viewer = ModuraModel.mount(el, parts, { reduceMotion });
+                }
+                viewer.recolor(m.colorMap || {});
+            }).catch(() => { /* keep the picture */ });
+        }
+
+        function route() {
+            if (viewer) { viewer.dispose(); viewer = null; }
+            const hash = new URLSearchParams(location.hash.slice(1));
+            if (hash.get("view")) return showShared(hash.get("view"));
+            $("library").hidden = false;
+            $("shared").hidden = true;
+            const focus = hash.get("design");
+            if (focus && P.design(focus)) {
+                openId = focus;
+                openKind = "files";
+            }
+            render();
+            if (focus) {
+                const el = document.getElementById("d-" + focus);
+                if (el) el.scrollIntoView({ block: "center" });
+            }
+        }
+        window.addEventListener("hashchange", route);
+        route();
+        ModuraMarket.onChange(key => { if (key === "moduraDesigns" && !document.activeElement.matches("input")) render(); });
+    }
+    </script>
+    <script src="demo-switch.js"></script>
+</body>
+</html>

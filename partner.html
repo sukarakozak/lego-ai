@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modura for makers: become a partner</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <style>
+        [hidden] { display: none !important; }
+
+        .partner {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+            gap: 32px;
+            align-items: start;
+        }
+
+        .pitch h1 {
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            line-height: 1.02;
+            font-weight: 790;
+            letter-spacing: -0.02em;
+            font-stretch: 86%;
+            margin-bottom: 14px;
+        }
+
+        .pitch > p {
+            font-size: 1.125rem;
+            color: var(--muted);
+            margin-bottom: 24px;
+            max-width: 32rem;
+        }
+
+        .flow {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+            margin-bottom: 24px;
+            counter-reset: flow;
+        }
+
+        .flow li {
+            display: grid;
+            grid-template-columns: 34px 1fr;
+            gap: 12px;
+            align-items: start;
+            counter-increment: flow;
+        }
+
+        .flow li::before {
+            content: counter(flow);
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            font-weight: 700;
+        }
+
+        .flow b {
+            display: block;
+            font-weight: 680;
+        }
+
+        .flow span {
+            color: var(--muted);
+            font-size: 0.9375rem;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            padding: 16px;
+            border-radius: 14px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+        }
+
+        .split div {
+            display: grid;
+            gap: 2px;
+        }
+
+        .split b {
+            font-size: 1.375rem;
+            font-weight: 760;
+        }
+
+        .split span {
+            font-size: 0.8125rem;
+            color: var(--muted);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            border-radius: 12px;
+            background: var(--bg);
+            margin-bottom: 20px;
+        }
+
+        .tabs button {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            color: var(--muted);
+            border-radius: 9px;
+        }
+
+        .tabs button:hover {
+            background: transparent;
+            color: var(--text);
+        }
+
+        .tabs button[aria-selected="true"] {
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 0 1px 3px var(--shadow);
+        }
+
+        .activity {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .activity .choice {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            padding: 12px;
+        }
+
+        .activity .choice input {
+            width: 18px;
+            height: 18px;
+        }
+
+        .form-error {
+            color: var(--error);
+            font-size: 0.9375rem;
+            margin-bottom: 12px;
+        }
+
+        .demo-account {
+            padding: 16px;
+            border-radius: 12px;
+            border: 1.5px dashed var(--line);
+            margin-bottom: 20px;
+        }
+
+        .demo-account p {
+            color: var(--muted);
+            font-size: 0.9375rem;
+            margin-bottom: 12px;
+        }
+
+        .or {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 0.875rem;
+            margin-bottom: 16px;
+        }
+
+        .or::before, .or::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .demo-note {
+            margin-top: 14px;
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 860px) {
+            .partner { grid-template-columns: minmax(0, 1fr); }
+            .activity { grid-template-columns: minmax(0, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="brand-bar">
+            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="bricks.html">Bricks studio</a>
+                <a href="print.html">Print studio</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="business.html">For businesses</a>
+                <a href="partner.html" aria-current="page">For makers</a>
+            </nav>
+        </div>
+
+        <main class="partner">
+
+            <section class="pitch">
+                <h1>Make what Modura's customers design</h1>
+                <p>Modura designs custom sets and prints with AI. Partners produce them: brick kit suppliers and 3D print farms receive ready-to-make requests priced from their own catalog.</p>
+
+                <ol class="flow">
+                    <li><div><b>A customer designs</b><span>In the Bricks or Print studio, with a 3D preview and a parts list.</span></div></li>
+                    <li><div><b>Your prices set the estimate</b><span>Part prices, material and machine rates come from your panel.</span></div></li>
+                    <li><div><b>You accept or send a quote</b><span>The customer accepts, and you produce and ship.</span></div></li>
+                    <li><div><b>You get paid after delivery</b><span>The platform keeps the design fee and 10% of the product price.</span></div></li>
+                </ol>
+
+                <div class="split" aria-label="Example split of a $50 order">
+                    <div><b>$8</b><span>Digital design fee, to Modura</span></div>
+                    <div><b>$3.60</b><span>10% commission on a $36 product</span></div>
+                    <div><b>$38.40</b><span>To you: product minus commission, plus $6 shipping</span></div>
+                </div>
+                <p class="demo-note">Example numbers for a $50 order: $8 design, $36 product, $6 shipping.</p>
+            </section>
+
+            <section class="panel">
+                <div class="tabs" role="tablist" aria-label="Partner account">
+                    <button type="button" role="tab" id="tabJoin" aria-controls="joinPanel" aria-selected="true">Become a Partner</button>
+                    <button type="button" role="tab" id="tabLogin" aria-controls="loginPanel" aria-selected="false">Supplier Login</button>
+                </div>
+
+                <!-- Sign up -->
+                <form id="joinPanel" role="tabpanel" aria-labelledby="tabJoin" novalidate>
+                    <label for="company">Company name</label>
+                    <input id="company" autocomplete="organization" required>
+
+                    <div class="field-row">
+                        <div>
+                            <label for="contact">Contact person</label>
+                            <input id="contact" autocomplete="name" required>
+                        </div>
+                        <div>
+                            <label for="phone">Phone</label>
+                            <input id="phone" type="tel" autocomplete="tel" required>
+                        </div>
+                    </div>
+
+                    <label for="email">Email</label>
+                    <input id="email" type="email" autocomplete="email" required>
+
+                    <div class="field-row">
+                        <div>
+                            <label for="country">Country</label>
+                            <input id="country" autocomplete="country-name" value="Türkiye" required>
+                        </div>
+                        <div>
+                            <label for="city">City</label>
+                            <input id="city" autocomplete="address-level2" required>
+                        </div>
+                    </div>
+
+                    <label for="about">About your company <span class="hint">(optional)</span></label>
+                    <textarea id="about" placeholder="Machines, capacity, materials, years in business"></textarea>
+
+                    <fieldset>
+                        <legend style="font-size: 1rem; margin-bottom: 8px;">What do you produce?</legend>
+                        <div class="activity">
+                            <label class="choice"><input type="radio" name="activity" value="modular" checked><span><b>Modular Building</b><small>Brick parts and kits</small></span></label>
+                            <label class="choice"><input type="radio" name="activity" value="printing"><span><b>3D Printing</b><small>FDM, SLA, SLS</small></span></label>
+                            <label class="choice"><input type="radio" name="activity" value="both"><span><b>Both</b><small>Kits and prints</small></span></label>
+                        </div>
+                    </fieldset>
+
+                    <p id="joinError" class="form-error" role="alert" hidden></p>
+                    <button type="submit">Create partner account</button>
+                    <p class="demo-note">Modura reviews new partners before customers can choose them. Demo Mode: the account is saved in this browser only, no email is sent, and you can approve it yourself in the Admin view.</p>
+                </form>
+
+                <!-- Sign in -->
+                <div id="loginPanel" role="tabpanel" aria-labelledby="tabLogin" hidden>
+                    <div class="demo-account">
+                        <p><b style="color: var(--text);">Demo supplier account</b><br>Atlas Maker Studio, İzmir. Works in both categories and has sample orders.</p>
+                        <button type="button" id="demoLogin">Sign in as the demo supplier</button>
+                    </div>
+                    <p class="or">or use an account created in this browser</p>
+                    <form id="loginForm" novalidate>
+                        <label for="loginEmail">Email</label>
+                        <input id="loginEmail" type="email" autocomplete="email" required>
+                        <p id="loginError" class="form-error" role="alert" hidden></p>
+                        <button type="submit" class="back-button" style="margin-top: 0;">Sign in</button>
+                    </form>
+                    <p class="demo-note">Demo Mode: there are no passwords. Accounts live in this browser only.</p>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Modura is a demo prototype. No real accounts, payments or production.</p>
+            <a href="brand.html">Brand guide</a>
+        </footer>
+
+    </div>
+
+    <script src="order.js"></script>
+    <script src="market.js"></script>
+    <script>
+    {
+        const $ = id => document.getElementById(id);
+
+        function showTab(name) {
+            const join = name !== "login";
+            $("tabJoin").setAttribute("aria-selected", String(join));
+            $("tabLogin").setAttribute("aria-selected", String(!join));
+            $("joinPanel").hidden = !join;
+            $("loginPanel").hidden = join;
+        }
+        $("tabJoin").addEventListener("click", () => { showTab("join"); history.replaceState(null, "", "#join"); });
+        $("tabLogin").addEventListener("click", () => { showTab("login"); history.replaceState(null, "", "#login"); });
+        showTab(location.hash === "#login" ? "login" : "join");
+        window.addEventListener("hashchange", () => showTab(location.hash === "#login" ? "login" : "join"));
+
+        $("joinPanel").addEventListener("submit", event => {
+            event.preventDefault();
+            const required = ["company", "contact", "phone", "email", "country", "city"];
+            const missing = required.filter(id => !$(id).value.trim() || !$(id).checkValidity());
+            if (missing.length) {
+                $("joinError").textContent = "Fill in the company name, contact person, phone, a valid email, country and city.";
+                $("joinError").hidden = false;
+                $(missing[0]).focus();
+                return;
+            }
+            const email = $("email").value.trim();
+            if (ModuraMarket.suppliers().some(s => s.email.toLowerCase() === email.toLowerCase())) {
+                $("joinError").textContent = "An account with this email already exists in this browser. Use Supplier Login instead.";
+                $("joinError").hidden = false;
+                return;
+            }
+            ModuraMarket.register({
+                company: $("company").value.trim(), contact: $("contact").value.trim(), phone: $("phone").value.trim(),
+                email, country: $("country").value.trim(), city: $("city").value.trim(), about: $("about").value.trim(),
+                activity: document.querySelector("input[name=activity]:checked").value
+            });
+            location.href = "supplier.html#welcome";
+        });
+        $("joinPanel").addEventListener("input", () => { $("joinError").hidden = true; });
+
+        $("demoLogin").addEventListener("click", () => {
+            ModuraMarket.signInDemo();
+            location.href = "supplier.html";
+        });
+
+        $("loginForm").addEventListener("submit", event => {
+            event.preventDefault();
+            const s = ModuraMarket.signInWithEmail($("loginEmail").value);
+            if (!s) {
+                $("loginError").textContent = "No partner account with this email in this browser. Create one, or use the demo supplier.";
+                $("loginError").hidden = false;
+                return;
+            }
+            location.href = "supplier.html";
+        });
+        $("loginEmail").addEventListener("input", () => { $("loginError").hidden = true; });
+    }
+    </script>
+    <script src="demo-switch.js"></script>
+</body>
+</html>

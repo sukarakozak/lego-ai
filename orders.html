@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modura: my orders</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <style>
+        .orders-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .orders-head .page-head {
+            margin-bottom: 0;
+        }
+
+        #clearBtn {
+            width: auto;
+            padding: 10px 16px;
+            background: transparent;
+            color: var(--muted);
+            border: 1.5px solid var(--line);
+            font-size: 0.9375rem;
+        }
+
+        #clearBtn:hover {
+            color: var(--text);
+            background: var(--surface);
+        }
+
+        #clearBtn.confirm {
+            color: var(--error);
+            border-color: var(--error);
+        }
+
+        .order-list {
+            list-style: none;
+            display: grid;
+            gap: 16px;
+        }
+
+        .order-row {
+            display: grid;
+            grid-template-columns: 160px minmax(0, 1fr) auto;
+            gap: 24px;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-panel);
+            padding: 16px;
+        }
+
+        .order-row img {
+            width: 160px;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+            border-radius: 10px;
+            background: var(--bg);
+        }
+
+        .order-row h2 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin: 8px 0 2px;
+        }
+
+        .order-row .meta {
+            color: var(--muted);
+            font-size: 0.9375rem;
+            margin-bottom: 12px;
+        }
+
+        .order-row .status {
+            max-width: 30rem;
+        }
+
+        .order-row .price {
+            text-align: right;
+            align-self: start;
+        }
+
+        .order-row .price b {
+            display: block;
+            font-size: var(--step-1);
+            font-weight: 750;
+        }
+
+        .order-row .price span {
+            color: var(--muted);
+            font-size: 0.875rem;
+        }
+
+        .order-row {
+            align-items: start;
+        }
+
+        .order-row.needs-you {
+            border-color: var(--cobalt);
+            box-shadow: 0 0 0 1px var(--cobalt);
+        }
+
+        .state-chip {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.8125rem;
+            font-weight: 650;
+            border: 1px solid var(--line);
+            color: var(--text);
+        }
+
+        .state-chip.s-quote {
+            background: var(--cobalt);
+            border-color: var(--cobalt);
+            color: var(--white);
+        }
+
+        .state-chip.s-delivered {
+            background: var(--bricks-soft);
+            color: var(--bricks-text);
+            border-color: transparent;
+        }
+
+        .state-chip.s-digital {
+            background: var(--print-soft);
+            color: var(--print-text);
+            border-color: transparent;
+        }
+
+        .digital-line {
+            border-top-color: var(--print);
+            color: var(--text);
+        }
+
+        .state-chip.s-cancelled {
+            color: var(--muted);
+        }
+
+        .lead-line {
+            margin-bottom: 12px;
+        }
+
+        .status.market {
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            max-width: 40rem;
+        }
+
+        .status.market li {
+            font-size: 0.75rem;
+        }
+
+        .cancelled-line {
+            color: var(--muted);
+            border-top: 4px solid var(--line);
+            padding-top: 10px;
+            max-width: 40rem;
+        }
+
+        .quote-card {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 14px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            max-width: 32rem;
+        }
+
+        .quote-card h3 {
+            font-size: 1.0625rem;
+            margin-bottom: 6px;
+        }
+
+        .quote-msg {
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .mini-money {
+            display: grid;
+            gap: 6px;
+            margin-bottom: 10px;
+            max-width: 32rem;
+        }
+
+        .mini-money div {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .mini-money small {
+            color: var(--muted);
+            margin-left: 4px;
+        }
+
+        .mini-money .sum {
+            border-top: 1px solid var(--line);
+            padding-top: 8px;
+            font-weight: 700;
+        }
+
+        .row-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        button.act {
+            width: auto;
+            padding: 10px 16px;
+            font-size: 0.9375rem;
+        }
+
+        button.act.secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1.5px solid var(--line);
+        }
+
+        details.more {
+            margin-top: 14px;
+        }
+
+        details.more summary {
+            cursor: pointer;
+            color: var(--link);
+            font-weight: 600;
+            font-size: 0.9375rem;
+        }
+
+        .order-more {
+            padding-top: 12px;
+        }
+
+        .order-more .hint {
+            margin-bottom: 10px;
+        }
+
+        .history {
+            list-style: none;
+            display: grid;
+            gap: 6px;
+            margin-bottom: 12px;
+            font-size: 0.875rem;
+        }
+
+        .history span {
+            color: var(--muted);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 700px) {
+            .status.market {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                row-gap: 12px;
+            }
+
+            .order-row {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 12px;
+            }
+
+            .order-row img {
+                width: 100%;
+            }
+
+            .order-row .price {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="brand-bar">
+            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="bricks.html">Bricks studio</a>
+                <a href="print.html">Print studio</a>
+                <a href="designs.html">My designs</a>
+                <a href="orders.html" aria-current="page">My orders</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="business.html">For businesses</a>
+            </nav>
+        </div>
+
+        <div class="orders-head">
+            <header class="page-head">
+                <h1>My orders</h1>
+                <p>Your production requests and design file purchases, newest first. Makers answer with a confirmation or a quote, and every step they take shows up here. Demo Mode.</p>
+            </header>
+            <button type="button" id="clearBtn" hidden>Clear demo orders</button>
+        </div>
+
+        <section id="empty" class="panel empty" hidden>
+            <h2>No orders yet</h2>
+            <p>Design something in one of the studios and place an order. It will show up here.</p>
+            <div class="link-buttons">
+                <a href="bricks.html">Open Bricks studio</a>
+                <a class="secondary" href="print.html">Open Print studio</a>
+            </div>
+        </section>
+
+        <ul class="order-list" id="list"></ul>
+
+        <footer>
+            <p>Demo Mode: no real makers, production or payments. Orders are saved in this browser only.</p>
+            <span class="footer-links"><a href="privacy.html">Privacy and your designs</a> <a href="brand.html">Brand guide</a></span>
+        </footer>
+
+    </div>
+
+    <script src="order.js"></script>
+    <script src="market.js"></script>
+    <script>
+    {
+        const $ = id => document.getElementById(id);
+        const e = Modura.escape;
+        const money = Modura.money;
+        const M = ModuraMarket;
+        const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
+        const open = new Set();   // orders whose details are expanded
+
+        const lead = {
+            "Pending Request": o => `Sent to ${makerName(o)}. They confirm your estimate or send a quote. Nothing is charged yet.`,
+            "Quote Sent": o => `${makerName(o)} sent a quote. Accept it to start production, or decline it.`,
+            "Quote Accepted": o => `Confirmed. ${makerName(o)} is getting ready to produce it.`,
+            "In Production": o => `${makerName(o)} is producing your design.`,
+            "Quality Control": o => `${makerName(o)} is checking it before shipping.`,
+            "Shipped": o => `On its way to you.`,
+            "Delivered": o => `Delivered. The maker has been paid (demo).`,
+            "Cancelled": o => o.cancelReason || "Cancelled."
+        };
+        const makerName = o => (M.supplier(o.supplierId) || {}).company || "The maker";
+
+        function steps(o) {
+            if (o.type === "digital") return `<p class="cancelled-line digital-line">Digital design pack. Nothing is made or shipped. <a href="designs.html">Download the files in My designs</a></p>`;
+            if (o.status === "Cancelled") return `<p class="cancelled-line">${e(o.cancelReason || "Cancelled")}</p>`;
+            const now = M.FLOW.indexOf(o.status);
+            return `<ol class="status market" aria-label="Status: ${e(M.label(o.status))}">${M.FLOW.map((s, i) =>
+                `<li class="${i <= now ? "done" : ""} ${i === now ? "now" : ""}">${e(M.label(s))}</li>`).join("")}</ol>`;
+        }
+
+        function quoteCard(o) {
+            if (o.status !== "Quote Sent" || !o.quote) return "";
+            const q = o.quote;
+            const total = (o.totals.designFee || 0) + q.production + q.shipping;
+            const diff = total - o.totals.total;
+            return `
+                <div class="quote-card" role="region" aria-label="Quote from ${e(makerName(o))}">
+                    <h3>Quote from ${e(makerName(o))}</h3>
+                    ${q.message ? `<p class="quote-msg">“${e(q.message)}”</p>` : ""}
+                    <div class="mini-money">
+                        <div><span>Digital design fee</span><span>${money(o.totals.designFee || 0)}</span></div>
+                        <div><span>Production</span><span>${money(q.production)}</span></div>
+                        <div><span>Shipping</span><span>${money(q.shipping)}</span></div>
+                        <div class="sum"><span>Quoted total</span><span>${money(total)}</span></div>
+                    </div>
+                    <p class="hint">${diff === 0 ? "Same as your estimate" : diff > 0 ? `${money(diff)} more than your estimate` : `${money(-diff)} less than your estimate`}. Ready in about ${q.leadDays} working days. Accepting takes the demo payment, held by Modura until delivery.</p>
+                    <div class="row-actions">
+                        <button type="button" class="act" data-accept="${e(o.id)}">Accept quote, ${money(total)}</button>
+                        <button type="button" class="act secondary" data-decline="${e(o.id)}">Decline quote</button>
+                    </div>
+                </div>`;
+        }
+
+        function breakdown(o) {
+            const f = M.finance(o);
+            return `
+                <div class="order-more">
+                    <div class="mini-money">
+                        <div><span>Digital design fee <small>Modura</small></span><span>${money(f.designFee)}</span></div>
+                        <div><span>Production${o.totals.qty > 1 ? `, ${o.totals.qty} pieces` : ""} <small>${e(makerName(o))}</small></span><span>${money(f.production)}</span></div>
+                        <div><span>Shipping fee</span><span>${money(f.shipping)}</span></div>
+                        <div class="sum"><span>${o.paidAt ? "Total" : "Total estimated price"}</span><span>${money(f.amount)}</span></div>
+                    </div>
+                    <p class="hint">Payment: ${e(M.paymentStatus(o))}.</p>
+                    <ol class="history">${(o.history || []).slice().reverse().map(x =>
+                        `<li><b>${e(M.label(x.status))}</b> <span>${e(dateFormat.format(new Date(x.at)))}, ${x.by === "customer" ? "you" : e(makerName(o))}${x.note ? `. ${e(x.note)}` : ""}</span></li>`).join("")}</ol>
+                    ${["Pending Request"].includes(o.status) ? `<button type="button" class="act secondary" data-cancel="${e(o.id)}">Cancel request</button>` : ""}
+                </div>`;
+        }
+
+        function render() {
+            const orders = M.forCustomer();
+            $("empty").hidden = orders.length > 0;
+            $("clearBtn").hidden = orders.length === 0;
+
+            $("list").innerHTML = orders.map(o => {
+                const studio = Modura.STUDIOS[o.item.studio] || Modura.STUDIOS.bricks;
+                const f = M.finance(o);
+                const isOpen = open.has(o.id);
+                return `
+                <li class="order-row${o.status === "Quote Sent" ? " needs-you" : ""}">
+                    <img src="${e(o.item.image)}" alt="">
+                    <div>
+                        <span class="studio-tag ${e(o.item.studio)}">${studio.name}</span>
+                        <span class="state-chip s-${o.type === "digital" ? "digital" : e(o.status.split(" ")[0].toLowerCase())}">${o.type === "digital" ? "Files unlocked" : e(M.label(o.status))}</span>
+                        <h2>${e(o.item.title)}</h2>
+                        <p class="meta">${e(o.id)}, ${o.type === "digital" ? "bought" : "sent"} ${e(dateFormat.format(new Date(o.placedAt)))}${o.type === "digital" ? "" : `, maker ${e(makerName(o))}`}</p>
+                        ${o.type === "digital" ? "" : `<p class="lead-line">${e(lead[o.status] ? lead[o.status](o) : "")}</p>`}
+                        ${steps(o)}
+                        ${quoteCard(o)}
+                        ${o.type === "digital" ? "" : `<details class="more" data-id="${e(o.id)}"${isOpen ? " open" : ""}><summary>Price, payment and history</summary>${breakdown(o)}</details>`}
+                    </div>
+                    <div class="price">
+                        <b>${money(f.amount)}</b>
+                        <span>${o.type === "digital" ? "paid (demo)" : `${o.paidAt ? "confirmed" : o.status === "Cancelled" ? "cancelled" : "estimate"}, ${o.totals.qty} pc`}</span>
+                    </div>
+                </li>`;
+            }).join("");
+        }
+
+        $("list").addEventListener("toggle", event => {
+            const d = event.target;
+            if (!d.matches || !d.matches("details.more")) return;
+            if (d.open) open.add(d.dataset.id); else open.delete(d.dataset.id);
+        }, true);
+
+        $("list").addEventListener("click", event => {
+            const b = event.target.closest("button");
+            if (!b) return;
+            if (b.dataset.accept) {
+                M.acceptQuote(b.dataset.accept);
+                open.add(b.dataset.accept);
+                render();
+            } else if (b.dataset.decline || b.dataset.cancel) {
+                if (b.dataset.armed !== "1") {
+                    b.dataset.armed = "1";
+                    b.textContent = "Select again to confirm";
+                    setTimeout(() => { if (b.isConnected) render(); }, 4000);
+                    return;
+                }
+                M.customerCancel(b.dataset.decline || b.dataset.cancel, b.dataset.decline ? "You declined the maker's quote" : "You cancelled the request");
+                render();
+            }
+        });
+
+        let armed = false;
+        $("clearBtn").addEventListener("click", () => {
+            if (!armed) {
+                armed = true;
+                $("clearBtn").textContent = "Select again to clear all";
+                $("clearBtn").classList.add("confirm");
+                setTimeout(() => {
+                    armed = false;
+                    $("clearBtn").textContent = "Clear demo orders";
+                    $("clearBtn").classList.remove("confirm");
+                }, 4000);
+                return;
+            }
+            M.clearMine();
+            armed = false;
+            render();
+        });
+
+        render();
+        // the maker answers in the partner panel (another tab in this browser)
+        M.onChange(() => {
+            if (document.activeElement && document.activeElement.dataset && document.activeElement.dataset.armed === "1") return;
+            render();
+        });
+    }
+    </script>
+
+    <script src="demo-switch.js"></script>
+</body>
+</html>

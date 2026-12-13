@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modura brand guide</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="i18n.js"></script>
+    <style>
+        .guide-hero {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 40px;
+            align-items: center;
+            padding: 24px 0 56px;
+        }
+
+        .guide-hero img {
+            width: 176px;
+            height: 176px;
+        }
+
+        .guide-hero h1 {
+            font-size: clamp(4rem, 12vw, 8.5rem);
+            line-height: 0.9;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            font-stretch: 86%;
+        }
+
+        .guide-hero p {
+            margin-top: 16px;
+            font-size: 1.25rem;
+            max-width: 34rem;
+            color: var(--muted);
+        }
+
+        .rule {
+            display: grid;
+            grid-template-columns: 14rem 1fr;
+            gap: 32px;
+            padding: 40px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .rule > h2 {
+            font-size: var(--step-1);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .rule p + p {
+            margin-top: 12px;
+        }
+
+        .prose {
+            max-width: 40rem;
+        }
+
+        /* Logo */
+        .cells {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 24px;
+            margin-top: 20px;
+            max-width: 40rem;
+        }
+
+        .cells div {
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+        }
+
+        .cells i {
+            flex: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            transform: translateY(1px);
+        }
+
+        .lockups {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .lockup {
+            border-radius: var(--radius-panel);
+            padding: 40px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--line);
+            background: var(--white);
+        }
+
+        .lockup .logo {
+            color: var(--brand-ink);
+        }
+
+        .lockup.dark {
+            background: var(--brand-ink);
+        }
+
+        .lockup.dark .logo {
+            color: var(--brand-paper);
+        }
+
+        .lockup .logo {
+            font-size: 2.25rem;
+            gap: 14px;
+        }
+
+        .lockup .logo img {
+            width: 52px;
+            height: 52px;
+        }
+
+        .small-print {
+            margin-top: 16px;
+            font-size: 0.9375rem;
+            color: var(--muted);
+        }
+
+        /* Colors */
+        .swatches {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .swatch {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: var(--surface);
+        }
+
+        .swatch span {
+            display: block;
+            height: 88px;
+        }
+
+        .swatch div {
+            padding: 10px 12px;
+            font-size: 0.875rem;
+        }
+
+        .swatch b {
+            display: block;
+            font-size: 0.9375rem;
+        }
+
+        .swatch code {
+            font-family: var(--font);
+            color: var(--muted);
+        }
+
+        /* Type */
+        .type-sample {
+            border-bottom: 1px solid var(--line);
+            padding: 12px 0;
+            display: grid;
+            grid-template-columns: 6rem 1fr;
+            gap: 16px;
+            align-items: baseline;
+        }
+
+        .type-sample small {
+            color: var(--muted);
+            font-size: 0.8125rem;
+        }
+
+        /* Studios */
+        .studios {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .studio {
+            border-radius: var(--radius-panel);
+            padding: 24px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-top: 6px solid var(--bricks);
+        }
+
+        .studio.print {
+            border-top-color: var(--print);
+        }
+
+        .studio h3 {
+            font-size: 1.5rem;
+            font-weight: 750;
+            letter-spacing: -0.02em;
+            margin: 14px 0 6px;
+        }
+
+        .studio p {
+            color: var(--muted);
+        }
+
+        /* Voice */
+        .voice {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 24px;
+            max-width: 44rem;
+        }
+
+        .voice h3 {
+            font-size: 1rem;
+            font-weight: 650;
+            padding-bottom: 8px;
+        }
+
+        .voice p {
+            padding: 10px 0;
+            border-top: 1px solid var(--line);
+            margin: 0 !important;
+        }
+
+        .voice .no {
+            color: var(--muted);
+            text-decoration: line-through;
+            text-decoration-color: var(--print);
+        }
+
+        .dont-list {
+            list-style: none;
+            max-width: 40rem;
+        }
+
+        .dont-list li {
+            padding: 10px 0 10px 28px;
+            border-top: 1px solid var(--line);
+            position: relative;
+        }
+
+        .dont-list li:first-child {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .dont-list li::before {
+            content: "×";
+            position: absolute;
+            left: 2px;
+            top: 8px;
+            color: var(--print);
+            font-weight: 700;
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .dont-list li:first-child::before {
+            top: -2px;
+        }
+
+        @media (max-width: 800px) {
+            .guide-hero,
+            .rule,
+            .lockups,
+            .studios,
+            .cells {
+                grid-template-columns: 1fr;
+            }
+
+            .swatches {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .guide-hero img {
+                width: 112px;
+                height: 112px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="brand-bar">
+            <a class="logo" href="index.html"><img class="for-light" src="assets/modura-mark.svg" alt=""><img class="for-dark" src="assets/modura-mark-dark.svg" alt="">Modura</a>
+            <a href="index.html">Back to home</a>
+        </div>
+
+        <section class="guide-hero">
+            <img class="for-light" src="assets/modura-mark.svg" alt="Modura logo mark"><img class="for-dark" src="assets/modura-mark-dark.svg" alt="Modura logo mark">
+            <div>
+                <h1>Modura</h1>
+                <p>Describe an idea or upload a photo. Modura designs it with AI and turns it into something you can hold: a brick set you build, or a piece a partner maker 3D prints.</p>
+            </div>
+        </section>
+
+        <section class="rule">
+            <h2>Name</h2>
+            <div class="prose">
+                <p>Modura comes from “modular” and “make”. It is short, easy to say in English and Turkish, and it doesn’t tie us to a single material, so it works for both studios.</p>
+                <p>Write it as Modura, with a capital M. Never write it in all caps or split it as “Mod-ura”.</p>
+            </div>
+        </section>
+
+        <section class="rule">
+            <h2>Logo</h2>
+            <div>
+                <p class="prose">The mark is a 2×2 module. Each cell stands for one part of what we do.</p>
+                <div class="cells">
+                    <div><i style="background: var(--cobalt)"></i><span>Cobalt stud: the platform</span></div>
+                    <div><i style="background: var(--bricks)"></i><span>Green stud: the Bricks studio</span></div>
+                    <div><i style="background: var(--print)"></i><span>Pink layers: the Print studio</span></div>
+                    <div><i style="background: var(--brand-ink); outline: 1px solid var(--line)"></i><span>Spark: the AI that designs</span></div>
+                </div>
+                <div class="lockups">
+                    <div class="lockup"><span class="logo"><img src="assets/modura-mark.svg" alt="">Modura</span></div>
+                    <div class="lockup dark"><span class="logo"><img src="assets/modura-mark-dark.svg" alt="">Modura</span></div>
+                </div>
+                <p class="small-print">Leave clear space around the logo equal to one cell of the mark. Don’t use the mark smaller than 20px. On dark backgrounds, use the dark version, where the spark cell flips to Paper. Don’t recolor, rotate or rearrange the cells.</p>
+            </div>
+        </section>
+
+        <section class="rule">
+            <h2>Color</h2>
+            <div>
+            <p class="prose" style="margin-bottom: 20px">The site opens in dark mode and has a switch for light mode. Ink and Paper swap roles between the two. The other colors stay the same.</p>
+            <div class="swatches">
+                <div class="swatch"><span style="background:#2340E0"></span><div><b>Cobalt</b><code>#2340E0</code><br>Actions, links</div></div>
+                <div class="swatch"><span style="background:#1A1B3A"></span><div><b>Ink</b><code>#1A1B3A</code><br>Dark mode page, light mode text</div></div>
+                <div class="swatch"><span style="background:#EEF1F7"></span><div><b>Paper</b><code>#EEF1F7</code><br>Light mode page, dark mode text</div></div>
+                <div class="swatch"><span style="background:#C9D0E3"></span><div><b>Line</b><code>#C9D0E3</code><br>Light mode borders</div></div>
+                <div class="swatch"><span style="background:#00B37E"></span><div><b>Bricks green</b><code>#00B37E</code><br>Bricks studio only</div></div>
+                <div class="swatch"><span style="background:#FF5DA2"></span><div><b>Filament pink</b><code>#FF5DA2</code><br>Print studio only</div></div>
+            </div>
+            </div>
+        </section>
+
+        <section class="rule">
+            <h2>Type</h2>
+            <div>
+                <p class="prose" style="margin-bottom: 16px">One family, Bricolage Grotesque, for everything. Headlines use a heavier, narrower cut with tight spacing. Body text stays at regular width.</p>
+                <div class="type-sample"><small>Title 44</small><span style="font-size: 2.75rem; font-weight: 780; letter-spacing: -0.02em; font-stretch: 88%; line-height: 1.05">Turn an idea into a brick set</span></div>
+                <div class="type-sample"><small>Heading 20</small><span style="font-size: 1.25rem; font-weight: 700">Your idea</span></div>
+                <div class="type-sample"><small>Body 16</small><span>Pick an idea and preview the set before you order it.</span></div>
+                <div class="type-sample"><small>Small 14</small><span style="font-size: 0.875rem; color: var(--muted)">Modura is a demo prototype. No real orders are placed.</span></div>
+            </div>
+        </section>
+
+        <section class="rule">
+            <h2>Studios</h2>
+            <div class="studios">
+                <div class="studio">
+                    <span class="studio-tag bricks">Bricks studio</span>
+                    <h3>Modura Bricks</h3>
+                    <p>Custom brick sets designed from your idea, with a parts list and building instructions.</p>
+                </div>
+                <div class="studio print">
+                    <span class="studio-tag print">Print studio</span>
+                    <h3>Modura Print</h3>
+                    <p>One-off 3D printed models made from your words or photos, in the material and size you choose.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="rule">
+            <h2>Voice</h2>
+            <div class="voice">
+                <h3>Write</h3>
+                <h3>Not</h3>
+                <p>Generate preview</p>
+                <p class="no">Unleash your imagination</p>
+                <p>Order this set</p>
+                <p class="no">Submit</p>
+                <p>Select an idea first.</p>
+                <p class="no">Oops! Something went wrong 😢</p>
+                <p>Estimated price</p>
+                <p class="no">Unbeatable value!</p>
+            </div>
+        </section>
+
+        <section class="rule">
+            <h2>Staying independent</h2>
+            <ul class="dont-list">
+                <li>Don’t use another toy brand’s name, logo or slogans, even in descriptions. Say “brick set” or “brick-built”.</li>
+                <li>Don’t pair bright red with yellow as a main color scheme.</li>
+                <li>Don’t use another brand’s figures or characters in Modura’s own graphics.</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>Demo Mode: Modura is a prototype. No real orders, makers or payments.</p>
+            <a href="index.html">Back to home</a>
+        </footer>
+    </div>
+    <script src="order.js"></script>
+    <script src="market.js"></script>
+    <script src="demo-switch.js"></script>
+</body>
+</html>
