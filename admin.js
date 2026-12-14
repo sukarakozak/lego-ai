@@ -1,6 +1,7 @@
 /*
- * DreamBrixy admin dashboard (Demo Mode): users, maker approvals, orders, commission and fees,
- * subscriptions, leads and platform revenue. Reads and changes the shared demo data in this browser.
+ * DreamBrixy admin dashboard (Demo Mode): users, maker applications, makers' catalogs, orders,
+ * commission and fees, subscriptions, business requests and platform revenue.
+ * Reads and changes the shared demo data in this browser. Sign-in is simulated: there is no password.
  */
 {
     const M = ModuraMarket;
@@ -16,6 +17,9 @@
     const city = o => String((o.customer && o.customer.address) || "").split(",").pop().trim();
     const makerName = id => (M.supplier(id) || {}).company || "–";
     const planName = id => (M.PLANS[id] || {}).name || id;
+    const approvalOf = s => s.approval || "approved";
+    const sampleChip = '<span class="sample-chip" title="Sample data made up for the demo">Sample</span>';
+    const catChips = s => s.categories.map(c => `<span class="cat-chip ${c}">${esc(M.CATEGORIES[c].name)}</span>`).join(" ");
 
     function head(title, text) {
         return `<div class="view-head"><div><h1>${title}</h1>${text ? `<p>${text}</p>` : ""}</div><div class="btn-row"><span class="demo-pill">Demo Mode</span></div></div>`;
@@ -44,8 +48,8 @@
 
     // ---------- Shell ----------
     const VIEWS = [
-        ["overview", "Overview"], ["users", "Users"], ["makers", "Maker approvals"], ["orders", "Orders"], "-",
-        ["fees", "Commission and fees"], ["subscriptions", "Subscriptions"], ["leads", "Business leads"]
+        ["overview", "Overview"], ["makers", "Maker applications"], ["catalogs", "Makers and catalogs"], ["orders", "Orders and commission"], ["users", "Users"], "-",
+        ["fees", "Commission and fees"], ["subscriptions", "Subscriptions"], ["leads", "Business requests"]
     ];
 
     function signedIn() {
@@ -67,9 +71,11 @@
     function route() {
         if (!signedIn()) return;
         const name = (location.hash.replace("#", "") || "overview").split("/")[0];
-        const views = { overview, users, makers, orders, fees, subscriptions, leads };
+        const views = { overview, users, makers, catalogs, orders, fees, subscriptions, leads };
         const key = views[name] ? name : "overview";
         renderNav(key);
+        const parts = location.hash.replace("#", "").split("/");
+        if (key === "makers" && parts[1] && M.supplier(parts[1])) return makerDetail(parts[1]);
         views[key]();
     }
 
@@ -79,9 +85,31 @@
         const platformTotal = r.designFees + r.commission + r.digitalSales;
         const pending = M.suppliers().filter(s => s.approval === "pending");
         const openOrders = M.orders().filter(o => ["Pending Request", "Quote Sent"].includes(o.status)).length;
+        const all = M.suppliers();
+        const by = a => all.filter(s => approvalOf(s) === a).length;
+        const customers = new Set(M.orders().map(o => (o.customer && o.customer.email) || "")).size;
+        const requests = P.leads();
+        const newRequests = requests.filter(l => l.status === "New").length;
         $("view").innerHTML = `
             ${head("Platform overview", "DreamBrixy earns from its design software: design fees, digital design packs, commission on orders made by partner makers, and software subscriptions.")}
             ${pending.length ? `<div class="notice" style="margin-bottom: 16px;"><b>${pending.length} maker${pending.length > 1 ? "s are" : " is"} waiting for approval.</b> <a href="#makers">Review applications</a></div>` : ""}
+            <h2 class="kpi-title">Makers and users</h2>
+            <div class="kpis">
+                <a class="kpi link" href="#makers"><span>Makers</span><b>${all.length}</b><small>All partner accounts</small></a>
+                <a class="kpi link" href="#makers/filter/pending"><span>Waiting for approval</span><b>${by("pending")}</b><small>New applications</small></a>
+                <a class="kpi link" href="#makers/filter/approved"><span>Approved makers</span><b>${by("approved")}</b><small>Shown to customers</small></a>
+                <a class="kpi link" href="#makers/filter/rejected"><span>Rejected applications</span><b>${by("rejected")}</b><small>${by("paused")} suspended</small></a>
+                <a class="kpi link" href="#users"><span>Users</span><b>${customers + all.length}</b><small>${customers} customers and ${all.length} makers</small></a>
+                <a class="kpi link" href="#leads"><span>Business requests</span><b>${requests.length}</b><small>${newRequests} new</small></a>
+            </div>
+            <h2 class="kpi-title">Orders and revenue</h2>
+            <div class="kpis">
+                <a class="kpi link" href="#orders"><span>Orders</span><b>${M.orders().length}</b><small>Requests, orders and design packs</small></a>
+                <div class="kpi"><span>Transaction volume</span><b>${money(r.gmv)}</b><small>All accepted orders and design packs</small></div>
+                <div class="kpi mine"><span>Design revenue</span><b>${money(r.designFees + r.digitalSales)}</b><small>Design fees and design packs</small></div>
+                <div class="kpi mine"><span>Commission revenue</span><b>${money(r.commission)}</b><small>Rates by maker plan</small></div>
+            </div>
+            <h2 class="kpi-title">Revenue details</h2>
             <div class="kpis">
                 <div class="kpi mine"><span>Platform revenue</span><b>${money(platformTotal)}</b><small>Design fees, packs and commission</small></div>
                 <div class="kpi"><span>Digital design fees</span><b>${money(r.designFees)}</b><small>On ${r.physical.length} maker orders</small></div>
@@ -196,65 +224,199 @@
     function statusText(s) {
         const a = s.approval || "approved";
         return a === "approved" ? '<span class="state-ok">Approved</span>' : a === "pending" ? '<span class="state-wait">Waiting</span>'
-            : a === "rejected" ? '<span class="state-stop">Not approved</span>' : '<span class="state-stop">Paused</span>';
+            : a === "rejected" ? '<span class="state-stop">Rejected</span>' : '<span class="state-stop">Suspended</span>';
     }
 
-    // ---------- Maker approvals ----------
-    function makers() {
-        const all = M.suppliers();
-        const pending = all.filter(s => s.approval === "pending");
-        const stats = id => {
-            const list = M.orders().filter(o => o.supplierId === id);
-            return { count: list.length, gmv: list.filter(sold).reduce((s, o) => s + M.finance(o).amount, 0) };
-        };
-        $("view").innerHTML = `
-            ${head("Maker approvals", "New partners appear here after they sign up. Approved makers show up in the customer's maker comparison and can receive requests.")}
-            <section class="card" style="margin-bottom: 16px;"><h2>Waiting for approval</h2>
-                <div class="queue" style="margin-top: 10px;">${pending.map(s => `
-                    <div class="queue-item" data-id="${esc(s.id)}">
-                        <div><b>${esc(s.company)}</b> <span class="hint">${esc(s.city)}, ${esc(s.country)}</span>
-                            <small>${s.categories.map(c => M.CATEGORIES[c].name).join(" and ")}. Applied ${dateFmt.format(new Date(s.appliedAt || s.joined))}. ${esc(s.contact)}, ${esc(s.email)}, ${esc(s.phone)}</small>
-                            ${s.about ? `<small>${esc(s.about)}</small>` : ""}</div>
-                        <div class="btn-row"><button type="button" class="btn small" data-approve>Approve</button><button type="button" class="btn small danger" data-reject>Reject</button></div>
-                        <form class="reject-form" hidden><input placeholder="Reason, shown to the maker" aria-label="Reason"><button type="submit" class="btn small danger">Reject application</button></form>
-                    </div>`).join("") || '<p class="hint">No applications waiting. New partners sign up on the partner or business page.</p>'}</div>
-            </section>
-            <div class="table-wrap"><table class="data">
-                <thead><tr><th>Maker</th><th>Categories</th><th>Plan</th><th class="num">Commission</th><th class="num">Orders</th><th class="num">Order value</th><th>Status</th><th></th></tr></thead>
-                <tbody>${all.filter(s => s.approval !== "pending").map(s => {
-                    const st = stats(s.id);
-                    const a = s.approval || "approved";
-                    return `<tr data-id="${esc(s.id)}"><td><b>${esc(s.company)}</b><br><small class="hint">${esc(s.city)}</small></td>
-                        <td>${s.categories.map(c => `<span class="cat-chip ${c}">${esc(M.CATEGORIES[c].name)}</span>`).join(" ")}</td>
-                        <td>${esc(planName(s.plan))}</td><td class="num">${pct(M.rateFor(s))}</td><td class="num">${st.count}</td><td class="num">${money(st.gmv)}</td>
-                        <td>${statusText(s)}${s.approvalNote ? `<br><small class="hint">${esc(s.approvalNote)}</small>` : ""}</td>
-                        <td class="num">${a === "approved"
-                            ? (s.id === M.DEMO_ID ? '<small class="hint">Demo account</small>' : '<button type="button" class="btn small secondary" data-pause>Pause</button>')
-                            : '<button type="button" class="btn small secondary" data-approve>Approve</button>'}</td></tr>`;
-                }).join("")}</tbody>
-            </table></div>`;
-        $("view").querySelectorAll("[data-approve]").forEach(b => b.addEventListener("click", () => {
+    // ---------- Maker applications ----------
+    let makerStatus = "all", makerCat = "all";
+    const STATUS_NAMES = [["all", "All"], ["pending", "Waiting"], ["approved", "Approved"], ["rejected", "Rejected"], ["paused", "Suspended"]];
+    const CAT_NAMES = [["all", "All categories"], ["modular", "Modular Building"], ["printing", "3D Printing"]];
+
+    function actionButtons(s) {
+        const a = approvalOf(s);
+        const out = [];
+        if (a !== "approved") out.push('<button type="button" class="btn small" data-approve>Approve</button>');
+        if (a === "pending") out.push('<button type="button" class="btn small danger" data-reject>Reject</button>');
+        if (a === "approved" && s.id !== M.DEMO_ID) out.push('<button type="button" class="btn small secondary" data-suspend>Suspend</button>');
+        if (a === "approved" && s.id === M.DEMO_ID) out.push('<small class="hint">Demo account, stays on</small>');
+        return out.join("");
+    }
+
+    function bindActions(root, after) {
+        root.querySelectorAll("[data-approve]").forEach(b => b.addEventListener("click", () => {
             M.setApproval(b.closest("[data-id]").dataset.id, "approved");
-            route();
+            after();
         }));
-        $("view").querySelectorAll("[data-pause]").forEach(b => b.addEventListener("click", () => {
-            M.setApproval(b.closest("[data-id]").dataset.id, "paused", "Paused by the DreamBrixy team.");
-            route();
+        root.querySelectorAll("[data-suspend]").forEach(b => b.addEventListener("click", () => {
+            M.setApproval(b.closest("[data-id]").dataset.id, "paused", "Suspended by the DreamBrixy team.");
+            after();
         }));
-        $("view").querySelectorAll("[data-reject]").forEach(b => b.addEventListener("click", () => {
-            const form = b.closest(".queue-item").querySelector(".reject-form");
+        root.querySelectorAll("[data-reject]").forEach(b => b.addEventListener("click", () => {
+            const id = b.closest("[data-id]").dataset.id;
+            const form = root.querySelector(`.reject-form[data-for="${CSS.escape(id)}"]`);
             form.hidden = false;
+            const row = form.closest(".reject-row");
+            if (row) row.hidden = false;
             form.querySelector("input").focus();
         }));
-        $("view").querySelectorAll(".reject-form").forEach(form => form.addEventListener("submit", event => {
+        root.querySelectorAll(".reject-form").forEach(form => form.addEventListener("submit", event => {
             event.preventDefault();
-            M.setApproval(form.closest("[data-id]").dataset.id, "rejected", form.querySelector("input").value.trim());
-            route();
+            M.setApproval(form.dataset.for, "rejected", form.querySelector("input").value.trim() || "The application wasn't approved.");
+            after();
         }));
     }
 
-    // ---------- Orders ----------
-    let orderFilter = "all";
+    function rejectForm(id) {
+        return `<form class="reject-form" data-for="${esc(id)}" hidden><input placeholder="Reason, shown to the maker" aria-label="Reason"><button type="submit" class="btn small danger">Reject application</button></form>`;
+    }
+
+    function makers() {
+        const parts = location.hash.replace("#", "").split("/");
+        if (parts[1] === "filter" && STATUS_NAMES.some(x => x[0] === parts[2])) { makerStatus = parts[2]; history.replaceState(null, "", "#makers"); }
+        const all = M.suppliers().slice().sort((a, b) => (b.appliedAt || b.joined) - (a.appliedAt || a.joined));
+        const inCat = s => makerCat === "all" || s.categories.includes(makerCat);
+        const inStatus = s => makerStatus === "all" || approvalOf(s) === makerStatus;
+        const list = all.filter(s => inCat(s) && inStatus(s));
+        $("view").innerHTML = `
+            ${head("Maker applications", "Applications from Become a Partner arrive here. Approved makers sign in to the partner panel with their own account and appear in the customer's maker comparison; waiting, rejected and suspended makers are hidden from customers.")}
+            <div class="toolbar" role="group" aria-label="Filter by status">
+                ${STATUS_NAMES.map(([k, t]) => `<button type="button" class="chip-filter" data-status-filter="${k}" aria-pressed="${makerStatus === k}">${t} (${all.filter(s => inCat(s) && (k === "all" || approvalOf(s) === k)).length})</button>`).join("")}
+            </div>
+            <div class="toolbar" role="group" aria-label="Filter by category">
+                ${CAT_NAMES.map(([k, t]) => `<button type="button" class="chip-filter" data-cat-filter="${k}" aria-pressed="${makerCat === k}">${t}</button>`).join("")}
+            </div>
+            <div class="table-wrap"><table class="data apps">
+                <thead><tr><th>Company</th><th>Contact</th><th>Location</th><th>Category</th><th>Applied</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>${list.map(s => `
+                    <tr data-id="${esc(s.id)}">
+                        <td><b>${esc(s.company)}</b>${M.isSample(s) ? " " + sampleChip : ""}</td>
+                        <td>${esc(s.contact)}<br><small class="hint">${esc(s.email)}${s.phone ? `<br>${esc(s.phone)}` : ""}</small></td>
+                        <td>${esc(s.city)}<br><small class="hint">${esc(s.country || "")}</small></td>
+                        <td>${catChips(s)}</td>
+                        <td>${dateFmt.format(new Date(s.appliedAt || s.joined))}</td>
+                        <td>${statusText(s)}${s.approvalNote ? `<br><small class="hint">${esc(s.approvalNote)}</small>` : ""}</td>
+                        <td><div class="btn-row act"><a class="btn small secondary" href="#makers/${esc(s.id)}">View details</a>${actionButtons(s)}</div></td>
+                    </tr>
+                    ${approvalOf(s) === "pending" ? `<tr class="reject-row" data-id="${esc(s.id)}" hidden><td colspan="7">${rejectForm(s.id)}</td></tr>` : ""}`).join("")
+                    || '<tr><td colspan="7" class="hint">No makers with this status.</td></tr>'}</tbody>
+            </table></div>
+            <p class="demo-note">Demo Mode: sample makers marked Sample are made up. Approving, rejecting or suspending changes the demo data in this browser only; nobody is emailed.</p>`;
+        $("view").querySelectorAll("[data-status-filter]").forEach(b => b.addEventListener("click", () => { makerStatus = b.dataset.statusFilter; makers(); }));
+        $("view").querySelectorAll("[data-cat-filter]").forEach(b => b.addEventListener("click", () => { makerCat = b.dataset.catFilter; makers(); }));
+        bindActions($("view"), route);
+    }
+
+    // ---------- One maker: application, catalog, prices, stock and orders ----------
+    function makerDetail(id) {
+        const s = M.supplier(id);
+        const a = approvalOf(s);
+        const orders = M.forSupplier(id);
+        const count = f => orders.filter(f).length;
+        const decisions = (s.approvalLog || []).slice().reverse();
+        const label = { approved: "Approved", pending: "Waiting", rejected: "Rejected", paused: "Suspended" };
+        $("view").innerHTML = `
+            <a class="back-link" href="#makers">← All maker applications</a>
+            <div class="view-head"><div><h1>${esc(s.company)}</h1><p>${statusText(s)} ${M.isSample(s) ? sampleChip : ""} ${catChips(s)}</p></div>
+                <div class="btn-row act" data-id="${esc(s.id)}">${actionButtons(s)}<span class="demo-pill">Demo Mode</span></div></div>
+            ${a === "pending" ? `<div class="card reject-row" style="margin-bottom: 16px;" data-id="${esc(s.id)}" hidden>${rejectForm(s.id)}</div>` : ""}
+            <div class="grid-2">
+                <section class="card"><h2>Application</h2>
+                    <dl class="facts" style="margin-top: 10px;">
+                        <dt>Company</dt><dd>${esc(s.company)}</dd>
+                        <dt>Contact person</dt><dd>${esc(s.contact)}</dd>
+                        <dt>Email</dt><dd>${esc(s.email)}</dd>
+                        <dt>Phone</dt><dd>${esc(s.phone || "–")}</dd>
+                        <dt>City</dt><dd>${esc(s.city)}</dd>
+                        <dt>Country</dt><dd>${esc(s.country || "–")}</dd>
+                        <dt>Category</dt><dd>${catChips(s)}</dd>
+                        <dt>Plan</dt><dd>${esc(planName(s.plan))}, ${pct(M.rateFor(s))} commission</dd>
+                        <dt>Applied</dt><dd>${dateFmt.format(new Date(s.appliedAt || s.joined))}</dd>
+                        <dt>Status</dt><dd>${statusText(s)}${s.approvalNote ? `<br><small class="hint">${esc(s.approvalNote)}</small>` : ""}</dd>
+                    </dl>
+                    <h3 class="mini-title">About the company</h3>
+                    <p>${s.about ? esc(s.about) : '<span class="hint">No description given.</span>'}</p>
+                    ${decisions.length ? `<h3 class="mini-title">Decisions</h3><ol class="timeline">${decisions.map(d => `<li><span><b>${esc(label[d.approval] || d.approval)}</b> <small>${dateFmt.format(new Date(d.at))}${d.note ? `. ${esc(d.note)}` : ""}</small></span></li>`).join("")}</ol>` : ""}
+                </section>
+                <section class="card"><h2>Orders</h2>
+                    <div class="mini-kpis">
+                        <div><b>${orders.length}</b><span>All</span></div>
+                        <div><b>${count(o => ["Pending Request", "Quote Sent"].includes(o.status))}</b><span>Waiting</span></div>
+                        <div><b>${count(o => M.ACTIVE.includes(o.status))}</b><span>In progress</span></div>
+                        <div><b>${count(o => o.status === "Delivered")}</b><span>Delivered</span></div>
+                    </div>
+                    <div class="table-wrap" style="margin-top: 12px;"><table class="data"><thead><tr><th>Order</th><th>Status</th><th class="num">Order value</th></tr></thead>
+                    <tbody>${orders.slice(0, 8).map(o => `<tr><td><b>${esc(o.id)}</b><br><small class="hint">${esc(o.item.title)}</small></td><td>${statusChip(o)}</td><td class="num">${money(M.finance(o).amount)}</td></tr>`).join("") || '<tr><td colspan="3" class="hint">No orders yet.</td></tr>'}</tbody></table></div>
+                    ${orders.length > 8 ? `<p class="hint" style="margin-top: 8px;"><a href="#orders">See all orders</a></p>` : ""}
+                </section>
+            </div>
+            ${s.categories.includes("modular") ? modularCard(s) : ""}
+            ${s.categories.includes("printing") ? printingCard(s) : ""}
+            <p class="demo-note">The maker edits the catalog, stock and prices in their partner panel. This view is read-only. Demo Mode: sample data made up for the demo.</p>`;
+        bindActions($("view"), route);
+    }
+
+    function modularCard(s) {
+        const rows = M.catalog(s.id);
+        const set = M.modularSettings(s.id);
+        const low = rows.filter(r => r.stock < 100).length;
+        return `<section class="card" style="margin-top: 16px;"><h2><span class="cat-chip modular">Modular Building</span> Parts catalog</h2>
+            <p class="sub">${rows.length} parts, ${low} low on stock. Kit packing fee ${money(set.kitFee)}, shipping from ${money(set.shipBase)}, back orders in ${set.backorderDays} days.</p>
+            <div class="table-wrap" style="margin-top: 10px; max-height: 420px; overflow: auto;"><table class="data"><thead><tr><th>Code</th><th>Part</th><th class="num">Price</th><th class="num">Stock</th><th class="num">Minimum order</th><th class="num">Prep days</th></tr></thead>
+            <tbody>${rows.map(r => `<tr><td>${esc(r.code)}</td><td>${esc(r.name)}</td><td class="num">${money(r.price)}</td><td class="num">${r.stock}${r.stock < 100 ? ' <small class="stock-low">Low</small>' : ""}</td><td class="num">${r.moq}</td><td class="num">${r.prepDays}</td></tr>`).join("") || '<tr><td colspan="6" class="hint">No parts yet.</td></tr>'}</tbody></table></div></section>`;
+    }
+
+    function printingCard(s) {
+        const st = M.printSettings(s.id);
+        const techs = Object.entries(st.technologies);
+        return `<section class="card" style="margin-top: 16px;"><h2><span class="cat-chip printing">3D Printing</span> Printers and materials</h2>
+            <p class="sub">Minimum fee ${money(st.minFee)}, painting ${money(st.paintingPerColor)} per extra color, ready in ${st.leadDays} days, shipping ${money(st.shipping)}, ${st.dailyCapacityHours} printer hours a day.</p>
+            <div class="grid-2" style="margin-top: 10px;">
+                <div class="table-wrap"><table class="data"><thead><tr><th>Technology</th><th>Build size</th><th class="num">Machine time</th><th class="num">Finishing</th></tr></thead>
+                <tbody>${techs.map(([k, t]) => `<tr><td><b>${k}</b><br><small class="${t.enabled ? "stock-ok" : "stock-low"}">${t.enabled ? "On" : "Off"}</small></td><td>${t.build.w} × ${t.build.d} × ${t.build.h} cm</td><td class="num">${money(t.hourly)} / hour</td><td class="num">${money(t.finishing)}</td></tr>`).join("")}</tbody></table></div>
+                <div class="table-wrap"><table class="data"><thead><tr><th>Material</th><th class="num">Price</th><th>Colors</th></tr></thead>
+                <tbody>${st.materials.map(m => `<tr><td><b>${esc(m.name)}</b> <small class="hint">${m.tech}</small><br><small class="${m.enabled && st.technologies[m.tech].enabled ? "stock-ok" : "stock-low"}">${m.enabled && st.technologies[m.tech].enabled ? "Offered" : "Not offered"}</small></td><td class="num">${money(m.perGram * 1000)} / kg</td><td>${m.colors.length}</td></tr>`).join("")}</tbody></table></div>
+            </div></section>`;
+    }
+
+    // ---------- Makers and catalogs ----------
+    let catalogCat = "all";
+    function catalogs() {
+        const rows = [];
+        for (const s of M.suppliers()) for (const c of s.categories) if (catalogCat === "all" || catalogCat === c) rows.push([s, c]);
+        const summary = (s, c) => {
+            const list = M.forSupplier(s.id).filter(o => o.category === c);
+            const orders = `${list.filter(o => ["Pending Request", "Quote Sent"].includes(o.status)).length} waiting, ${list.filter(o => M.ACTIVE.includes(o.status)).length} in progress, ${list.filter(o => o.status === "Delivered").length} delivered`;
+            if (c === "modular") {
+                const parts = M.catalog(s.id);
+                const b24 = parts.find(p => p.code === "BR-2x4");
+                return { catalog: `${parts.length} parts`, stock: `${parts.filter(p => p.stock < 100).length} low on stock`, prices: `Brick 2 × 4: ${b24 ? money(b24.price) : "–"}, kit fee ${money(M.modularSettings(s.id).kitFee)}`, orders };
+            }
+            const st = M.printSettings(s.id);
+            const on = st.materials.filter(m => m.enabled && st.technologies[m.tech].enabled);
+            const pla = on.find(m => m.name === "PLA") || on[0];
+            return { catalog: `${on.length} materials`, stock: Object.keys(st.technologies).filter(k => st.technologies[k].enabled).join(", "), prices: pla ? `${pla.name} ${money(pla.perGram * 1000)} / kg, minimum ${money(st.minFee)}` : "–", orders };
+        };
+        $("view").innerHTML = `
+            ${head("Makers and catalogs", "Each maker's catalog, stock, materials, production prices and order progress. Makers edit these in their partner panel.")}
+            <div class="toolbar" role="group" aria-label="Filter by category">
+                ${CAT_NAMES.map(([k, t]) => `<button type="button" class="chip-filter" data-cat-filter="${k}" aria-pressed="${catalogCat === k}">${t}</button>`).join("")}
+            </div>
+            <div class="table-wrap"><table class="data">
+                <thead><tr><th>Maker</th><th>Category</th><th>Status</th><th>Catalog</th><th>Stock or printers</th><th>Production prices</th><th>Orders</th><th></th></tr></thead>
+                <tbody>${rows.map(([s, c]) => { const x = summary(s, c); return `<tr>
+                    <td><b>${esc(s.company)}</b>${M.isSample(s) ? " " + sampleChip : ""}<br><small class="hint">${esc(s.city)}</small></td>
+                    <td><span class="cat-chip ${c}">${esc(M.CATEGORIES[c].name)}</span></td>
+                    <td>${statusText(s)}</td><td>${x.catalog}</td><td>${x.stock}</td><td>${x.prices}</td><td><small>${x.orders}</small></td>
+                    <td class="num"><a class="btn small secondary" href="#makers/${esc(s.id)}">Open catalog</a></td></tr>`; }).join("")}</tbody>
+            </table></div>`;
+        $("view").querySelectorAll("[data-cat-filter]").forEach(b => b.addEventListener("click", () => { catalogCat = b.dataset.catFilter; catalogs(); }));
+    }
+
+    // ---------- Orders and commission ----------
+    let orderFilter = "all", orderCat = "all";
+    function statusChip(o) {
+        return `<span class="status-chip ${o.type === "digital" ? "s-done" : o.status === "Cancelled" ? "s-cancel" : o.status === "Pending Request" ? "s-pending" : o.status === "Quote Sent" ? "s-quote" : o.status === "Delivered" ? "s-done" : "s-active"}">${o.type === "digital" ? "Files unlocked" : esc(M.label(o.status))}</span>`;
+    }
     function orders() {
         const groups = {
             all: () => true,
@@ -264,29 +426,40 @@
             digital: o => o.type === "digital",
             cancelled: o => o.status === "Cancelled"
         };
-        const all = M.orders().slice().sort((a, b) => b.placedAt - a.placedAt);
+        const inCat = o => orderCat === "all" || o.category === orderCat;
+        const all = M.orders().slice().sort((a, b) => b.placedAt - a.placedAt).filter(inCat);
         const list = all.filter(groups[orderFilter]);
+        const sum = f => list.filter(sold).reduce((t, o) => t + f(M.finance(o)), 0);
         $("view").innerHTML = `
-            ${head("Orders", "Every request, order and design pack on the platform, with the commission DreamBrixy keeps on each.")}
+            ${head("Orders and commission", "Every request, order and design pack, as the maker and the customer see it, with what each side gets. Commission is fixed when the request is sent: changing the rate under Commission and fees only affects new requests.")}
             <div class="toolbar" role="group" aria-label="Filter orders">
                 ${[["all", "All"], ["open", "Waiting"], ["active", "In progress"], ["done", "Delivered"], ["digital", "Design packs"], ["cancelled", "Cancelled"]].map(([k, t]) =>
                     `<button type="button" class="chip-filter" data-filter="${k}" aria-pressed="${orderFilter === k}">${t} (${all.filter(groups[k]).length})</button>`).join("")}
             </div>
-            <div class="table-wrap"><table class="data">
-                <thead><tr><th>Order</th><th>Design</th><th>Customer</th><th>Maker</th><th>Status</th><th class="num">Order value</th><th class="num">Commission</th><th class="num">DreamBrixy keeps</th></tr></thead>
+            <div class="toolbar" role="group" aria-label="Filter by category">
+                ${CAT_NAMES.map(([k, t]) => `<button type="button" class="chip-filter" data-cat-filter="${k}" aria-pressed="${orderCat === k}">${t}</button>`).join("")}
+            </div>
+            <div class="table-wrap"><table class="data orders-table">
+                <thead><tr><th>Order</th><th>Customer</th><th>Maker</th><th>Category</th><th class="num">Production</th><th class="num">Design fee</th><th class="num">Shipping</th><th class="num">DreamBrixy commission</th><th class="num">To the maker</th><th>Status</th></tr></thead>
                 <tbody>${list.map(o => {
                     const f = M.finance(o);
-                    const counts = sold(o);
-                    return `<tr><td><b>${esc(o.id)}</b><br><small class="hint">${dateFmt.format(new Date(o.placedAt))}</small></td>
-                        <td><span class="cell-title"><b>${esc(o.item.title)}</b><small>${o.type === "digital" ? "Design pack" : `${o.totals.qty} × ${esc(M.CATEGORIES[o.category].name)}`}</small></span></td>
-                        <td>${esc(o.customer.name)}</td><td>${o.type === "digital" ? "–" : esc(makerName(o.supplierId))}</td>
-                        <td><span class="status-chip ${o.type === "digital" ? "s-done" : o.status === "Cancelled" ? "s-cancel" : ["Pending Request"].includes(o.status) ? "s-pending" : o.status === "Quote Sent" ? "s-quote" : o.status === "Delivered" ? "s-done" : "s-active"}">${o.type === "digital" ? "Files unlocked" : esc(M.label(o.status))}</span></td>
-                        <td class="num">${money(f.amount)}</td>
-                        <td class="num">${o.type === "digital" ? "–" : `${money(f.commission)}<br><small class="hint">${pct(f.rate)}</small>`}</td>
-                        <td class="num"><b>${counts ? money(f.platform) : "–"}</b></td></tr>`;
-                }).join("") || '<tr><td colspan="8" class="hint">No orders here.</td></tr>'}</tbody>
-            </table></div>`;
+                    const digital = o.type === "digital";
+                    return `<tr data-order="${esc(o.id)}"><td><b>${esc(o.id)}</b>${o.seed ? " " + sampleChip : ""}<br><small class="hint">${dateFmt.format(new Date(o.placedAt))}</small><br><small>${esc(o.item.title)}</small></td>
+                        <td>${esc(o.customer.name)}<br><small class="hint">${esc(o.customer.email || "")}${city(o) ? `<br>${esc(city(o))}` : ""}</small></td>
+                        <td>${digital ? '<small class="hint">No maker</small>' : esc(makerName(o.supplierId))}</td>
+                        <td>${digital ? '<span class="cat-chip">Design pack</span>' : `<span class="cat-chip ${o.category}">${esc(M.CATEGORIES[o.category].name)}</span><br><small class="hint">Quantity ${o.totals.qty}</small>`}</td>
+                        <td class="num">${digital ? "–" : money(f.production)}</td>
+                        <td class="num">${money(f.designFee)}</td>
+                        <td class="num">${digital ? "–" : money(f.shipping)}</td>
+                        <td class="num">${digital ? "–" : `${money(f.commission)}<br><small class="hint">${pct(f.rate)}</small>`}</td>
+                        <td class="num">${digital ? "–" : money(f.payout)}</td>
+                        <td>${statusChip(o)}<br><small class="hint">${esc(M.paymentStatus(o))}</small></td></tr>`;
+                }).join("") || '<tr><td colspan="10" class="hint">No orders here.</td></tr>'}</tbody>
+                ${list.length ? `<tfoot><tr><td colspan="4"><b>Accepted orders in this list</b></td><td class="num"><b>${money(sum(f => f.production))}</b></td><td class="num"><b>${money(sum(f => f.designFee))}</b></td><td class="num"><b>${money(sum(f => f.shipping))}</b></td><td class="num"><b>${money(sum(f => f.commission))}</b></td><td class="num"><b>${money(sum(f => f.payout))}</b></td><td></td></tr></tfoot>` : ""}
+            </table></div>
+            <p class="demo-note">Demo Mode: sample orders marked Sample are made up; orders placed in this browser appear here and in the maker's partner panel. No real payments.</p>`;
         $("view").querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => { orderFilter = b.dataset.filter; orders(); }));
+        $("view").querySelectorAll("[data-cat-filter]").forEach(b => b.addEventListener("click", () => { orderCat = b.dataset.catFilter; orders(); }));
     }
 
     // ---------- Commission and fees ----------
@@ -378,23 +551,35 @@
         }));
     }
 
-    // ---------- Leads ----------
+    // ---------- Business requests ----------
+    const LEAD_CATS = [["all", "All"], ["subscription", "Software subscription"], ["licensing", "Licensing"], ["whitelabel", "White label"], ["api", "API integration"]];
+    const leadCat = l => {
+        const text = (l.interest || []).join(" ").toLowerCase();
+        return { subscription: text.includes("subscription"), licensing: text.includes("licens"), whitelabel: text.includes("white label"), api: /\bapi\b/.test(text) };
+    };
+    let leadFilter = "all";
     function leads() {
-        const list = P.leads();
+        const all = P.leads();
+        const list = all.filter(l => leadFilter === "all" || leadCat(l)[leadFilter]);
         const kinds = { "business-demo": "Business demo request", enterprise: "Enterprise call", partner: "Partner sign-up" };
         $("view").innerHTML = `
-            ${head("Business leads", "Requests from the For Businesses page and from makers asking about Enterprise. Saved in this browser; nobody is emailed.")}
+            ${head("Business requests", "Requests from Request a Business Demo on the For Businesses page, and Enterprise questions from makers. Saved in this browser; nobody is emailed.")}
+            <div class="toolbar" role="group" aria-label="Filter by what they want">
+                ${LEAD_CATS.map(([k, t]) => `<button type="button" class="chip-filter" data-lead-filter="${k}" aria-pressed="${leadFilter === k}">${t} (${all.filter(l => k === "all" || leadCat(l)[k]).length})</button>`).join("")}
+            </div>
             <div class="table-wrap"><table class="data">
                 <thead><tr><th>Company</th><th>Contact</th><th>Request</th><th>Interested in</th><th>Received</th><th>Status</th></tr></thead>
                 <tbody>${list.map(l => `<tr data-id="${esc(l.id)}">
-                    <td><b>${esc(l.company)}</b><br><small class="hint">${esc(l.country || "")}${l.size ? `, ${esc(l.size)}` : ""}</small></td>
+                    <td><b>${esc(l.company)}</b>${l.demo ? " " + sampleChip : ""}<br><small class="hint">${esc(l.country || "")}${l.size ? `, ${esc(l.size)}` : ""}</small></td>
                     <td>${esc(l.name)}<br><small class="hint">${esc(l.email)}${l.phone ? `, ${esc(l.phone)}` : ""}</small></td>
                     <td>${esc(kinds[l.kind] || l.kind)}${l.type ? `<br><small class="hint">${esc(l.type)}</small>` : ""}${l.message ? `<br><small class="hint">“${esc(l.message)}”</small>` : ""}</td>
-                    <td>${esc((l.interest || []).join(", "))}</td>
+                    <td>${(l.interest || []).map(i => `<span class="cat-chip">${esc(i)}</span>`).join(" ")}</td>
                     <td>${dateFmt.format(new Date(l.at))}</td>
                     <td><select data-status aria-label="Status" style="width: auto; margin: 0;">${["New", "Contacted", "Demo booked", "Closed"].map(s => `<option${l.status === s ? " selected" : ""}>${s}</option>`).join("")}</select></td></tr>`).join("")
-                    || '<tr><td colspan="6" class="hint">No leads yet. Send one from the For Businesses page.</td></tr>'}</tbody>
-            </table></div>`;
+                    || '<tr><td colspan="6" class="hint">No requests in this category yet. Send one from the For Businesses page.</td></tr>'}</tbody>
+            </table></div>
+            <p class="demo-note">Demo Mode: requests marked Sample are made up for the demo.</p>`;
+        $("view").querySelectorAll("[data-lead-filter]").forEach(b => b.addEventListener("click", () => { leadFilter = b.dataset.leadFilter; leads(); }));
         $("view").querySelectorAll("[data-status]").forEach(sel => sel.addEventListener("change", () => {
             P.setLeadStatus(sel.closest("[data-id]").dataset.id, sel.value);
             renderNav("leads");

@@ -353,8 +353,47 @@ const ModuraMarket = (() => {
         migrate();
     }
 
+    // Sample applications for the admin review queue (fictional companies, Demo Mode)
+    const SAMPLE_APPS_KEY = "moduraSampleApplications";
+    function seedApplications() {
+        if (read(SAMPLE_APPS_KEY, false)) return;
+        const now = Date.now();
+        const list = suppliers();
+        const add = [
+            {
+                id: "sup-anadolu", company: "Anadolu Brick Lab", contact: "Sena Yıldız",
+                email: "hello@anadolubrick.example", phone: "+90 222 555 08 41", country: "Türkiye", city: "Eskişehir",
+                about: "Brick kit packing for schools and toy shops. Two packing lines, about 400 kits a week.",
+                categories: ["modular"], routes: {}, plan: "marketplace", joined: now - 1 * DAY,
+                approval: "pending", appliedAt: now - 1 * DAY, demo: true
+            },
+            {
+                id: "sup-novaresin", company: "Nova Resin Studio", contact: "Arda Koç",
+                email: "studio@novaresin.example", phone: "+90 242 555 09 17", country: "Türkiye", city: "Antalya",
+                about: "Small resin studio, two SLA printers, mostly miniatures.",
+                categories: ["printing"], routes: {}, plan: "marketplace", joined: now - 9 * DAY,
+                approval: "rejected", appliedAt: now - 9 * DAY, approvalAt: now - 7 * DAY,
+                approvalNote: "Sample prints didn't pass the quality check.", demo: true,
+                approvalLog: [{ approval: "rejected", at: now - 7 * DAY, note: "Sample prints didn't pass the quality check." }]
+            }
+        ].filter(x => !list.some(y => y.id === x.id));
+        if (add.length) {
+            write(KEYS.suppliers, list.concat(add));
+            const cat = read(KEYS.catalog, {}), pr = read(KEYS.print, {}), mod = read(KEYS.modular, {});
+            if (!cat["sup-anadolu"]) { cat["sup-anadolu"] = catalogTemplate(0.95); mod["sup-anadolu"] = { kitFee: 2, shipBase: 5.49, backorderDays: 8 }; }
+            if (!pr["sup-novaresin"]) { pr["sup-novaresin"] = printTemplate(1.15); pr["sup-novaresin"].technologies.FDM.enabled = false; }
+            write(KEYS.catalog, cat); write(KEYS.print, pr); write(KEYS.modular, mod);
+        }
+        write(SAMPLE_APPS_KEY, true);
+    }
+
+    // Sample makers, applications and orders made up for the demo
+    const SAMPLE_MAKERS = ["sup-atlas", "sup-brickworks", "sup-kitforge", "sup-layerlab", "sup-marmara", "sup-egeprint", "sup-anadolu", "sup-novaresin"];
+    const isSample = s => !!s && (!!s.demo || SAMPLE_MAKERS.includes(s.id));
+
     // Orders saved by the earlier version of the demo become production requests
     function migrate() {
+        seedApplications();
         const list = read(KEYS.orders, []);
         let changed = false;
         for (const o of list) {
@@ -433,6 +472,7 @@ const ModuraMarket = (() => {
         s.approval = approval;
         s.approvalNote = note;
         s.approvalAt = Date.now();
+        s.approvalLog = (s.approvalLog || []).concat({ approval, at: s.approvalAt, note });
         if (approval !== "approved") s.routes = {};
         saveSupplier(s);
         for (const c of ["modular", "printing"]) setRouting(id, c, false);
@@ -802,7 +842,7 @@ const ModuraMarket = (() => {
 
     return {
         PLATFORM, PLANS, CATEGORIES, STATUSES, FLOW, ACTIVE, NEXT, DEMO_ID, ALL_COLORS, PROCESS,
-        label, categoryOf, reset, settings, saveSettings, rateFor, isActive, setApproval, makersFor,
+        label, categoryOf, reset, settings, saveSettings, rateFor, isActive, isSample, setApproval, makersFor,
         suppliers, supplier, saveSupplier, supplierFor, setRouting,
         session, signIn, signOut, signInWithEmail, signInDemo, register,
         catalog, saveCatalog, catalogTemplate, modularSettings, saveModularSettings, estimateBricks, kindOf, matchPart,

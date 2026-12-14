@@ -1119,6 +1119,18 @@
 
     // ---------- Start ----------
     $("gateDemo").addEventListener("click", () => { M.signInDemo(); route(); });
+    // sign in with a partner account created in this browser (Demo Mode: email only, no password)
+    $("gateLogin").addEventListener("submit", event => {
+        event.preventDefault();
+        if (!M.signInWithEmail($("gateEmail").value)) {
+            $("gateError").textContent = "No partner account with this email in this browser. Create one on the For makers page, or use the demo supplier.";
+            $("gateError").hidden = false;
+            return;
+        }
+        $("gateError").hidden = true;
+        route();
+    });
+    $("gateEmail").addEventListener("input", () => { $("gateError").hidden = true; });
     $("signOut").addEventListener("click", signOut);
     window.addEventListener("hashchange", () => { route(); $("view").focus({ preventScroll: true }); window.scrollTo(0, 0); });
     // another tab (the customer side) changed the shared data: refresh views that only show data

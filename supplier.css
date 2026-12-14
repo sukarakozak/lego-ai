@@ -1059,6 +1059,31 @@ a.btn.danger:hover {
     text-align: left;
 }
 
+.gate-login {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.gate-login label {
+    font-size: 0.9375rem;
+}
+
+.gate-login .btn-row {
+    flex-wrap: nowrap;
+}
+
+.gate-login .btn {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.gate-login input {
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
 @media (max-width: 1000px) {
     .dash {
         grid-template-columns: minmax(0, 1fr);

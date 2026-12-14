@@ -283,7 +283,27 @@ ${item.image && item.image.startsWith("data:image") ? `<p><img src="${item.image
     }
 
     // ---------- Leads from the business page ----------
-    const leads = () => read(KEYS.leads, []);
+    // Sample requests so the admin view has something to review (fictional companies, Demo Mode).
+    // Added once per browser and again after Reset demo.
+    const DAY = 86400000;
+    function sampleLeads() {
+        const now = Date.now();
+        const lead = (n, daysAgo, status, data) => ({ id: "LEAD-sample" + n, kind: "business-demo", at: now - daysAgo * DAY, status, demo: true, ...data });
+        return [
+            lead(1, 0.3, "New", { company: "Oyuncak Dünyası", name: "Melis Arslan", email: "melis@oyuncakdunyasi.example", phone: "+90 216 555 11 20", country: "Türkiye", type: "Retailer or online shop", size: "51–250 people", interest: ["Software subscription"], message: "We'd like customers to design sets in our shop." }),
+            lead(2, 2, "Contacted", { company: "Kidsmart Education", name: "Okan Tekin", email: "okan@kidsmart.example", phone: "", country: "Türkiye", type: "School or education", size: "11–50 people", interest: ["Licensing"], message: "Licensing for 40 school workshops." }),
+            lead(3, 4, "Demo booked", { company: "ToyBox Brands", name: "Hande Ercan", email: "hande@toybox.example", phone: "+90 212 555 30 44", country: "Türkiye", type: "Toy or hobby brand", size: "More than 250", interest: ["White label", "API integration"], message: "The designer under our own brand." }),
+            lead(4, 6, "New", { company: "PrintCloud API", name: "Ali Vural", email: "ali@printcloud.example", phone: "", country: "Türkiye", type: "3D print farm", size: "1–10 people", interest: ["API integration"], message: "Connect our print farm by API." }),
+            lead(5, 11, "Closed", { company: "Makerhane", name: "Derya Polat", email: "derya@makerhane.example", phone: "", country: "Türkiye", type: "Manufacturer", size: "11–50 people", interest: ["Software subscription", "Licensing"], message: "" })
+        ];
+    }
+    function leads() {
+        const list = read(KEYS.leads, null);
+        if (list) return list;
+        const seeded = sampleLeads();
+        write(KEYS.leads, seeded);
+        return seeded;
+    }
     function addLead(kind, data) {
         const lead = { id: uid("LEAD"), kind, at: Date.now(), status: "New", ...data };
         write(KEYS.leads, [lead, ...leads()]);

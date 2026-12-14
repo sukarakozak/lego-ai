@@ -34,6 +34,15 @@
                 <button type="button" id="gateDemo" class="btn">Sign in as the demo supplier</button>
                 <a class="btn secondary" href="partner.html#join" style="text-decoration: none; border-radius: var(--radius-control);">Become a Partner</a>
             </div>
+            <form id="gateLogin" class="gate-login" novalidate>
+                <label for="gateEmail">Or sign in with your partner account email</label>
+                <div class="btn-row">
+                    <input id="gateEmail" type="email" autocomplete="email" placeholder="you@company.com" required>
+                    <button type="submit" class="btn secondary">Sign in</button>
+                </div>
+                <p id="gateError" class="hint" role="alert" hidden></p>
+                <p class="hint" style="margin-top: 8px;">Demo Mode: there are no passwords. Accounts live in this browser only.</p>
+            </form>
         </section>
 
         <!-- Signed in -->

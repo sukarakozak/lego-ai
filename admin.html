@@ -28,7 +28,27 @@
         .state-ok { color: var(--ok); font-weight: 650; }
         .state-wait { color: var(--warn); font-weight: 650; }
         .state-stop { color: var(--error); font-weight: 650; }
-        @media (max-width: 640px) { .queue-item { grid-template-columns: minmax(0, 1fr); } }
+        .sample-chip { font-size: 0.6875rem; font-weight: 650; padding: 1px 7px; border-radius: 999px; border: 1px dashed var(--muted); color: var(--muted); white-space: nowrap; vertical-align: 1px; }
+        #view .cat-chip:not(.modular):not(.printing) { background: var(--bg); color: var(--text); border: 1px solid var(--line); }
+        .kpi-title { font-size: 1rem; font-weight: 700; margin: 4px 0 10px; }
+        .kpi-title ~ .kpi-title { margin-top: 20px; }
+        a.kpi.link { display: block; color: inherit; text-decoration: none; transition: border-color 0.15s; }
+        a.kpi.link:hover, a.kpi.link:focus-visible { border-color: var(--link); }
+        .mini-title { font-size: 0.9375rem; font-weight: 700; margin: 18px 0 6px; }
+        .mini-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+        .mini-kpis div { background: var(--bg); border-radius: 10px; padding: 10px 12px; }
+        .mini-kpis b { display: block; font-size: 1.375rem; }
+        .mini-kpis span { font-size: 0.8125rem; color: var(--muted); }
+        .act { flex-wrap: wrap; gap: 6px; }
+        table.apps td { vertical-align: top; }
+        .reject-row td { background: var(--bg); }
+        .orders-table { min-width: 1180px; }
+        .orders-table td:first-child { min-width: 150px; }
+        .orders-table td:first-child b, .orders-table td .status-chip { white-space: nowrap; }
+        .orders-table tfoot td { border-top: 2px solid var(--line); }
+        table.apps { min-width: 980px; }
+        .demo-note { margin-top: 14px; font-size: 0.875rem; color: var(--muted); }
+        @media (max-width: 640px) { .queue-item { grid-template-columns: minmax(0, 1fr); } .mini-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     </style>
 </head>
 <body>
@@ -45,9 +65,13 @@
         </div>
 
         <section id="gate" class="panel gate" hidden>
-            <h2>Admin dashboard</h2>
-            <p class="hint" style="margin-bottom: 16px;">Users, maker approvals, orders, commission rates, subscriptions and platform revenue. In Demo Mode anyone can open it; a live version would need a staff account.</p>
-            <button type="button" id="gateDemo" class="btn">Open as the demo admin</button>
+            <h2>Admin Panel</h2>
+            <p class="hint" style="margin-bottom: 16px;">For the DreamBrixy team: maker applications, makers' catalogs, orders, commission, subscriptions and business requests. Makers use the separate partner panel.</p>
+            <div class="btn-row">
+                <button type="button" id="gateDemo" class="btn">Sign in as Demo Admin</button>
+                <a class="btn secondary" href="supplier.html">Go to the partner panel</a>
+            </div>
+            <p class="demo-note">Demo Mode: sign-in is simulated. There is no password or real staff account, and anyone using this browser can open the panel. A live version would need secure staff sign-in.</p>
         </section>
 
         <div id="app" class="dash" hidden>

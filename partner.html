@@ -187,6 +187,37 @@
             color: var(--muted);
         }
 
+        .admin-entry {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            font-size: 0.9375rem;
+            color: var(--muted);
+        }
+
+        .admin-entry b {
+            color: var(--text);
+        }
+
+        .admin-entry a {
+            padding: 9px 16px;
+            border-radius: var(--radius-control);
+            border: 1.5px solid var(--line);
+            color: var(--text);
+            font-weight: 650;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .admin-entry a:hover {
+            border-color: var(--link);
+        }
+
         @media (max-width: 860px) {
             .partner { grid-template-columns: minmax(0, 1fr); }
             .activity { grid-template-columns: minmax(0, 1fr); }
@@ -296,6 +327,11 @@
                         <button type="submit" class="back-button" style="margin-top: 0;">Sign in</button>
                     </form>
                     <p class="demo-note">Demo Mode: there are no passwords. Accounts live in this browser only.</p>
+                </div>
+
+                <div class="admin-entry">
+                    <p><b>DreamBrixy team?</b> New applications are reviewed in the Admin Panel.</p>
+                    <a href="admin.html#makers" id="adminView">Admin View</a>
                 </div>
             </section>
 
